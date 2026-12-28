@@ -209,7 +209,8 @@ def _report(jurisdiction, inventory, as_of, event, source_id=None, *, for_lookup
         for field in ("authority", "scope", "url", "edition", "amendment", "checked_on"):
             record[field] = item[field]
         if for_lookup:
-            for field in ("jurisdiction", "effective_from", "effective_until"):
+            for field in ("jurisdiction", "effective_from", "effective_until",
+                          "accessible", "check_until"):
                 record[field] = item[field]
         if jurisdiction != "Ontario" or for_lookup:
             record["building_use"] = item["building_use"]

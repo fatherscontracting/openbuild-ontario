@@ -6,8 +6,8 @@ concrete volumes, finish quantities, [room schedules](#commercial-room-schedules
 [trade calculations](#trade-calculations), costs, quote comparisons, Ontario reference
 status, [offline lookup](#find-an-authority-offline) and
 [municipal questions and fee arithmetic](docs/fees.md). The
-[browser bundle](#offline-browser-calculators) brings five material estimates
-to a local browser.
+[browser bundle](#offline-browser-calculators) includes ten calculators, a
+commercial worksheet, dated research questions and an installation guide.
 
 ## Try it locally
 
@@ -366,7 +366,7 @@ uv run --locked python scripts/build_web.py --out dist/web
 unzip dist/web.zip -d "$HOME/OpenBuild Ontario"
 ```
 
-Choose a fresh extraction folder. Open **index.html** there directly in a
+Use a dedicated output directory and a fresh extraction folder. Open **index.html** there directly in a
 modern browser with BigInt support. Keep the extracted files together.
 The same files are also built under `dist/web/`. The index links to ten
 calculators and one worksheet.
@@ -376,8 +376,23 @@ calculators and one worksheet.
 - Lumber and roofing · `board_feet.html` and `roof_area.html`
 - Pricing · `markup_margin.html`
 - Commercial inventory · `room_schedule.html`
+- Checkout and post-release installation options · `install.html`
 
-They need no server, connection, Python or account. JavaScript runs the
+The builder evaluates the packaged sources on the local build date for
+examples dated 2026-12-31. It includes original questions and dated links
+for Ontario, ESA, Toronto and Mississauga only while their source checks
+allow them. Snapshot 2026-12-28.2 lacks signed review. Its checks expire
+at the start of 2026-12-29. Rebuilding withdraws affected pages from the
+output directory and replaces the ZIP. Older copies cannot update themselves.
+Check the dates and follow the publisher links online to verify currency.
+
+To rehearse an export with absolute canonical links and a sitemap, run
+`uv run --locked python scripts/build_web.py --out dist/site --origin https://example.org`.
+Use an HTTP or HTTPS origin without a path. Question pages carry `noindex`
+and stay out of the sitemap and canonical links. Omit `--origin` for the
+portable build without discovery files. Neither command publishes anything.
+
+The tools need no server, connection, Python or account. JavaScript runs the
 calculations locally. With scripts off, use the links, formulas, worked
 examples, assumptions and source code.
 
@@ -418,7 +433,7 @@ Provision Chromium separately before running the test suite. Playwright
 ```sh
 uv sync --locked
 uv run --locked python -m playwright install chromium
-UV_OFFLINE=1 uv run --locked pytest -q -s tests/test_web.py tests/test_web_more.py
+UV_OFFLINE=1 uv run --locked pytest -q -s tests/test_web.py tests/test_web_more.py tests/test_pages.py
 ```
 
 The [runner](tests/web_runner.py) extracts a fresh ZIP outside the checkout

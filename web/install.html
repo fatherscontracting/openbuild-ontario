@@ -1,0 +1,51 @@
+<p class="intro"><strong>Post-release only.</strong> Publication is unverified. For now, use the
+  <a href="$source/README.md#try-it-locally">working checkout instructions</a>.
+  With Python 3.11+ and uv, choose one command after release.</p>
+<div class="choices">
+  <section>
+    <h2>Command line only</h2>
+    <code>uv tool install openbuild-ontario</code>
+    <p>The offline CLI has no third-party runtime dependencies.</p>
+  </section>
+  <section>
+    <h2>Command line and local AI tools</h2>
+    <code>uv tool install 'openbuild-ontario[mcp]'</code>
+    <p>Includes the CLI and optional MCP dependencies. Keep the quotes for shells such as zsh.
+      Installation alone starts no server.</p>
+  </section>
+</div>
+<article>
+  <h2 id="python">How do I use Python?</h2>
+  <p>For a library import, use the checkout environment. Run <code>uv sync --locked</code>
+    from the repository root, then <code>uv run --locked python</code>. Try this conversion
+    at the Python prompt.</p>
+  <pre><code>import openbuild_ontario as ob
+answer = ob.run("convert", {"measurement": "5 ft 3 1/2 in", "to": "mm"})
+print(answer["result"])</code></pre>
+  <p>Expect 1612.9 mm. The same length on the command line gives 1612.90 mm
+    at display precision.</p>
+  <pre><code>uv run --locked openbuild convert "5 ft 3 1/2 in" --to mm</code></pre>
+  <h2 id="mcp">How do I connect a local MCP host?</h2>
+  <p>For a checkout, run <code>uv sync --locked --extra mcp</code> last to retain the extra.
+    Set the host’s stdio command to the absolute path of <code>openbuild-mcp</code> with no arguments.
+    For example, replace the path in this <a href="$source/docs/mcp.md">host configuration</a>
+    with your installed executable.</p>
+  <pre><code>{
+  "mcpServers": {
+    "openbuild": {
+      "command": "/absolute/path/to/.venv/bin/openbuild-mcp",
+      "args": []
+    }
+  }
+}</code></pre>
+  <p>The host starts the process. After initialization, check for <code>convert</code> in
+    <code>tools/list</code> and try the same inputs. Closing stdin ends the session.</p>
+  <h2 id="skills">How do I try a portable skill?</h2>
+  <p>Read the selected <a href="$source/README.md#portable-agent-skills">skill instructions</a>.
+    For example, read <a href="$source/skills/compare-bids/SKILL.md">compare-bids</a> and copy its folder
+    to <code>.agents/skills/compare-bids/</code> in a temporary Codex project. Make <code>openbuild</code> available
+    or connect MCP. Ask <code>$$compare-bids</code> to compare two CAD quotes for labour and tile
+    when only one includes tile. Expect a question about the missing price before any ranking.</p>
+  <p>Provisioning can download packages. Check host permissions and costs first.
+    Use synthetic examples because a host may send inputs and results to its provider.</p>
+</article>

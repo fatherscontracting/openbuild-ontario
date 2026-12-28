@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+from urllib.parse import unquote, urljoin, urlsplit
 from zipfile import ZipFile
 
 from playwright.async_api import async_playwright
@@ -14,6 +15,29 @@ from openbuild_ontario import run
 
 
 ROOT = Path(__file__).resolve().parents[1]
+REPO = "https://github.com/orlyprofili/openbuild-ontario/blob/"
+BASE = REPO + "c8d93e71c4dc81ac5f8f2862d97dbe3a29da9ea5/"
+CREDIT = REPO + "90b13610c4c8b9f94ebff26ea12e05e7d005662a/docs/research.md#L7"
+PROJECT_LINKS = {CREDIT, REPO + "main/README.md"} | {
+    BASE + path for path in (
+        "web/estimate.js", "web/schedule.js", "pyproject.toml",
+        "src/openbuild_ontario/routing.py", "src/openbuild_ontario/references.py",
+        "README.md#try-it-locally", "README.md#portable-agent-skills",
+        "skills/compare-bids/SKILL.md", "docs/mcp.md",
+    )
+}
+
+
+def check_target(directory, current, href, allowed=PROJECT_LINKS):
+    if href in allowed:
+        return
+    assert href and not urlsplit(href).scheme and not href.startswith("/")
+    url = urlsplit(urljoin(current, href))
+    target = Path(unquote(url.path))
+    assert url.scheme == "file" and not url.netloc and not url.query
+    assert target.is_relative_to(directory) and target.is_file()
+    if url.fragment:
+        assert f'id="{unquote(url.fragment)}"' in target.read_text(encoding="utf-8")
 
 
 def extract_bundle(tmp_path):
@@ -22,9 +46,12 @@ def extract_bundle(tmp_path):
     (out / "unrelated.txt").write_text("Do not bundle")
     subprocess.run([sys.executable, ROOT / "scripts/build_web.py", "--out", out],
                    cwd=tmp_path, check=True)
-    dest = tmp_path / "Extracted tools"
+    return unpack(out, tmp_path / "Extracted tools")
+
+
+def unpack(out, dest):
     assert not dest.resolve().is_relative_to(ROOT)
-    with ZipFile(out.with_suffix(".zip")) as archive:
+    with ZipFile(out.parent / (out.name + ".zip")) as archive:
         assert "unrelated.txt" not in archive.namelist()
         archive.extractall(dest)
         for name in archive.namelist():
@@ -154,7 +181,7 @@ async def navigation(directory, width, tools):
                 assert await heading.locator("+ p").inner_text()
             assert await page.get_by_role("link", name="Calculation code").is_visible()
             for anchor in await page.get_by_role("link").all():
-                assert (directory / await anchor.get_attribute("href")).is_file()
+                check_target(directory, page.url, await anchor.get_attribute("href"))
             assert await page.evaluate("document.body.scrollWidth <= innerWidth")
             other = tools[(tools.index(name) + 1) % len(tools)]
             await page.locator(f'nav a[href="{other}.html"]').press("Enter")
