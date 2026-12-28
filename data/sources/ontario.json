@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "version": "2026-12-28.1",
+  "sources": {
+    "building-adoption": {
+      "authority": "Ontario",
+      "jurisdiction": "Ontario",
+      "building_use": "Unassessed",
+      "scope": "O. Reg. 163/24 s. 1",
+      "url": "https://www.ontario.ca/laws/regulation/240163",
+      "edition": "NBC 2020 first printing with Ontario amendments dated 2026-10-01",
+      "amendment": "325/26",
+      "published_on": null,
+      "consolidated_on": "2026-10-02",
+      "effective_from": "2026-10-02",
+      "effective_until": null,
+      "checked_on": "2026-12-28",
+      "check_until": "2026-12-29",
+      "accessible": true,
+      "owner": null,
+      "review": null,
+      "rights_id": "ontario-law",
+      "dependent_outputs": [
+        "building-edition"
+      ]
+    },
+    "building-transition": {
+      "authority": "Ontario",
+      "jurisdiction": "Ontario",
+      "building_use": "Unassessed",
+      "scope": "O. Reg. 163/24 s. 2",
+      "url": "https://www.ontario.ca/laws/regulation/240163",
+      "edition": "332/12 as at 2024-12-31 unresolved",
+      "amendment": null,
+      "published_on": null,
+      "consolidated_on": "2026-10-02",
+      "effective_from": null,
+      "effective_until": null,
+      "checked_on": "2026-12-28",
+      "check_until": "2026-12-29",
+      "accessible": true,
+      "owner": null,
+      "review": null,
+      "rights_id": "ontario-law",
+      "dependent_outputs": [
+        "building-transition"
+      ]
+    },
+    "building-amendment": {
+      "authority": "Ontario",
+      "jurisdiction": "Ontario",
+      "building_use": "Unassessed",
+      "scope": "O. Reg. 325/26",
+      "url": "https://www.ontario.ca/laws/regulation/r26325",
+      "edition": "NBC 2020 first printing with Ontario amendments dated 2026-10-01",
+      "amendment": "325/26",
+      "published_on": "2026-10-02",
+      "consolidated_on": null,
+      "effective_from": "2026-10-02",
+      "effective_until": null,
+      "checked_on": "2026-12-28",
+      "check_until": "2026-12-29",
+      "accessible": true,
+      "owner": null,
+      "review": null,
+      "rights_id": "ontario-law",
+      "dependent_outputs": [
+        "building-edition"
+      ]
+    },
+    "compendium": {
+      "authority": "Ontario Ministry of Municipal Affairs and Housing",
+      "jurisdiction": "Ontario",
+      "building_use": "Unassessed",
+      "scope": "Provincial access",
+      "url": "https://www.ontario.ca/document/2024-building-code-compendium",
+      "edition": "2024 Building Code Compendium",
+      "amendment": "242/26",
+      "published_on": "2026-10-20",
+      "consolidated_on": null,
+      "effective_from": null,
+      "effective_until": null,
+      "checked_on": "2026-12-28",
+      "check_until": "2026-12-29",
+      "accessible": true,
+      "owner": null,
+      "review": null,
+      "rights_id": "ontario-guidance",
+      "dependent_outputs": [
+        "building-edition"
+      ]
+    },
+    "building-updates": {
+      "authority": "Ontario Ministry of Municipal Affairs and Housing",
+      "jurisdiction": "Ontario",
+      "building_use": "Unassessed",
+      "scope": "Provincial amendment list",
+      "url": "https://www.ontario.ca/page/building-code-updates",
+      "edition": "2024 Building Code",
+      "amendment": "325/26",
+      "published_on": null,
+      "consolidated_on": null,
+      "effective_from": null,
+      "effective_until": null,
+      "checked_on": "2026-12-28",
+      "check_until": "2026-12-29",
+      "accessible": true,
+      "owner": null,
+      "review": null,
+      "rights_id": "ontario-guidance",
+      "dependent_outputs": [
+        "building-edition"
+      ]
+    },
+    "electrical-adoption": {
+      "authority": "Ontario",
+      "jurisdiction": "Ontario",
+      "building_use": "Unassessed",
+      "scope": "O. Reg. 164/99 s. 1",
+      "url": "https://www.ontario.ca/laws/regulation/990164",
+      "edition": "C22.1:24 Part I with Ontario amendments dated 2024-06-12",
+      "amendment": "449/24",
+      "published_on": null,
+      "consolidated_on": "2025-05-01",
+      "effective_from": "2025-05-01",
+      "effective_until": null,
+      "checked_on": "2026-12-28",
+      "check_until": "2026-12-29",
+      "accessible": true,
+      "owner": null,
+      "review": null,
+      "rights_id": "ontario-law",
+      "dependent_outputs": [
+        "electrical-edition"
+      ]
+    },
+    "esa-notification": {
+      "authority": "Electrical Safety Authority",
+      "jurisdiction": "Ontario",
+      "building_use": "Unassessed",
+      "scope": "Electrical notification",
+      "url": "https://esasafe.com/municipal-resources/",
+      "edition": "Resources for Municipalities",
+      "amendment": null,
+      "published_on": null,
+      "consolidated_on": null,
+      "effective_from": null,
+      "effective_until": null,
+      "checked_on": "2026-12-28",
+      "check_until": "2026-12-29",
+      "accessible": true,
+      "owner": null,
+      "review": null,
+      "rights_id": "esa",
+      "dependent_outputs": [
+        "notification"
+      ]
+    },
+    "oesc": {
+      "authority": "Electrical Safety Authority",
+      "jurisdiction": "Ontario",
+      "building_use": "Unassessed",
+      "scope": "Ontario electrical code access",
+      "url": "https://esasafe.com/role/oesc/",
+      "edition": "OESC 29th edition (2024)",
+      "amendment": "Ontario amendments dated 2024-06-12",
+      "published_on": null,
+      "consolidated_on": null,
+      "effective_from": "2025-05-01",
+      "effective_until": null,
+      "checked_on": "2026-12-28",
+      "check_until": "2026-12-29",
+      "accessible": true,
+      "owner": null,
+      "review": null,
+      "rights_id": "esa",
+      "dependent_outputs": [
+        "electrical-edition"
+      ]
+    },
+    "esa-order": {
+      "authority": "Electrical Safety Authority",
+      "jurisdiction": "Ontario",
+      "building_use": "Unassessed",
+      "scope": "Plan review",
+      "url": "https://esasafe.com/assets/files/esasafe/pdf/About_ESA/Directors-Order-OESC-29thEdition-Final.pdf",
+      "edition": "OESC-01-2024 rev 0 issued 2026-06-22",
+      "amendment": "Rule 2-010(1)(e)",
+      "published_on": null,
+      "consolidated_on": null,
+      "effective_from": "2026-07-06",
+      "effective_until": null,
+      "checked_on": "2026-12-28",
+      "check_until": "2026-12-29",
+      "accessible": true,
+      "owner": null,
+      "review": null,
+      "rights_id": "esa",
+      "dependent_outputs": [
+        "plan-review"
+      ]
+    },
+    "csa": {
+      "authority": "CSA Group",
+      "jurisdiction": "Ontario",
+      "building_use": "Unassessed",
+      "scope": "Publisher locator",
+      "url": "https://store.csastandards.org/store/product/CSA%20C22.1%20ON%3A24/",
+      "edition": "C22.1 ON:24, OESC 29th edition (2024)",
+      "amendment": null,
+      "published_on": null,
+      "consolidated_on": null,
+      "effective_from": null,
+      "effective_until": null,
+      "checked_on": "2026-12-28",
+      "check_until": "2026-12-29",
+      "accessible": true,
+      "owner": null,
+      "review": null,
+      "rights_id": "csa",
+      "dependent_outputs": [
+        "standards-search"
+      ]
+    }
+  }
+}

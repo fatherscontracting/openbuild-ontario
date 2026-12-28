@@ -53,9 +53,27 @@ def _print_quotes(result, currency: str) -> None:
         print(f"difference (b - a): {result['difference']} {currency}")
 
 
+def _print_snapshot(result) -> None:
+    event = result["event_date"] or "unknown"
+    print(f"Ontario {result['version']} as of {result['as_of']} | event {event}")
+    for key, item in result["sources"].items():
+        print(f"{key}: {item['status']} | {item['authority']} | {item['scope']}")
+        amendment = item["amendment"]
+        print(item["edition"] + (f" | {amendment}" if amendment else ""))
+        print(f"Checked {item['checked_on']} | {item['url']}")
+        if "refusal" in item:
+            print(f"Refused: {item['refusal']}")
+        for question in item["gaps"]:
+            print(f"  {question}")
+
+
 def _print_result(envelope: Envelope) -> None:
     result = envelope["result"]
     assert result is not None
+    if envelope["operation"] == "snapshot_status":
+        print(envelope["assumptions"][0])
+        _print_snapshot(result)
+        return
     if envelope["operation"] == "compare_quotes":
         _print_quotes(result, envelope["units"]["amount"])
         return

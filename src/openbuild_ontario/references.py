@@ -1,0 +1,205 @@
+"""Read-only status of the packaged Ontario metadata. No standards retrieval."""
+
+from datetime import date
+from importlib.resources import files
+import json
+
+from .results import Envelope, failure
+
+
+# Compare coverage of the same building instrument, never unrelated editions.
+_BUILDING = ("building-adoption", "building-amendment", "building-updates", "compendium")
+_RIGHTS = {
+    "building-adoption": "ontario-law",
+    "building-transition": "ontario-law",
+    "building-amendment": "ontario-law",
+    "compendium": "ontario-guidance",
+    "building-updates": "ontario-guidance",
+    "electrical-adoption": "ontario-law",
+    "esa-notification": "esa",
+    "oesc": "esa",
+    "esa-order": "esa",
+    "csa": "csa",
+}
+_FIELDS = {
+    "authority", "jurisdiction", "building_use", "scope", "url", "edition",
+    "amendment", "published_on", "consolidated_on", "effective_from",
+    "effective_until", "checked_on", "check_until", "accessible", "owner",
+    "review", "rights_id", "dependent_outputs",
+}
+_REVIEW = {"reviewer", "signed_evidence", "reviewed_on", "expires_on", "version"}
+_ASSUMPTION = "Reference metadata only. No project decisions or regulated calculations."
+
+
+def _date(value: object) -> str:
+    if not isinstance(value, str) or date.fromisoformat(value).isoformat() != value:
+        raise ValueError
+    return value
+
+
+def _unique(pairs):
+    obj = dict(pairs)
+    if len(pairs) != len(obj):
+        raise ValueError
+    return obj
+
+
+def _read(name):
+    path = files(__package__).joinpath("data", *name.split("/"))
+    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=_unique)
+
+
+def _text(value):
+    return isinstance(value, str) and bool(value.strip())
+
+
+def _validate(key, item, rights):
+    if not isinstance(item, dict) or item.keys() != _FIELDS:
+        raise ValueError
+    if item["rights_id"] != _RIGHTS[key]:
+        raise ValueError
+    for key in ("authority", "building_use", "scope", "edition", "url"):
+        if not _text(item[key]):
+            raise ValueError
+    for key in ("jurisdiction", "amendment", "owner"):
+        if item[key] is not None and not _text(item[key]):
+            raise ValueError
+    outputs = item["dependent_outputs"]
+    if (not isinstance(outputs, list) or not outputs or not all(map(_text, outputs))
+            or len(set(outputs)) != len(outputs) or type(item["accessible"]) is not bool):
+        raise ValueError
+    if _date(item["checked_on"]) >= _date(item["check_until"]):
+        raise ValueError
+    for key in ("published_on", "consolidated_on", "effective_from", "effective_until"):
+        if item[key] is not None:
+            _date(item[key])
+    if item["effective_until"] and item["effective_from"]:
+        if item["effective_until"] <= item["effective_from"]:
+            raise ValueError
+    review = item["review"]
+    if review is not None:
+        if (not isinstance(review, dict) or review.keys() != _REVIEW
+                or not all(map(_text, review.values()))
+                or _date(review["reviewed_on"]) >= _date(review["expires_on"])):
+            raise ValueError
+
+    # Only the public locator action is used. A conditional decision is a hold.
+    rule = rights[item["rights_id"]]
+    if (rule["uses"]["link"] != "link" or not isinstance(rule["urls"], list)
+            or not item["url"].startswith("https://") or item["url"] not in rule["urls"]):
+        raise ValueError
+
+
+def _assess(item, version, as_of, event, conflict):
+    """Evaluate reference freshness only. Keep every independent gap visible."""
+    gaps = []
+    status = None
+
+    def gap(state, question):
+        nonlocal status
+        if not status:
+            status = state
+        gaps.append(question)
+
+    if as_of < item["checked_on"]:
+        gap("future", "What evidence was checked by the evaluation date?")
+    elif as_of >= item["check_until"]:
+        gap("stale", "Has the authority been checked again?")
+    if not item["accessible"]:
+        gap("unknown", "Can the authority confirm the inaccessible source?")
+    if item["jurisdiction"] != "Ontario":
+        gap("unknown", "Which jurisdiction applies?")
+    if conflict:
+        gap("conflicting", "Which amendment coverage has Ontario confirmed?")
+    if not event:
+        gap("unknown", "What is the event date?")
+    if not item["effective_from"]:
+        gap("unknown", "When did this version take effect?")
+    elif event and event < item["effective_from"]:
+        gap("future", "Which earlier version covers the event?")
+    elif event and item["effective_until"] and event >= item["effective_until"]:
+        gap("stale", "Which later version covers the event?")
+
+    review = item["review"]
+    if not review or review["version"] != version:
+        gap("link-only", "Where is the signed independent review of this snapshot?")
+    elif as_of < review["reviewed_on"]:
+        gap("future", "Was a review available by the evaluation date?")
+    elif as_of >= review["expires_on"] or review["reviewed_on"] < item["checked_on"]:
+        gap("stale", "Has the current evidence been reviewed again?")
+    if not item["owner"]:
+        gap("link-only", "Who maintains this reference?")
+    if item["building_use"] == "Unassessed":
+        gap("link-only", "Which building use is in scope?")
+    return {"status": status or "verified", "gaps": gaps}
+
+
+def _report(snapshot, rights, as_of, event, source_id):
+    version = snapshot["version"]
+    sources = snapshot["sources"]
+    if (snapshot.keys() != {"schema_version", "version", "sources"} or not _text(version)
+            or not isinstance(sources, dict) or sources.keys() != _RIGHTS.keys()):
+        raise ValueError
+    for key, item in sources.items():
+        _validate(key, item, rights["sources"])
+
+    amendments = {sources[key]["amendment"] for key in _BUILDING}
+    conflict = len(amendments) != 1 or None in amendments
+
+    records = {}
+    for key, item in sources.items():
+        if source_id is not None and source_id != key:
+            continue
+        record = _assess(item, version, as_of, event, key in _BUILDING and conflict)
+        for field in ("authority", "scope", "url", "edition", "amendment", "checked_on"):
+            record[field] = item[field]
+        if key == "building-transition":
+            record["gaps"].append(
+                "Can Ontario confirm 332/12 given permit, design, application and start dates?"
+            )
+        if key == "csa":
+            record["refusal"] = "restricted_lookup"
+            record["gaps"].extend([
+                "Which edition applies?",
+                "What rights cover indexing and use of the requested material?",
+            ])
+        records[key] = record
+    return {"version": version, "as_of": as_of, "event_date": event, "sources": records}
+
+
+def snapshot_status(operation: str, inputs: dict[str, object]) -> Envelope:
+    try:
+        as_of = _date(inputs["as_of"])
+        event = _date(inputs["event_date"]) if "event_date" in inputs else None
+        source_id = inputs.get("source_id")
+        if inputs.keys() - {"as_of", "event_date", "source_id"}:
+            raise ValueError
+        if "source_id" in inputs and (not _text(source_id) or source_id not in _RIGHTS):
+            return failure(operation, "invalid_inputs", "Unknown source_id.")
+    except (KeyError, ValueError):
+        return failure(operation, "invalid_inputs",
+                       "Supply as_of, optional event_date (YYYY-MM-DD) and optional source_id.")
+
+    try:
+        snapshot = _read("sources/ontario.json")
+        rights = _read("rights.json")
+        for data in (snapshot, rights):
+            if type(data["schema_version"]) is not int or data["schema_version"] != 1:
+                return failure(operation, "incompatible_snapshot",
+                               "Unsupported reference or rights schema. Expected version 1.")
+        result = _report(snapshot, rights, as_of, event, source_id)
+    except (OSError, KeyError, TypeError, ValueError, RecursionError):
+        return failure(operation, "invalid_snapshot",
+                       "Missing, invalid or unauthorized reference data.")
+
+    return {
+        "schema_version": 1,
+        "operation": operation,
+        "inputs": dict(inputs),
+        "result": result,
+        "units": {},
+        "assumptions": [_ASSUMPTION],
+        "provenance": {"source": "ontario", "version": result["version"]},
+        "warnings": [],
+        "error": None,
+    }

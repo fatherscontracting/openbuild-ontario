@@ -1,0 +1,79 @@
+[
+  {
+    "operation": "snapshot_status",
+    "inputs": {"as_of": "2026-12-28", "event_date": "2026-07-06", "source_id": "esa-order"},
+    "units": {}, "tolerance": 0,
+    "expected": {
+      "version": "2026-12-28.1", "as_of": "2026-12-28", "event_date": "2026-07-06",
+      "sources": {
+        "esa-order": {
+          "authority": "Electrical Safety Authority", "scope": "Plan review",
+          "edition": "OESC-01-2024 rev 0 issued 2026-06-22", "amendment": "Rule 2-010(1)(e)",
+          "url": "https://esasafe.com/assets/files/esasafe/pdf/About_ESA/Directors-Order-OESC-29thEdition-Final.pdf",
+          "checked_on": "2026-12-28", "status": "link-only",
+          "gaps": [
+            "Where is the signed independent review of this snapshot?",
+            "Who maintains this reference?",
+            "Which building use is in scope?"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "operation": "snapshot_status",
+    "inputs": {"as_of": "2026-12-28", "source_id": "csa"},
+    "units": {}, "tolerance": 0,
+    "expected": {
+      "version": "2026-12-28.1", "as_of": "2026-12-28", "event_date": null,
+      "sources": {
+        "csa": {
+          "authority": "CSA Group", "scope": "Publisher locator",
+          "edition": "C22.1 ON:24, OESC 29th edition (2024)", "amendment": null,
+          "url": "https://store.csastandards.org/store/product/CSA%20C22.1%20ON%3A24/",
+          "checked_on": "2026-12-28", "status": "unknown", "refusal": "restricted_lookup",
+          "gaps": [
+            "What is the event date?",
+            "When did this version take effect?",
+            "Where is the signed independent review of this snapshot?",
+            "Who maintains this reference?",
+            "Which building use is in scope?",
+            "Which edition applies?",
+            "What rights cover indexing and use of the requested material?"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "operation": "snapshot_status",
+    "inputs": {"as_of": "2026-12-28", "event_date": "2026-12-01", "source_id": "compendium"},
+    "units": {}, "tolerance": 0,
+    "expected": {
+      "version": "2026-12-28.1", "as_of": "2026-12-28", "event_date": "2026-12-01",
+      "sources": {
+        "compendium": {
+          "authority": "Ontario Ministry of Municipal Affairs and Housing", "scope": "Provincial access",
+          "edition": "2024 Building Code Compendium", "amendment": "242/26",
+          "url": "https://www.ontario.ca/document/2024-building-code-compendium",
+          "checked_on": "2026-12-28", "status": "conflicting",
+          "gaps": [
+            "Which amendment coverage has Ontario confirmed?",
+            "When did this version take effect?",
+            "Where is the signed independent review of this snapshot?",
+            "Who maintains this reference?",
+            "Which building use is in scope?"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "operation": "snapshot_status", "inputs": {"as_of": "2026-02-29"},
+    "error": "invalid_inputs", "units": {}, "tolerance": 0
+  },
+  {
+    "operation": "snapshot_status", "inputs": {"as_of": "2026-12-28", "source_id": "missing"},
+    "error": "invalid_inputs", "units": {}, "tolerance": 0
+  }
+]

@@ -1,7 +1,7 @@
 # OpenBuild Ontario
 
 An offline Python library and command line for construction measurements,
-concrete volumes, finish quantities, costs and quote comparisons.
+concrete volumes, finish quantities, costs, quote comparisons and Ontario reference status.
 
 ## Try it locally
 
@@ -247,6 +247,85 @@ percentages as six-place decimal strings rounded half up. Extra fields,
 missing required fields, duplicate scopes and invalid values give
 `invalid_inputs`. A different measurement dimension gives
 `dimension_mismatch`.
+
+## Check Ontario reference status
+
+Use `snapshot_status` to inspect the [bundled Ontario sources](data/sources/ontario.json).
+It reads local metadata only. It cannot select a code for your project.
+
+```sh
+uv run --locked openbuild snapshot_status --inputs '{"as_of":"2026-12-28"}'
+uv run --locked openbuild snapshot_status --inputs '{"as_of":"2026-12-28","event_date":"2026-07-06","source_id":"esa-order"}' --json
+```
+
+```python
+import openbuild_ontario as ob
+
+inputs = {"as_of": "2026-12-28", "event_date": "2026-07-06", "source_id": "esa-order"}
+record = ob.run("snapshot_status", inputs)["result"]["sources"]["esa-order"]
+assert record["status"] == "link-only"
+```
+
+- Supply `as_of` as the evaluation clock. The optional `event_date` is the
+  date of the work or other event being checked. Use YYYY-MM-DD for both.
+  Omission leaves applicability open. No system clock or publication date
+  fills a gap. For the order above, July 5 is `future` and July 6 reaches
+  the start of the recorded interval.
+- Omit `source_id` for all records or use one exact key. Building keys are
+  `building-adoption`, `building-transition`, `building-amendment`,
+  `building-updates` and `compendium`. Electrical keys are
+  `electrical-adoption`, `esa-notification`, `oesc`, `esa-order` and `csa`.
+  For [lookup-table-01](docs/regulated-design.md#missing-search-rights),
+  map the Ontario CSA intent to `{"as_of":"2026-12-28","source_id":"csa"}`.
+  The status request succeeds with an explicit `restricted_lookup`
+  refusal, the dated publisher link and questions. Never pass a query,
+  private copy or permissions. Standards search remains unavailable.
+- Each source reports a status and outstanding questions. Read all gaps.
+  The first problem sets the status. Checks outside their interval are
+  `future` or `stale`. Missing context or access is `unknown`. Disagreement
+  on building amendment coverage is `conflicting` even when requesting
+  just one of those records. Event dates and reviews are checked separately.
+  `link-only` flags missing review, ownership or use evidence. Even
+  `verified` describes metadata only. No status unlocks design or retrieval.
+- Intervals include the start and exclude the end. Compare `event_date`
+  to `effective_from` and `effective_until` (null end means open), and
+  `as_of` to `checked_on` and `check_until`, then `reviewed_on` and
+  `expires_on`. Without an assigned owner or review schedule, this snapshot
+  counts source checks only on the recorded day. All are stale from
+  2026-12-29. A later check requires fresh review.
+
+### Maintaining the snapshot
+
+The [schema](data/source.schema.json) has its own compatibility number.
+Bump the snapshot `version` on edits. Preserve historical cases separately
+in tests. The source key identifies a record and `rights_id` selects the
+[link decision](data/rights.json). Keep the ID allowlist in
+`references.py` synchronized. Follow the [review checklist](docs/contributing.md).
+A review must identify signed evidence covering that record and exact
+version. Software cannot authenticate a signature or grant release clearance.
+No real owner or review is recorded. A missing or unauthorized bundle gives
+`invalid_snapshot`, an unsupported schema gives `incompatible_snapshot`.
+Calculations do not read this data.
+
+On 2026-12-28 we checked the linked pages by content. [Adoption and
+transition](https://www.ontario.ca/laws/regulation/240163), the
+[amendment](https://www.ontario.ca/laws/regulation/r26325) and
+[updates](https://www.ontario.ca/page/building-code-updates) identify
+325/26. The [compendium](https://www.ontario.ca/document/2024-building-code-compendium)
+still identifies 242/26. Dates describe the instrument or page only.
+The 332/12 transition and individual provisions remain unresolved.
+We checked [electrical adoption](https://www.ontario.ca/laws/regulation/990164),
+[ESA notification](https://esasafe.com/municipal-resources/),
+[OESC](https://esasafe.com/role/oesc/), the
+[order](https://esasafe.com/assets/files/esasafe/pdf/About_ESA/Directors-Order-OESC-29thEdition-Final.pdf)
+and the [CSA listing](https://store.csastandards.org/store/product/CSA%20C22.1%20ON%3A24/).
+Edition and locator checks establish neither project applicability nor
+rights to any technical content.
+
+Build from a checkout with symlink support. The three file links under
+`src/openbuild_ontario/data/` select the snapshot, schema and rights
+matrix for uv_build. Check the resulting wheel for ordinary files
+matching those originals. Keep test and regulated refusal fixtures out.
 
 ## JSON contract
 

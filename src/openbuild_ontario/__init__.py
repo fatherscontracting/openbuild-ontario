@@ -8,6 +8,7 @@ from importlib.metadata import version
 from .concrete import concrete
 from .estimating import estimating
 from .finishes import finishes
+from .references import snapshot_status
 from .results import Envelope, encode, failure
 from .units import convert
 
@@ -55,6 +56,7 @@ _OPERATIONS = {
     "cost_estimate": Operation(estimating),
     "markup_margin": Operation(estimating),
     "compare_quotes": Operation(estimating),
+    "snapshot_status": Operation(snapshot_status),
 }
 
 

@@ -18,3 +18,7 @@ dev = ["pytest>=9,<10"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+# uv_build packages the individual resources linked under the Python module.
+[tool.uv]
+cache-keys = [{ file = "pyproject.toml" }, { file = "data/**/*.json" }]

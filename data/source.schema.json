@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OpenBuild Ontario reference snapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "version", "sources"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "version": {"$ref": "#/$defs/text"},
+    "sources": {
+      "type": "object",
+      "propertyNames": {"pattern": "^[a-z][a-z0-9-]*$"},
+      "minProperties": 1,
+      "additionalProperties": {"$ref": "#/$defs/source"}
+    }
+  },
+  "$defs": {
+    "text": {"type": "string", "pattern": "\\S"},
+    "optionalText": {"anyOf": [{"$ref": "#/$defs/text"}, {"type": "null"}]},
+    "date": {"type": "string", "format": "date"},
+    "optionalDate": {"anyOf": [{"$ref": "#/$defs/date"}, {"type": "null"}]},
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reviewer", "signed_evidence", "reviewed_on", "expires_on", "version"],
+      "properties": {
+        "reviewer": {"$ref": "#/$defs/text"},
+        "signed_evidence": {"$ref": "#/$defs/text"},
+        "reviewed_on": {"$ref": "#/$defs/date"},
+        "expires_on": {"$ref": "#/$defs/date"},
+        "version": {"$ref": "#/$defs/text"}
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "authority", "jurisdiction", "building_use", "scope", "url", "edition",
+        "amendment", "published_on", "consolidated_on", "effective_from",
+        "effective_until", "checked_on", "check_until", "accessible", "owner",
+        "review", "rights_id", "dependent_outputs"
+      ],
+      "properties": {
+        "authority": {"$ref": "#/$defs/text"},
+        "jurisdiction": {"$ref": "#/$defs/optionalText"},
+        "building_use": {"$ref": "#/$defs/text"},
+        "scope": {"$ref": "#/$defs/text"},
+        "url": {"type": "string", "format": "uri", "pattern": "^https://"},
+        "edition": {"$ref": "#/$defs/text"},
+        "amendment": {"$ref": "#/$defs/optionalText"},
+        "published_on": {"$ref": "#/$defs/optionalDate"},
+        "consolidated_on": {"$ref": "#/$defs/optionalDate"},
+        "effective_from": {"$ref": "#/$defs/optionalDate"},
+        "effective_until": {"$ref": "#/$defs/optionalDate"},
+        "checked_on": {"$ref": "#/$defs/date"},
+        "check_until": {"$ref": "#/$defs/date"},
+        "accessible": {"type": "boolean"},
+        "owner": {"$ref": "#/$defs/optionalText"},
+        "review": {"anyOf": [{"$ref": "#/$defs/review"}, {"type": "null"}]},
+        "rights_id": {"$ref": "#/$defs/text"},
+        "dependent_outputs": {
+          "type": "array", "minItems": 1, "uniqueItems": true,
+          "items": {"$ref": "#/$defs/text"}
+        }
+      }
+    }
+  }
+}
