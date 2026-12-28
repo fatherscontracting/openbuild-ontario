@@ -1,12 +1,13 @@
 """Console script and python -m entry point."""
 
 import argparse
+from decimal import Decimal, InvalidOperation
 import json
 import sys
 from typing import NoReturn
 
 from . import __version__, operations, run
-from .results import encode, failure
+from .results import Envelope, encode, failure
 
 
 class _Parser(argparse.ArgumentParser):
@@ -22,6 +23,32 @@ def _unique_object(pairs: list[tuple[str, object]]) -> dict[str, object]:
     return fields
 
 
+def _estimate_float(raw: str) -> float:
+    # A silently shortened percentage could change a whole-package count.
+    number = float(raw)
+    try:
+        if Decimal(raw) == Decimal(str(number)):
+            return number
+    except InvalidOperation:
+        pass
+    raise ValueError("Estimate number cannot round-trip through JSON.")
+
+
+def _print_result(envelope: Envelope) -> None:
+    result = envelope["result"]
+    assert result is not None
+    for key, value in result.items():
+        unit = envelope["units"][key]
+        if unit == "1" and key != "value":
+            print(f"{key}: {value}")
+            continue
+        # Formatting an integer with .2f would first convert it to a float.
+        display = f"{value}.00" if isinstance(value, int) else f"{value:.2f}"
+        label = "" if key == "value" else f"{key}: "
+        suffix = "" if unit == "1" else f" {unit}"
+        print(label + display + suffix)
+
+
 def main() -> int:
     parser = _Parser(prog="openbuild", allow_abbrev=False)
     parser.add_argument("--version", action="version", version=__version__)
@@ -29,13 +56,20 @@ def main() -> int:
     parser.add_argument("operation", help=f"Available operations: {available}")
     parser.add_argument("measurement", nargs="?", help="For convert, e.g. '5 ft 3 1/2 in'")
     parser.add_argument("--to", action="append", help="Target unit for convert")
+    slab = parser.add_argument_group("slab")
+    fields = ("length", "width", "thickness", "waste_percent", "purchase_step", "bag_yield")
+    for field in fields:
+        slab.add_argument("--" + field.replace("_", "-"), action="append")
     parser.add_argument("--inputs", action="append", help="JSON object of operation inputs")
     parser.add_argument("--json", action="store_true", help="Print a JSON envelope")
     try:
         args = parser.parse_intermixed_args()
-        if len(args.to or []) > 1 or len(args.inputs or []) > 1:
-            parser.error("Supply --to or --inputs only once.")
+        options = {key: getattr(args, key) for key in fields if getattr(args, key)}
+        if any(len(values or []) > 1 for values in (args.to, args.inputs, *options.values())):
+            parser.error("Supply each option only once.")
         shorthand = args.measurement is not None or args.to is not None
+        if options and (args.operation != "slab" or args.inputs or shorthand):
+            parser.error("Use slab options alone or supply --inputs.")
         if shorthand and (
             args.operation != "convert" or args.inputs is not None
             or args.measurement is None or args.to is None
@@ -47,13 +81,22 @@ def main() -> int:
     else:
         as_json = args.json
         try:
-            if shorthand:
+            if options:
+                inputs = {key: values[0] for key, values in options.items()}
+                if "waste_percent" in inputs:
+                    inputs["waste_percent"] = json.loads(
+                        inputs["waste_percent"], parse_float=_estimate_float,
+                    )
+            elif shorthand:
                 inputs = {"measurement": args.measurement, "to": args.to[0]}
             else:
                 raw = args.inputs[0] if args.inputs else "{}"
-                inputs = json.loads(raw, object_pairs_hook=_unique_object)
+                estimate = args.operation in operations() and args.operation != "convert"
+                inputs = json.loads(raw, object_pairs_hook=_unique_object,
+                                    parse_float=_estimate_float if estimate else float)
         except (ValueError, RecursionError):
-            envelope = failure(args.operation, "invalid_inputs", "Expected JSON with unique keys.")
+            envelope = failure(args.operation, "invalid_inputs",
+                               "Expected JSON with unique keys and representable numbers.")
         else:
             envelope = run(args.operation, inputs)
 
@@ -63,12 +106,5 @@ def main() -> int:
     elif error:
         print(f"{error['code']}: {error['message']}", file=sys.stderr)
     else:
-        result = envelope["result"]
-        assert result is not None
-        value = result["value"]
-        # Formatting an integer with .2f would first convert it to a float.
-        display = f"{value}.00" if isinstance(value, int) else f"{value:.2f}"
-        if envelope["operation"] == "convert":
-            display += " " + envelope["units"]["value"]
-        print(display)
+        _print_result(envelope)
     return 1 if error else 0

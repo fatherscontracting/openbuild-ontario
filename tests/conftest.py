@@ -1,11 +1,15 @@
 """Shared runner for the console script installed in the test environment."""
 
+import json
 import os
 from pathlib import Path
 import subprocess
 import sysconfig
 
 import pytest
+
+from openbuild_ontario import operations, run
+from openbuild_ontario.results import encode
 
 
 @pytest.fixture
@@ -23,3 +27,60 @@ def installed_cli(tmp_path):
         )
 
     return invoke
+
+
+@pytest.fixture
+def check_estimate(installed_cli, tmp_path):
+    """Replay an estimate fixture through both public entry points."""
+    def check(case):
+        operation = case["operation"]
+        inputs = case["inputs"]
+        assert operation in operations()
+        assert operation not in operations(mcp_only=True)
+        api = run(operation, inputs)
+        assert run(operation, inputs) == api
+        assert api["schema_version"] == 1
+        assert api["operation"] == operation
+        assert api["units"] == case["units"]
+        assert api["warnings"] == []
+        if "error" in case:
+            assert api["error"]["code"] == case["error"]
+            assert api["error"]["message"]
+            assert api["inputs"] == api["provenance"] == {}
+            assert api["assumptions"] == []
+            assert api["result"] is None
+        else:
+            assert api["error"] is None
+            assert api["inputs"] == {"waste_percent": 0, **inputs}
+            assert api["provenance"] == {"source": operation, "version": "1"}
+            assert api["assumptions"]
+            assert api["result"] == pytest.approx(case["expected"], abs=case["tolerance"])
+            for name, unit in case["units"].items():
+                if unit == "1":
+                    assert type(api["result"][name]) is int
+                    assert api["result"][name] == case["expected"][name]
+
+        args = (operation, "--inputs", json.dumps(inputs))
+        for _ in range(2):
+            command = installed_cli(*args, "--json")
+            assert command.returncode == (1 if "error" in case else 0)
+            assert command.stderr == ""
+            assert command.stdout == encode(api) + "\n"
+            assert json.loads(command.stdout) == api
+        display = installed_cli(*args)
+        if "error" in case:
+            assert display.returncode == 1
+            assert display.stdout == ""
+            assert display.stderr.startswith(case["error"] + ":")
+        else:
+            assert display.returncode == 0
+            assert display.stderr == ""
+            lines = display.stdout.splitlines()
+            assert len(lines) == len(case["expected"])
+            for name, value in case["expected"].items():
+                unit = case["units"][name]
+                shown = str(value) if unit == "1" else f"{value:.2f} {unit}"
+                assert f"{name}: {shown}" in lines
+        assert not list(tmp_path.iterdir())
+
+    return check

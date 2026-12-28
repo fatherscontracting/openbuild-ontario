@@ -1,7 +1,7 @@
 # OpenBuild Ontario
 
-An offline Python library and command line for construction measurements.
-It has no estimators yet.
+An offline Python library and command line for construction measurements,
+concrete volumes and finish quantities.
 
 ## Try it locally
 
@@ -72,6 +72,87 @@ mil = Unit("mil", "length", Fraction(254, 10_000_000))
 thickness = parse_measurement("6 mil", extra_units=(mil,))
 assert thickness.to(UNITS["in"]).value == Fraction(6, 1000)
 ```
+
+## Estimate concrete and finishes
+
+Run any operation below with `openbuild ID --inputs '…' --json` or
+`openbuild_ontario.run(ID, inputs)`. Slab also accepts named flags for
+each field, with hyphens replacing underscores. Use only one input form.
+
+```sh
+uv run --locked openbuild slab --length "20 ft" --width "12 ft" --thickness "4 in" --waste-percent 10 --json
+uv run --locked openbuild tile --inputs '{"area":"100 ft2","openings":["20 ft2"],"waste_percent":10,"pack_area":"20 ft2"}'
+```
+
+The slab gives 80 ft³ (2.26534772736 m³) net. The allowance adds
+0.226534772736 m³ for 2.491882500096 m³ gross. Add
+`--purchase-step "0.1 m3"` for 25 increments or 2.5 m³ purchased.
+The tile example gives 80 ft² net, 8 ft² allowance and 88 ft² gross.
+Five packs cover 100 ft².
+
+```python
+import openbuild_ontario as ob
+
+paint = ob.run("paint", {
+    "area": "100 ft2", "openings": ["20 ft2"], "coats": 2,
+    "coverage_per_litre": "100 ft2", "can_size": "1 L",
+})
+assert paint["result"] == {
+    "net_area": 80, "net": 1.6, "allowance": 0, "gross": 1.6,
+    "cans": 2, "purchase": 2,
+}
+```
+
+Use positive measurement strings as for `convert`. Mixed units of the
+same dimension work. Lists accept up to 100 entries. All operations
+accept optional `waste_percent`, a nonnegative JSON number (default 0).
+Supply 10 for 10%. Missing required fields, extra fields, contradictory
+choices and nonpositive measurements give `invalid_inputs`. A wrong
+dimension gives `dimension_mismatch`.
+
+| Operation | Required fields | Purchase option or count |
+| --- | --- | --- |
+| `slab` | `length`, `width`, `thickness` | Optional step or bags |
+| `footing` | `length`, `width`, `depth` | Optional step or bags |
+| `cylinder` | `height` and exactly one of `radius` or `diameter` | Optional step or bags |
+| `combined_pour` | `volumes`, a nonempty list of compatible net volumes | Optional step or bags |
+| `bags` | Net `volume` and `bag_yield` | `bags` |
+| `wall_area` | `area` | No packaging |
+| `drywall` | `area`, `sheet_area` | `sheets` |
+| `tile`, `flooring` | `area`, `pack_area` | `packs` |
+| `paint` | `area`, positive integer `coats`, `coverage_per_litre` (area per coat for 1 L) | Optional `can_size` volume gives `cans` |
+| `trim` | `length` | Optional `piece_length` gives `pieces` |
+
+**Concrete** uses uniform rectangular dimensions or π × radius² × height.
+Results use m³ and include `net_ft3` in ft³. Sum compatible volumes before
+applying waste. Specify either `purchase_step` (volume per increment,
+count `increments`) or `bag_yield` (volume per bag, count `bags`).
+Volume only. No order minimum, strength, reinforcement or design sizing.
+
+**Finishes** take measured areas or a trim length. For any operation
+taking `area`, optionally list the areas of `openings` to subtract once.
+Openings may equal the supplied area (zero purchase) but cannot exceed it.
+Use the input area or length unit for results, with compound feet and
+inches expressed in inches. Paint reports `net_area` in the input area
+unit, then multiplies by coats and divides by coverage to get net litres.
+Supply your own coverage, waste and packaging. Estimates exclude layout,
+cuts, prices and inferred site conditions.
+
+**Formula v1** identifies the operation in `provenance.source` and uses
+version `"1"`. Inputs retain trimmed measurements and explicit waste.
+Each estimate reports `net`, `allowance` (net × waste percent / 100) and
+`gross` (net + allowance). Only when a purchase size is supplied, divide
+gross by size and round up once to a whole count (unit `1`). Multiply
+count by size for `purchase` in the gross unit. Assumptions record waste,
+rounding and exclusions. Text shows quantities to two places and whole
+counts. Use JSON for downstream calculations.
+
+Calculations use exact fractions through purchase rounding, with π fixed
+at 3.141592653589793238462643383279502884. Float percentages use their
+shortest round-trip decimal. The CLI rejects percentages that lose decimal
+value on JSON round trip. Results use the same integer and float convention
+as conversions. Fractional results outside the finite nonzero float range
+give `invalid_inputs`.
 
 ## JSON contract
 
@@ -160,10 +241,9 @@ a final `unknown_operation` response with exit 1.
    `src/openbuild_ontario/__init__.py`. Both interfaces dispatch through `run`.
 2. Map named CLI arguments to the same inputs in `cli.py` and add a text
    renderer for the result. Keep `--inputs` available for JSON fixture replay.
-   The following IDs and command spellings are reserved for future work.
+   The following command spelling is reserved for future work.
 
    ```sh
-   openbuild slab --length "20 ft" --width "12 ft" --thickness "4 in" --waste-percent 10 --json
    openbuild lookup "pluming permit" --municipality Toronto --json
    ```
 

@@ -5,6 +5,8 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from importlib.metadata import version
 
+from .concrete import concrete
+from .finishes import finishes
 from .results import Envelope, encode, failure
 from .units import convert
 
@@ -38,6 +40,17 @@ def _fixture(operation: str, inputs: dict[str, object]) -> Envelope:
 _OPERATIONS = {
     "fixture": Operation(_fixture, public=False),
     "convert": Operation(convert),
+    "slab": Operation(concrete),
+    "footing": Operation(concrete),
+    "cylinder": Operation(concrete),
+    "combined_pour": Operation(concrete),
+    "bags": Operation(concrete),
+    "wall_area": Operation(finishes),
+    "drywall": Operation(finishes),
+    "paint": Operation(finishes),
+    "tile": Operation(finishes),
+    "flooring": Operation(finishes),
+    "trim": Operation(finishes),
 }
 
 
