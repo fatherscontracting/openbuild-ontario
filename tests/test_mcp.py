@@ -1,0 +1,163 @@
+"""Independent line client for the installed console script."""
+
+import importlib.util
+import json
+import os
+from pathlib import Path
+import subprocess
+import sysconfig
+
+import pytest
+
+from openbuild_ontario import __version__, operations, run
+from openbuild_ontario.mcp_schemas import SCHEMAS
+from openbuild_ontario.mcp_server import MAX_REQUEST, MAX_RESPONSE
+from openbuild_ontario.results import encode
+
+
+REQUIRED = {
+    "convert", "slab", "footing", "cylinder", "combined_pour", "bags",
+    "wall_area", "drywall", "paint", "tile", "flooring", "trim",
+    "cost_estimate", "markup_margin", "compare_quotes", "snapshot_status",
+    "route_project", "area_fee", "lookup",
+}
+FIXTURES = Path(__file__).parent / "fixtures"
+GROUPS = ("concrete", "estimating", "fees", "finishes", "lookup", "references", "routing", "units")
+# Missing required fields and wrong JSON types fail before domain dispatch.
+SCHEMA_ERRORS = {("concrete", 7), ("estimating", 3), ("fees", 7), ("routing", 5)}
+
+
+def test_reviewed_inventory():
+    approved = set(operations(mcp_only=True))
+    assert REQUIRED <= approved == SCHEMAS.keys()
+    assert approved <= set(operations())
+    assert approved.isdisjoint({"fixture", "search_standard", "fetch_data"})
+
+
+def request(i, method, **params):
+    return {"jsonrpc": "2.0", "id": i, "method": method, "params": params}
+
+
+def call(i, name, arguments):
+    return request(i, "tools/call", name=name, arguments=arguments)
+
+
+INIT = request(0, "initialize", protocolVersion="2025-11-25", capabilities={},
+               clientInfo={"name": "wire-test", "version": "1"})
+READY = {"jsonrpc": "2.0", "method": "notifications/initialized"}
+LIST = request(1, "tools/list")
+
+
+@pytest.fixture
+def exchange(tmp_path):
+    if importlib.util.find_spec("mcp") is None:
+        pytest.skip("Install the mcp extra to exercise real stdio.")
+    executable = Path(sysconfig.get_path("scripts")) / (
+        "openbuild-mcp.exe" if os.name == "nt" else "openbuild-mcp"
+    )
+    env = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1", "HOME": str(tmp_path)}
+    env.pop("PYTHONPATH", None)
+
+    def send(*messages):
+        wire = b"".join((m if isinstance(m, bytes) else json.dumps(m).encode()) + b"\n"
+                        for m in messages)
+        proc = subprocess.run([executable], input=wire, capture_output=True,
+                              cwd=tmp_path, env=env, timeout=20, check=True)
+        assert not proc.stderr
+        assert not list(tmp_path.iterdir())
+        lines = proc.stdout.split(b"\n")
+        assert lines.pop() == b""
+        assert all(len(line) < MAX_RESPONSE for line in lines)
+        replies = list(map(json.loads, lines))
+        assert all(r["jsonrpc"] == "2.0" and "id" in r for r in replies)
+        return replies
+
+    return send
+
+
+def test_all_tools_over_stdio(exchange):
+    from jsonschema import Draft202012Validator
+
+    cases = []
+    for group in GROUPS:
+        rows = json.loads((FIXTURES / f"{group}.json").read_text(encoding="utf-8"))
+        for i, row in enumerate(rows):
+            cases.append((row["operation"], row["inputs"], (group, i) in SCHEMA_ERRORS))
+        if group == "fees":
+            fee = rows[1]["inputs"]
+    # The fixture for invalid footing lacks depth. Also exercise a domain failure.
+    cases.append(("footing", {"length": "2 m", "width": "50 cm", "depth": "3 m2"}, False))
+    cases.append(("area_fee", dict(fee, event_date=fee["valid_until"]), False))
+    calls = [call(i, name, args) for i, (name, args, _) in enumerate(cases, 2)]
+    init, listing, *responses = exchange(INIT, READY, LIST, *calls)
+    assert init["id"] == 0 and init["result"]["protocolVersion"] == "2025-11-25"
+    assert init["result"]["serverInfo"]["version"] == __version__
+    assert init["result"]["capabilities"].keys() == {"tools"}
+    assert listing["id"] == 1
+    tools = listing["result"]["tools"]
+    assert [tool["name"] for tool in tools] == operations(mcp_only=True)
+    for tool in tools:
+        assert tool["annotations"]["readOnlyHint"] is True
+        assert tool["annotations"]["openWorldHint"] is False
+        assert tool["inputSchema"] == SCHEMAS[tool["name"]][1]
+        Draft202012Validator.check_schema(tool["inputSchema"])
+
+    covered = set()
+    for i, (case, response) in enumerate(zip(cases, responses, strict=True), 2):
+        name, args, rejected = case
+        assert response["id"] == i
+        api = run(name, args)
+        if rejected:
+            assert api["error"]["code"] == "invalid_inputs"
+            assert response["error"]["code"] == -32602 and "result" not in response
+            continue
+        error = api["error"] is not None
+        assert response["result"] == {
+            "structuredContent": api, "isError": error,
+            "content": [{"type": "text", "text": encode(api)}],
+        }
+        covered.add((name, error))
+    assert covered == {(name, error) for name in operations(mcp_only=True) for error in (True, False)}
+    expired = responses[-1]["result"]["structuredContent"]["result"]
+    assert expired["in_interval"] is expired["schedule_eligible"] is False
+    assert expired["city_estimate"] is None and expired["generic_amount"] == "120.00"
+
+
+def test_session_and_recovery(exchange):
+    bad_notice = dict(READY, params={"_meta": "private"})
+    replies = exchange(
+        LIST, request(2, "initialize"), INIT, bad_notice, LIST, READY, INIT,
+        request("ping", "ping"), request(3, "resources/read", uri="file:///private"),
+        b"{private", b"\xff", b"[]", b'{"id":1,"id":2}', b'{"n":NaN}', b'{"n":1e999}',
+        b" " * MAX_REQUEST + json.dumps(LIST).encode(), LIST,
+    )
+    assert [r.get("error", {}).get("code") for r in replies] == [
+        -32600, -32602, None, -32600, -32600, None, -32601,
+        -32700, -32700, -32600, -32700, -32700, -32700, -32600, None,
+    ]
+    assert replies[5]["id"] == "ping" and replies[5]["result"] == {}
+    assert replies[-1]["result"]["tools"]
+    assert "private" not in json.dumps(replies)
+
+
+def test_closed_inputs(exchange):
+    bad = [
+        ("fixture", {"value": 1}), ("search_standard", {}), ("fetch_data", {}),
+        ("private", {}), ("lookup", ["private"]), ("lookup", {"query": "x" * 257}),
+        ("lookup", {"query": "permit", "path": "private"}),
+        ("lookup", {"query": "permit", "url": "https://private.example"}),
+        ("lookup", {"query": "../private"}), ("lookup", {"query": "read /private/data"}),
+        ("lookup", {"query": "file:///private"}), ("lookup", {"query": "https://private.example"}),
+        ("route_project", {"as_of": "2026-12-28", "scope": [r"C:\private"]}),
+        ("combined_pour", {"volumes": ["1 m3"] * 101}),
+        ("trim", {"length": "1 m", "waste_percent": 1e30}),
+        ("compare_quotes", {"scopes": ["tile"], "a": {"currency": "CAD", "lines": []},
+                            "b": {"currency": "CAD", "lines": [{"scope": "tile",
+                                  "status": "unknown", "path": "private"}]}}),
+    ]
+    init, *replies = exchange(INIT, READY, *(call(i, *pair) for i, pair in enumerate(bad, 1)))
+    assert "result" in init and len(replies) == len(bad)
+    for i, reply in enumerate(replies, 1):
+        assert reply["id"] == i and "result" not in reply
+        assert reply["error"]["code"] == -32602
+    assert "private" not in json.dumps(replies)

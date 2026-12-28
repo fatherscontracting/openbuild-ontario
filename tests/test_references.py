@@ -20,7 +20,7 @@ LIMIT = "Reference metadata only. No project decisions or regulated calculations
 @pytest.mark.parametrize("case", CASES)
 def test_contract(case, installed_cli, tmp_path):
     op, inputs = case["operation"], case["inputs"]
-    assert op in operations() and op not in operations(mcp_only=True)
+    assert op in operations() and op in operations(mcp_only=True)
     args = (op, "--inputs", json.dumps(inputs))
     api = run(op, inputs)
     assert run(op, inputs) == api

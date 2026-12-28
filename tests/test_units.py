@@ -15,7 +15,7 @@ CASES = json.loads((Path(__file__).parent / "fixtures/units.json").read_text(enc
 def test_registration(installed_cli):
     assert "convert" in operations()
     assert "convert" in installed_cli("--help").stdout
-    assert "convert" not in operations(mcp_only=True)
+    assert "convert" in operations(mcp_only=True)
 
 
 @pytest.mark.parametrize("case", CASES)

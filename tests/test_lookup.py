@@ -20,7 +20,7 @@ TODAY = "2026-12-28"
 @pytest.mark.parametrize("case", CASES)
 def test_contract(case, installed_cli, tmp_path):
     op, inputs = case["operation"], case["inputs"]
-    assert op in operations() and op not in operations(mcp_only=True)
+    assert op in operations() and op in operations(mcp_only=True)
     assert case["tolerance"] == 0
     invalid = "error" in case
     api = run(op, inputs)

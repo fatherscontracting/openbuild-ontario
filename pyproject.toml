@@ -6,7 +6,11 @@ readme = "README.md"
 requires-python = ">=3.11"
 dependencies = []
 
+[project.optional-dependencies]
+mcp = ["mcp==1.30.0", "jsonschema>=4.20,<5"]
+
 [project.scripts]
+openbuild-mcp = "openbuild_ontario.mcp_server:main"
 openbuild = "openbuild_ontario.cli:main"
 
 [build-system]

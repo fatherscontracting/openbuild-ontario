@@ -24,7 +24,7 @@ def replay(operation, inputs, installed_cli):
 def test_estimating_contract(case, installed_cli, tmp_path):
     operation, inputs = case["operation"], case["inputs"]
     assert operation in operations()
-    assert operation not in operations(mcp_only=True)
+    assert operation in operations(mcp_only=True)
     api = replay(operation, inputs, installed_cli)
     assert api == replay(operation, inputs, installed_cli)
     assert api["schema_version"] == 1

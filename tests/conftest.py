@@ -36,7 +36,7 @@ def check_estimate(installed_cli, tmp_path):
         operation = case["operation"]
         inputs = case["inputs"]
         assert operation in operations()
-        assert operation not in operations(mcp_only=True)
+        assert operation in operations(mcp_only=True)
         api = run(operation, inputs)
         assert run(operation, inputs) == api
         assert api["schema_version"] == 1
@@ -91,7 +91,7 @@ def check_project(installed_cli, tmp_path):
     """Exact fixture replay for municipal questions and caller-supplied fees."""
     def check(case, assumption):
         op, inputs = case["operation"], case["inputs"]
-        assert op in operations() and op not in operations(mcp_only=True)
+        assert op in operations() and op in operations(mcp_only=True)
         assert case["tolerance"] == 0
         invalid = "error" in case
         api = run(op, inputs)

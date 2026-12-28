@@ -8,8 +8,11 @@ status, [offline lookup](#find-an-authority-offline) and
 ## Try it locally
 
 Use Python 3.11 or later and uv (verified with 0.14.0). Initial provisioning
-may download Python, build tools and development dependencies. The installed
-wheel uses only the standard library and needs no network or account.
+may download Python, build tools and development dependencies. The core wheel
+uses only the standard library and needs no network or account.
+For a local agent host, install the [optional MCP extra](docs/mcp.md) with
+`uv sync --locked --extra mcp` and point the host at the installed
+`openbuild-mcp` executable. It serves read-only tools over stdio.
 
 ```sh
 uv sync --locked
@@ -448,16 +451,18 @@ a final `unknown_operation` response with exit 1.
    fields, normalize units and return a versioned `results.Envelope` or
    `results.failure`. Record assumptions, source or formula version and
    warnings. Register it once in `_OPERATIONS` in
-   `src/openbuild_ontario/__init__.py`. Both interfaces dispatch through `run`.
+   `src/openbuild_ontario/__init__.py`. All interfaces dispatch through `run`.
 2. Map named CLI arguments to the same inputs in `cli.py` and add a text
    renderer for the result. Keep `--inputs` available for JSON fixture replay.
    See [lookup](#find-an-authority-offline) for an example.
 
 3. Keep test operations private with `public=False`. The public list is
-   `operations()`. Future local MCP tools must use `operations(mcp_only=True)`.
+   `operations()`. Local MCP tools use `operations(mcp_only=True)`.
    Set `mcp=True` only after reviewing a public, bounded, read-only operation
    with input and output limits, no network, shell or arbitrary file access.
-   No tools are exposed yet.
+   Add a closed input schema and description in `mcp_schemas.py`, then
+   include success and domain-error fixtures in `tests/test_mcp.py`. Check
+   the installed server with `uv run --locked --extra mcp pytest -q`.
 4. Add a JSON array in `tests/fixtures/<group>.json` following
    [contract.json](tests/fixtures/contract.json). Each case has `operation`,
    `inputs`, expected `units`, absolute numeric `tolerance` (0 for exact)
