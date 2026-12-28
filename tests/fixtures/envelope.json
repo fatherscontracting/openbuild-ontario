@@ -1,0 +1,60 @@
+[
+  {
+    "operation": "thermal_resistance", "inputs": {"measurement": "10 R", "to": "RSI"},
+    "expected": {"value": 1.761102}, "units": {"value": "RSI"}, "tolerance": 0.0000005
+  },
+  {
+    "operation": "thermal_resistance", "inputs": {"measurement": "2 m²·K/W", "to": "R"},
+    "expected": {"value": 11.356526}, "units": {"value": "R"}, "tolerance": 0.000001
+  },
+  {
+    "operation": "thermal_resistance", "inputs": {"measurement": "0 RSI", "to": "R"},
+    "error": "invalid_inputs", "units": {}, "tolerance": 0
+  },
+  {
+    "operation": "insulation", "inputs": {"area": "10 m²", "pack_area": "25000 cm²"},
+    "expected": {"net": 10, "allowance": 0, "gross": 10, "packs": 4, "purchase": 10},
+    "units": {"net": "m2", "allowance": "m2", "gross": "m2", "packs": "1", "purchase": "m2"}, "tolerance": 0
+  },
+  {
+    "operation": "insulation", "inputs": {"area": "12 m²", "openings": ["1 m²", "1 m2"], "pack_area": "2.5 m2", "waste_percent": 1},
+    "expected": {"net": 10, "allowance": 0.1, "gross": 10.1, "packs": 5, "purchase": 12.5},
+    "units": {"net": "m2", "allowance": "m2", "gross": "m2", "packs": "1", "purchase": "m2"}, "tolerance": 0
+  },
+  {
+    "operation": "insulation", "inputs": {"area": "10 m²", "pack_area": "2 m"},
+    "error": "dimension_mismatch", "units": {}, "tolerance": 0
+  },
+  {
+    "operation": "airflow", "inputs": {"measurement": "1 m³/s", "to": "L/s"},
+    "expected": {"value": 1000}, "units": {"value": "L/s"}, "tolerance": 0
+  },
+  {
+    "operation": "airflow", "inputs": {"measurement": "100 ft3/min", "to": "L/s"},
+    "expected": {"value": 47.19474}, "units": {"value": "L/s"}, "tolerance": 0.000005
+  },
+  {
+    "operation": "airflow", "inputs": {"measurement": "1 m³", "to": "L/s"},
+    "error": "dimension_mismatch", "units": {}, "tolerance": 0
+  },
+  {
+    "operation": "conduction", "inputs": {"area": "10 m²", "delta": "20 K", "total_rsi": "2 m²·K/W"},
+    "expected": {"heat_flow": 100}, "units": {"heat_flow": "W"}, "tolerance": 0
+  },
+  {
+    "operation": "conduction", "inputs": {"area": "100000 cm²", "delta": "-20 K", "total_rsi": "2 RSI"},
+    "expected": {"heat_flow": -100}, "units": {"heat_flow": "W"}, "tolerance": 0
+  },
+  {
+    "operation": "conduction", "inputs": {"area": "10 m²", "delta": "20 K", "total_rsi": "0 RSI"},
+    "error": "invalid_inputs", "units": {}, "tolerance": 0
+  },
+  {
+    "operation": "conduction", "inputs": {"area": "10 m²", "delta": "20 °C", "total_rsi": "2 RSI"},
+    "error": "invalid_inputs", "units": {}, "tolerance": 0
+  },
+  {
+    "operation": "conduction", "inputs": {"area": "10 m²", "delta": "20 K", "total_rsi": "2 RSI", "request": "size_heater"},
+    "error": "invalid_inputs", "units": {}, "tolerance": 0
+  }
+]

@@ -7,10 +7,13 @@ from importlib.metadata import version
 
 from .carpentry import materials
 from .concrete import concrete
+from .electrical import electrical
+from .envelope import envelope, insulation
 from .estimating import estimating
 from .fees import area_fee
 from .finishes import finishes
 from .lookup import lookup
+from .plumbing import plumbing
 from .references import snapshot_status
 from .results import Envelope, encode, failure
 from .routing import route_project
@@ -61,6 +64,17 @@ _OPERATIONS = {
     "member_count": Operation(materials, mcp=True),
     "cut_list": Operation(materials, mcp=True),
     "roof_area": Operation(materials, mcp=True),
+    "flow": Operation(plumbing, mcp=True),
+    "slope": Operation(plumbing, mcp=True),
+    "pressure": Operation(plumbing, mcp=True),
+    "power": Operation(electrical, mcp=True),
+    "energy": Operation(electrical, mcp=True),
+    "energy_cost": Operation(electrical, mcp=True),
+    "voltage_drop": Operation(electrical, mcp=True),
+    "thermal_resistance": Operation(envelope, mcp=True),
+    "airflow": Operation(envelope, mcp=True),
+    "conduction": Operation(envelope, mcp=True),
+    "insulation": Operation(insulation, mcp=True),
     "cost_estimate": Operation(estimating, mcp=True),
     "markup_margin": Operation(estimating, mcp=True),
     "compare_quotes": Operation(estimating, mcp=True),

@@ -1,5 +1,7 @@
 """Closed input shapes for reviewed operations. Domain rules stay in run()."""
 
+from .trades import FIELDS
+
 
 def _object(required, **optional):
     return {
@@ -41,6 +43,15 @@ def _estimate(*fields, **options):
 
 def _surface(*fields):
     return _estimate("area", *fields, openings=_array(_MEASURE))
+
+
+# All scalar trade inputs are bounded strings. An explicit design request
+# always refuses, even if accompanied by a valid set of measurements.
+def _trade(operation):
+    fields = dict.fromkeys(FIELDS[operation], _text(128))
+    if operation == "flow":
+        return _object({}, **fields, request=_text(128))
+    return _object(fields, request=_text(128))
 
 
 # Descriptions and schemas do not grant access. Only the registry can do so.
@@ -117,3 +128,22 @@ SCHEMAS = {
         _object({"query": {**_LABEL, "maxLength": 256}}, as_of=_DATE, **_PROJECT),
     ),
 }
+
+for _name, _description in {
+    "flow": "Supply two of flow (L/min), volume (L) and time (min) to find the third.",
+    "slope": "Calculate measured fall as a percentage of horizontal run. No sizing.",
+    "pressure": "Convert Pa, kPa or psi. No pressure recommendations.",
+    "power": "Multiply V by A for system DC or resistive_AC (single-phase RMS).",
+    "energy": "Multiply constant real power (W) by time (h).",
+    "energy_cost": "Apply a flat CAD/kWh rate to energy (Wh or kWh).",
+    "voltage_drop": "Supply system DC, current (A) and total two-wire loop resistance (ohm).",
+    "thermal_resistance": "Convert R (IT) and RSI (m²·K/W).",
+    "airflow": "Convert L/min, L/s, m3/s, m3/h or ft3/min. No ventilation design.",
+    "conduction": "Supply area, signed inside minus outside delta (K) and total RSI. One assembly.",
+}.items():
+    SCHEMAS[_name] = (_description, _trade(_name))
+
+SCHEMAS["insulation"] = (
+    "Estimate packs from supplied area and pack area. No required insulation.",
+    _estimate("area", "pack_area", openings=_array(_MEASURE), request=_text(128)),
+)

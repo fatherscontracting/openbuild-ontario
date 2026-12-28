@@ -19,14 +19,17 @@ REQUIRED = {
     "convert", "slab", "footing", "cylinder", "combined_pour", "bags",
     "wall_area", "drywall", "paint", "tile", "flooring", "trim",
     "board_feet", "member_count", "cut_list", "roof_area",
+    "flow", "slope", "pressure", "power", "energy", "energy_cost", "voltage_drop",
+    "thermal_resistance", "airflow", "conduction", "insulation",
     "cost_estimate", "markup_margin", "compare_quotes", "snapshot_status",
     "route_project", "area_fee", "lookup",
 }
 FIXTURES = Path(__file__).parent / "fixtures"
 GROUPS = ("concrete", "estimating", "fees", "finishes", "lookup", "materials",
-          "references", "routing", "units")
+          "references", "routing", "units", "trades", "envelope")
 # Missing required fields and wrong JSON types fail before domain dispatch.
-SCHEMA_ERRORS = {("concrete", 7), ("estimating", 3), ("fees", 7), ("routing", 5)}
+SCHEMA_ERRORS = {("concrete", 7), ("estimating", 3), ("fees", 7), ("routing", 5),
+                 ("trades", 14)}
 
 
 def test_reviewed_inventory():
@@ -160,6 +163,9 @@ def test_closed_inputs(exchange):
         ("cut_list", {"stock_length": "8 ft", "kerf": "0 in", "pieces": ["1 ft"] * 101}),
         ("cut_list", {"stock_length": "8 ft", "kerf": "0 in", "pieces": ["1" * 31 + " in"]}),
         ("roof_area", {"projection": "4 m2", "rise": "1 m", "run": "1 m", "pitch": 1}),
+        ("flow", {"time": "2 min", "flow": "1 L/s", "path": "private"}),
+        ("power", {"system": "DC", "voltage": "12 V", "current": "0" * 127 + " A"}),
+        ("insulation", {"area": "2 m2", "pack_area": "1 m2", "openings": ["1 m2"] * 101}),
         ("trim", {"length": "1 m", "waste_percent": 1e30}),
         ("compare_quotes", {"scopes": ["tile"], "a": {"currency": "CAD", "lines": []},
                             "b": {"currency": "CAD", "lines": [{"scope": "tile",

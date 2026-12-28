@@ -39,8 +39,17 @@ directly as its arguments.
 | `slab`, `footing`, `cylinder`, `combined_pour`, `bags` | Calculate volume, allowance and order rounding from supplied dimensions or yields. |
 | `wall_area`, `drywall`, `paint`, `tile`, `flooring`, `trim` | Apply supplied openings, coverage and package sizes. |
 | `board_feet`, `member_count`, `cut_list`, `roof_area` | Use [actual dimensions, spacing, stock and slope](../README.md#carpentry-and-roof-geometry). No engineering recommendations. |
+| `flow`, `slope`, `pressure` | Solve constant flow, measure slope or convert pressure units. |
+| `power`, `energy`, `energy_cost`, `voltage_drop` | Use supplied electrical magnitudes, elapsed time, flat rates or total DC loop resistance. |
+| `thermal_resistance`, `airflow`, `conduction`, `insulation` | Convert units, calculate signed steady heat flow for one assembly or count packs. |
 | `cost_estimate`, `markup_margin`, `compare_quotes` | Use supplied rates, prices and scopes. Keep unpriced gaps visible. |
 | `area_fee`, `route_project`, `lookup`, `snapshot_status` | Apply generic fee arithmetic or read fixed packaged metadata for questions, dated links and refusals. |
+
+See [trade calculations](../README.md#trade-calculations) for fields,
+units, signs and exclusions. Supply only the measured inputs. Adding
+`request` to a valid trade call returns an explicit design refusal with
+`isError` and no calculation. Each scalar input is at most 128 characters.
+Insulation accepts at most 100 openings and returns a single pack count.
 
 The registry excludes the private fixture, imports and standards search.
 There is no shell, file or URL tool. Do not send paths, documents or

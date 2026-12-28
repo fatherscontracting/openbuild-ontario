@@ -62,7 +62,7 @@ _SINGLE = re.compile(rf"({_NUMBER})[ \t]*([^\s0-9]\S*)")
 _COMPOUND = re.compile(rf"""([0-9]+)[ \t]*(?:ft|'|′)[ \t]*({_NUMBER})[ \t]*(?:in|"|″)""")
 
 
-def _unit(symbol: str, extra_units: tuple[Unit, ...] = ()) -> Unit:
+def resolve_unit(symbol: str, extra_units: tuple[Unit, ...] = ()) -> Unit:
     name = symbol.replace("²", "2").replace("³", "3")
     name = _ALIASES.get(name, name)
     if name in UNITS:
@@ -99,7 +99,7 @@ def parse_measurement(text: str, *, extra_units: tuple[Unit, ...] = ()) -> Quant
         return Quantity(12 * int(feet) + inches, UNITS["in"])
     if match := _SINGLE.fullmatch(text):
         amount, symbol = match.groups()
-        return Quantity(_amount(amount), _unit(symbol, extra_units))
+        return Quantity(_amount(amount), resolve_unit(symbol, extra_units))
     raise ValueError("Expected an unsigned measurement with explicit units.")
 
 
@@ -110,7 +110,7 @@ def convert(operation: str, inputs: dict[str, object]) -> Envelope:
         return failure(operation, "invalid_inputs", "Expected strings 'measurement' and 'to'.")
     try:
         source = parse_measurement(measurement)
-        result = source.to(_unit(target.strip()))
+        result = source.to(resolve_unit(target.strip()))
     except DimensionError as exc:
         return failure(operation, "dimension_mismatch", str(exc))
     except ValueError as exc:

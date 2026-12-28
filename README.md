@@ -2,7 +2,7 @@
 
 An offline Python library and command line for construction measurements,
 concrete volumes, finish quantities, [carpentry and roof geometry](#carpentry-and-roof-geometry),
-costs, quote comparisons, Ontario reference
+[trade calculations](#trade-calculations), costs, quote comparisons, Ontario reference
 status, [offline lookup](#find-an-authority-offline) and
 [municipal questions and fee arithmetic](docs/fees.md). The
 [browser bundle](#offline-browser-calculators) brings five material estimates
@@ -207,6 +207,88 @@ In both formats the lengths inside each board are exact integer or fraction
 strings in the stock unit (`units.boards`, inches for compound feet and inches).
 See the [shared examples](tests/fixtures/materials.json) for output fields,
 `invalid_inputs` and `dimension_mismatch` cases.
+
+## Trade calculations
+
+Use supplied measurements only. No pipe or conductor selection, pressure
+limits, circuit decisions, required insulation, equipment sizing or code
+checks. A design question belongs with a qualified designer. See the
+[safety boundary](docs/safety.md). Adding a `request` field to a trade
+calculation refuses the entire call with `invalid_inputs` and the message
+`Refused: unsupported_design.` followed by a safe next step. No input
+or partial result is returned. Ask for arithmetic separately.
+
+```sh
+uv run --locked openbuild flow --flow "10 L/min" --time "6 min"
+uv run --locked openbuild slope --fall "20 mm" --run "2 m"
+uv run --locked openbuild pressure "1 kPa" --to Pa
+uv run --locked openbuild power --system DC --voltage "12 V" --current "2 A"
+uv run --locked openbuild energy --power "24 W" --time "2 h"
+uv run --locked openbuild energy_cost --energy "48 Wh" --rate "0.25 CAD/kWh"
+uv run --locked openbuild voltage_drop --system DC --current "2 A" --loop-resistance "0.5 Ω"
+uv run --locked openbuild thermal_resistance "10 R" --to RSI
+uv run --locked openbuild airflow "1 m³/s" --to L/s
+uv run --locked openbuild conduction --area "10 m²" --delta="-20 K" --total-rsi "2 m²·K/W"
+uv run --locked openbuild insulation --area "10 m²" --pack-area "25000 cm²"
+```
+
+For Python, MCP and `--inputs`, use the option names with underscores.
+The three conversions use `measurement` and `to`. Repeat `--opening` for
+each insulation opening or pass an `openings` array.
+
+```python
+from openbuild_ontario import run
+
+assert run("flow", {"volume": "60 L", "time": "6 min"})["result"] == {"flow": 10}
+assert run("voltage_drop", {
+    "current": "2 A", "system": "DC", "loop_resistance": "0.5 ohm",
+})["result"] == {"drop": 1}
+assert run("conduction", {
+    "area": "10 m2", "delta": "20 K", "total_rsi": "2 RSI",
+})["result"] == {"heat_flow": 100}
+```
+
+| Operation | Inputs and output |
+| --- | --- |
+| `flow` | Give any two of flow, volume and time. Volume (L) = constant flow (L/min) × time (min). Divide to find either missing factor. |
+| `slope` | 100 × measured fall / horizontal run in consistent length units. The example gives 1%. |
+| `pressure` | Convert Pa, kPa or psi, retaining the same pressure reference. |
+| `power` | V × A gives W. Supply system `DC` or `resistive_AC` (purely resistive single-phase, both readings RMS). Current may also use mA. |
+| `energy` | Constant real power (W or kW) × elapsed time gives Wh. |
+| `energy_cost` | Supplied energy (Wh or kWh) in kWh × flat CAD/kWh rate. The example gives 0.012 CAD before taxes or other charges. |
+| `voltage_drop` | DC only. Current × total two-wire loop resistance (Ω or ohm) gives V. Include both wires once. |
+| `thermal_resistance` | Convert R (ft²·h·°F/Btu IT) and RSI (m²·K/W). Use `R`, `RSI` or `m2·K/W`. |
+| `airflow` | Convert volumetric flow. Both flow operations accept L/min, L/s, m³/s, m³/h and ft³/min. |
+| `conduction` | Steady outward W = assembly area in m² × signed temperature difference in K / total RSI. Supply RSI or m²·K/W directly. Delta is inside minus outside. Negative means inward. Excludes infiltration, thermal bridges, solar and latent loads. One assembly only. |
+| `insulation` | Use the finish pack calculation with area, pack_area and optional openings and waste_percent. Subtract openings, apply waste and round up once. The example buys four packs. |
+
+Use the [measurement syntax](#convert-measurements) and case-sensitive
+symbols above. Time in s, min or h must be positive. Supply positive
+divisors, resistances and covered areas. Only delta accepts a leading
+`+` or `-`. Use K for this difference. Absolute temperatures and bare
+degrees are ambiguous. Trade units stay local to these operations.
+Text prints assumptions and the JSON numbers without further rounding.
+
+### Conversion precision
+
+The trade formulas and synthetic cases are original work (`original-code`,
+`original-docs`). For independent checks see the US National Institute
+of Standards and Technology,
+[SP 811 (2008), Appendix B.8](https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8)
+(checked 2026-12-28, [link only](data/rights.json), `nist-sp811`).
+Use exact fractions through the calculation, then JSON integer or Python
+float. SI prefixes are powers of ten. L = 0.001 m³, min = 60 s, h = 3600 s.
+A foot is 0.3048 m. Divide its cube by 60 to convert ft³/min to m³/s.
+For psi, divide 0.45359237 kg × 9.80665 m/s² by (0.0254 m)².
+For one International Table Btu use 0.45359237 × 4186.8 × 5/9 joules.
+Multiply R by 0.3048² × 3600 × (5/9) divided by that joule count for RSI.
+
+The [trade](tests/fixtures/trades.json) and [envelope](tests/fixtures/envelope.json)
+cases use independent seven-significant-digit reference factors, including
+0.1761102 for R to RSI and 5.678263 for the reverse direction. Allow half
+a last-place unit scaled by the input magnitude. Exact cases declare zero
+tolerance. The pressure, airflow and resistance round-trip tests allow
+an absolute error of 10⁻¹² in the starting unit at 17.25.
 
 ## Offline browser calculators
 

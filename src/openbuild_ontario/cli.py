@@ -8,9 +8,12 @@ from typing import NoReturn
 
 from . import __version__, operations, run
 from .results import Envelope, encode, failure
+from .trades import CONVERSIONS, FIELDS
 
 
 _FLAGS = {
+    **{op: (*fields, "request") for op, fields in FIELDS.items() if op not in CONVERSIONS},
+    "insulation": ("area", "pack_area", "waste_percent", "openings", "request"),
     "slab": ("length", "width", "thickness", "waste_percent", "purchase_step", "bag_yield"),
     "board_feet": ("length", "width", "thickness"),
     "member_count": ("span", "spacing"),
@@ -113,6 +116,14 @@ def _print_lookup(result) -> None:
 def _print_result(envelope: Envelope) -> None:
     result = envelope["result"]
     assert result is not None
+    if envelope["operation"] in FIELDS or envelope["operation"] == "insulation":
+        for assumption in envelope["assumptions"]:
+            print(assumption)
+        for key, value in result.items():
+            unit = envelope["units"][key]
+            suffix = "" if unit == "1" else f" {unit}"
+            print(f"{key}: {value}{suffix}")
+        return
     if envelope["operation"] == "cut_list":
         unit = envelope["units"]["boards"]
         print(f"stock_count: {result['stock_count']}")
@@ -156,14 +167,14 @@ def main() -> int:
     parser.add_argument("--version", action="version", version=__version__)
     available = ", ".join(operations()) or "none"
     parser.add_argument("operation", help=f"Available operations: {available}")
-    parser.add_argument("measurement", nargs="?", help="Measurement for convert or query for lookup")
+    parser.add_argument("measurement", nargs="?", help="Conversion measurement or lookup query")
     parser.add_argument("--municipality", action="append", help="Municipality for lookup")
-    parser.add_argument("--to", action="append", help="Target unit for convert")
-    named = parser.add_argument_group("slab and material measurements")
+    parser.add_argument("--to", action="append", help="Target unit for conversion")
+    named = parser.add_argument_group("slab, material and trade inputs")
     fields = dict.fromkeys(field for group in _FLAGS.values() for field in group)
     for field in fields:
-        if field == "pieces":
-            named.add_argument("--piece", dest="pieces", action="append", help="Repeat per piece")
+        if field in ("pieces", "openings"):
+            named.add_argument("--" + field[:-1], dest=field, action="append", help="Repeat per item")
         else:
             named.add_argument("--" + field.replace("_", "-"), action="append")
     parser.add_argument("--inputs", action="append", help="JSON object of operation inputs")
@@ -171,7 +182,7 @@ def main() -> int:
     try:
         args = parser.parse_intermixed_args()
         options = {key: getattr(args, key) for key in fields if getattr(args, key)}
-        single = [value for key, value in options.items() if key != "pieces"]
+        single = [value for key, value in options.items() if key not in ("pieces", "openings")]
         supplied = (args.to, args.inputs, args.municipality, *single)
         if any(len(values or []) > 1 for values in supplied):
             parser.error("Supply each option only once.")
@@ -183,10 +194,10 @@ def main() -> int:
             if args.inputs or args.to or args.measurement is None:
                 parser.error("Use lookup QUERY [--municipality CITY] or supply --inputs alone.")
         elif shorthand and (
-            args.operation != "convert" or args.inputs is not None
+            args.operation not in ("convert", *CONVERSIONS) or args.inputs is not None
             or args.measurement is None or args.to is None or args.municipality
         ):
-            parser.error("Use convert MEASUREMENT --to UNIT or supply --inputs alone.")
+            parser.error("Supply a conversion measurement and --to UNIT or use --inputs alone.")
     except ValueError as exc:
         as_json = "--json" in sys.argv[1:]
         envelope = failure("", "invalid_arguments", str(exc))
@@ -194,7 +205,7 @@ def main() -> int:
         as_json = args.json
         try:
             if options:
-                inputs = {key: values if key == "pieces" else values[0]
+                inputs = {key: values if key in ("pieces", "openings") else values[0]
                           for key, values in options.items()}
                 if "waste_percent" in inputs:
                     inputs["waste_percent"] = json.loads(

@@ -1,0 +1,90 @@
+[
+  {
+    "operation": "flow", "inputs": {"flow": "10 L/min", "time": "6 min"},
+    "expected": {"volume": 60}, "units": {"volume": "L"}, "tolerance": 0
+  },
+  {
+    "operation": "flow", "inputs": {"volume": "0.06 m³", "time": "360 s"},
+    "expected": {"flow": 10}, "units": {"flow": "L/min"}, "tolerance": 0
+  },
+  {
+    "operation": "flow", "inputs": {"flow": "1/6 L/s", "volume": "60 L"},
+    "expected": {"time": 6}, "units": {"time": "min"}, "tolerance": 0
+  },
+  {
+    "operation": "flow", "inputs": {"flow": "0 L/min", "volume": "60 L"},
+    "error": "invalid_inputs", "units": {}, "tolerance": 0
+  },
+  {
+    "operation": "flow", "inputs": {"time": "0 min", "volume": "60 L"},
+    "error": "invalid_inputs", "units": {}, "tolerance": 0
+  },
+  {
+    "operation": "slope", "inputs": {"fall": "20 mm", "run": "2 m"},
+    "expected": {"slope": 1}, "units": {"slope": "%"}, "tolerance": 0
+  },
+  {
+    "operation": "slope", "inputs": {"fall": "20 mm", "run": "0 ft"},
+    "error": "invalid_inputs", "units": {}, "tolerance": 0
+  },
+  {
+    "operation": "slope", "inputs": {"fall": "20 mm", "run": "2 m", "request": "size_drain"},
+    "error": "invalid_inputs", "units": {}, "tolerance": 0
+  },
+  {
+    "operation": "pressure", "inputs": {"measurement": "1 kPa", "to": "Pa"},
+    "expected": {"value": 1000}, "units": {"value": "Pa"}, "tolerance": 0
+  },
+  {
+    "operation": "pressure", "inputs": {"measurement": "1 psi", "to": "kPa"},
+    "expected": {"value": 6.894757}, "units": {"value": "kPa"}, "tolerance": 0.0000005
+  },
+  {
+    "operation": "pressure", "inputs": {"measurement": "1 kPa", "to": "L/s"},
+    "error": "dimension_mismatch", "units": {}, "tolerance": 0
+  },
+  {
+    "operation": "power", "inputs": {"voltage": "12 V", "current": "2 A", "system": "DC"},
+    "expected": {"power": 24}, "units": {"power": "W"}, "tolerance": 0
+  },
+  {
+    "operation": "power", "inputs": {"voltage": "120 V", "current": "500 mA", "system": "resistive_AC"},
+    "expected": {"power": 60}, "units": {"power": "W"}, "tolerance": 0
+  },
+  {
+    "operation": "power", "inputs": {"voltage": "12 V", "current": "2 A", "system": "AC"},
+    "error": "invalid_inputs", "units": {}, "tolerance": 0
+  },
+  {
+    "operation": "power", "inputs": {"voltage": "12 V", "current": "2 A"},
+    "error": "invalid_inputs", "units": {}, "tolerance": 0
+  },
+  {
+    "operation": "energy", "inputs": {"power": "24 W", "time": "2 h"},
+    "expected": {"energy": 48}, "units": {"energy": "Wh"}, "tolerance": 0
+  },
+  {
+    "operation": "energy", "inputs": {"power": "24 Wh", "time": "120 min"},
+    "error": "dimension_mismatch", "units": {}, "tolerance": 0
+  },
+  {
+    "operation": "energy_cost", "inputs": {"energy": "48 Wh", "rate": "0.25 CAD/kWh"},
+    "expected": {"cost": 0.012}, "units": {"cost": "CAD"}, "tolerance": 0
+  },
+  {
+    "operation": "energy_cost", "inputs": {"energy": "48 Wh", "rate": "0.25"},
+    "error": "invalid_inputs", "units": {}, "tolerance": 0
+  },
+  {
+    "operation": "voltage_drop", "inputs": {"system": "DC", "current": "2 A", "loop_resistance": "0.5 Ω"},
+    "expected": {"drop": 1}, "units": {"drop": "V"}, "tolerance": 0
+  },
+  {
+    "operation": "voltage_drop", "inputs": {"system": "resistive_AC", "current": "2 A", "loop_resistance": "0.5 ohm"},
+    "error": "invalid_inputs", "units": {}, "tolerance": 0
+  },
+  {
+    "operation": "voltage_drop", "inputs": {"system": "DC", "current": "2 A", "loop_resistance": "0.5 Ω", "request": "select_conductor"},
+    "error": "invalid_inputs", "units": {}, "tolerance": 0
+  }
+]

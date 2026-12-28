@@ -134,3 +134,64 @@ def check_project(installed_cli, tmp_path):
         return display.stdout
 
     return check
+
+
+@pytest.fixture
+def check_trade(installed_cli, tmp_path):
+    """Replay scalar and pack calculations, including text and named arguments."""
+    def check(case):
+        op, inputs = case["operation"], case["inputs"]
+        assert op in operations() and op in operations(mcp_only=True)
+        api = run(op, inputs)
+        assert run(op, inputs) == api
+        assert api["schema_version"] == 1 and api["operation"] == op
+        assert api["units"] == case["units"] and api["warnings"] == []
+        invalid = "error" in case
+        if invalid:
+            assert api["error"]["code"] == case["error"] and api["error"]["message"]
+            assert api["result"] is None and api["assumptions"] == []
+            assert api["inputs"] == api["provenance"] == {}
+        else:
+            normalized = {"waste_percent": 0, **inputs} if op == "insulation" else inputs
+            assert api["inputs"] == normalized and api["error"] is None
+            assert api["assumptions"] and api["provenance"] == {"source": op, "version": "1"}
+            expected = case["expected"]
+            if case["tolerance"]:
+                assert api["result"] == pytest.approx(expected, abs=case["tolerance"], rel=0)
+            else:
+                assert api["result"] == expected
+            if "packs" in expected:
+                assert type(api["result"]["packs"]) is int
+                assert api["result"]["packs"] == expected["packs"]
+
+        args = (op, "--inputs", json.dumps(inputs))
+        if "measurement" in inputs:
+            named = [op, inputs["measurement"], "--to", inputs["to"]]
+        else:
+            named = [op]
+            for field, value in inputs.items():
+                if field == "openings":
+                    for opening in value:
+                        named.extend(["--opening", opening])
+                else:
+                    named.extend(["--" + field.replace("_", "-"), str(value)])
+        for options in (args, args, named):
+            cli = installed_cli(*options, "--json")
+            assert cli.returncode == int(invalid) and cli.stderr == ""
+            assert cli.stdout == encode(api) + "\n" and json.loads(cli.stdout) == api
+        display = installed_cli(*args)
+        assert display.returncode == int(invalid)
+        assert not list(tmp_path.iterdir())
+        if invalid:
+            assert display.stdout == ""
+            assert display.stderr == f"{case['error']}: {api['error']['message']}\n"
+        else:
+            assert display.stderr == ""
+            lines = list(api["assumptions"])
+            for key, unit in case["units"].items():
+                suffix = "" if unit == "1" else f" {unit}"
+                lines.append(f"{key}: {api['result'][key]}{suffix}")
+            assert display.stdout.splitlines() == lines
+        return api
+
+    return check

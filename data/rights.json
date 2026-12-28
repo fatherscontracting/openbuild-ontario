@@ -103,6 +103,28 @@
       "requires": "Inventory exact distributions and transitive files by hash, review all terms and verify notices in each artifact.",
       "fallback": "Exclude dependency payloads and link to upstream."
     },
+    "nist-sp811": {
+      "publisher": "National Institute of Standards and Technology",
+      "edition": "SP 811, 2008 edition, Appendix B.8",
+      "urls": [
+        "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8"
+      ],
+      "intended_use": "Link to independent unit checks for the trade formulas and synthetic fixtures",
+      "uses": {
+        "link": "link",
+        "quotation": "hold",
+        "adaptation": "hold",
+        "tables": "hold",
+        "indexing": "hold",
+        "redistribution": "hold",
+        "commercial": "hold"
+      },
+      "basis": "Public locator only. Derive conversions from unit definitions.",
+      "notice": "Identify publisher, edition, URL and check date. No table included.",
+      "accountable_role": "source editor",
+      "requires": "Review terms and upstream rights separately before any content use.",
+      "fallback": "Omit the link and retain original derivations only."
+    },
     "ontario-law": {
       "publisher": "King's Printer for Ontario",
       "edition": "Historical O. Reg. 332/12 (2012 edition locator), O. Reg. 163/24 consolidated 2026-10-02, amending O. Reg. 325/26 and O. Reg. 164/99 consolidated 2025-05-01",
