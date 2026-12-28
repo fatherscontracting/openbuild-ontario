@@ -28,6 +28,33 @@ uv run --locked openbuild fixture --inputs '{"value":1.23456}' --json
 uv run --locked openbuild fixture --inputs '{"value":1.23456}'
 ```
 
+## Portable agent skills
+
+Choose a folder from [skills](skills) and read its `SKILL.md`. Each stands
+alone. For a project-local Codex trial, copy the chosen folder under
+`.agents/skills/` in a temporary Git workspace. Make the installed
+`openbuild` executable available to the host or configure
+[local MCP](docs/mcp.md). No helper script is required. The host may send
+inputs and results to its provider and incur charges. Use synthetic data,
+check permissions first and keep [rights](docs/rights.md) and
+[design limits](docs/safety.md) in effect.
+
+| Workflow | What to bring |
+| --- | --- |
+| [Estimate materials](skills/estimate-materials/SKILL.md) | Measurements, waste and supplier packaging |
+| [Compare bids](skills/compare-bids/SKILL.md) | Required scopes and two itemized prices in one currency |
+| [Check Ontario sources](skills/check-ontario-sources/SKILL.md) | Topic or source ID, evaluation and event dates |
+| [Prepare a Toronto inquiry](skills/prepare-toronto-permit/SKILL.md) | Building use and proposed work |
+| [Plan a basement inquiry](skills/plan-basement/SKILL.md) | Existing use, proposed alterations and service changes |
+| [Inventory a commercial fit-out](skills/commercial-fit-out/SKILL.md) | Zone areas, reported counts and finishes |
+| [Scope plumbing](skills/plumbing-scope/SKILL.md) | Fixture changes or measured flow, fall or pressure |
+| [Scope electrical work](skills/electrical-scope/SKILL.md) | Wiring changes or supplied electrical measurements |
+
+For example, ask `$compare-bids` to compare two CAD bids covering labour
+and tile when one omits tile. Expect a question about the missing price
+and no ranking. With no local tools, expect facts and questions only.
+See the [host check and deterministic replay](docs/skills.md).
+
 ## Convert measurements
 
 The first conversion prints `1612.90 mm`. Both CLI forms accept `--json`
