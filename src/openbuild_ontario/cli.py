@@ -20,7 +20,9 @@ _FLAGS = {
     "member_count": ("span", "spacing"),
     "cut_list": ("stock_length", "kerf", "pieces"),
     "roof_area": ("projection", "rise", "run", "overhang"),
+    "room_schedule": ("zones", "request"),
 }
+_REPEATED = ("pieces", "openings", "zones")
 
 
 class _Parser(argparse.ArgumentParser):
@@ -114,9 +116,37 @@ def _print_lookup(result) -> None:
         print(question)
 
 
+def _print_finish(order) -> None:
+    print(f"{order['id']} | {order['net']} m2 + {order['allowance']} m2 "
+          f"({order['waste_percent']}% waste) = {order['gross']} m2 | "
+          f"{order['packs']} packs of {order['pack_area']} m2 | buy {order['purchase']} m2")
+
+
+def _print_schedule(result) -> None:
+    def counts(row):
+        seats, fixtures = row["fixed_seats"], row["plumbing_fixtures"]
+        return (f"fixed seats: {'unknown' if seats is None else seats} | "
+                f"plumbing fixtures: {'unknown' if fixtures is None else fixtures}")
+
+    for zone in result["zones"]:
+        print(f"{zone['id']} ({zone['use']}): {zone['area']} m2 | {counts(zone)}")
+        if "finish" in zone:
+            print("  Separate order: ", end="")
+            _print_finish(zone["finish"])
+    print(f"Total: {result['total_area']} m2 | {counts(result)}")
+    for order in result["finish_groups"]:
+        print("Group order: ", end="")
+        _print_finish(order)
+
+
 def _print_result(envelope: Envelope) -> None:
     result = envelope["result"]
     assert result is not None
+    if envelope["operation"] == "room_schedule":
+        for assumption in envelope["assumptions"]:
+            print(assumption)
+        _print_schedule(result)
+        return
     if envelope["operation"] in FIELDS or envelope["operation"] == "insulation":
         for assumption in envelope["assumptions"]:
             print(assumption)
@@ -171,11 +201,12 @@ def main() -> int:
     parser.add_argument("measurement", nargs="?", help="Conversion measurement or lookup query")
     parser.add_argument("--municipality", action="append", help="Municipality for lookup")
     parser.add_argument("--to", action="append", help="Target unit for conversion")
-    named = parser.add_argument_group("slab, material and trade inputs")
+    named = parser.add_argument_group("slab, material, room and trade inputs")
     fields = dict.fromkeys(field for group in _FLAGS.values() for field in group)
     for field in fields:
-        if field in ("pieces", "openings"):
-            named.add_argument("--" + field[:-1], dest=field, action="append", help="Repeat per item")
+        if field in _REPEATED:
+            help_text = "Repeat per zone (JSON object)" if field == "zones" else "Repeat per item"
+            named.add_argument("--" + field[:-1], dest=field, action="append", help=help_text)
         else:
             named.add_argument("--" + field.replace("_", "-"), action="append")
     parser.add_argument("--inputs", action="append", help="JSON object of operation inputs")
@@ -183,7 +214,7 @@ def main() -> int:
     try:
         args = parser.parse_intermixed_args()
         options = {key: getattr(args, key) for key in fields if getattr(args, key)}
-        single = [value for key, value in options.items() if key not in ("pieces", "openings")]
+        single = [value for key, value in options.items() if key not in _REPEATED]
         supplied = (args.to, args.inputs, args.municipality, *single)
         if any(len(values or []) > 1 for values in supplied):
             parser.error("Supply each option only once.")
@@ -206,8 +237,12 @@ def main() -> int:
         as_json = args.json
         try:
             if options and not shorthand:
-                inputs = {key: values if key in ("pieces", "openings") else values[0]
+                inputs = {key: values if key in _REPEATED else values[0]
                           for key, values in options.items()}
+                if "zones" in inputs:
+                    inputs["zones"] = [json.loads(zone, object_pairs_hook=_unique_object,
+                                                  parse_float=_estimate_float)
+                                       for zone in inputs["zones"]]
                 if "waste_percent" in inputs:
                     inputs["waste_percent"] = json.loads(
                         inputs["waste_percent"], parse_float=_estimate_float,

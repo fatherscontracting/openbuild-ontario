@@ -22,10 +22,10 @@ REQUIRED = {
     "flow", "slope", "pressure", "power", "energy", "energy_cost", "voltage_drop",
     "thermal_resistance", "airflow", "conduction", "insulation",
     "cost_estimate", "markup_margin", "compare_quotes", "snapshot_status",
-    "route_project", "area_fee", "lookup",
+    "route_project", "area_fee", "lookup", "room_schedule",
 }
 FIXTURES = Path(__file__).parent / "fixtures"
-GROUPS = ("concrete", "estimating", "fees", "finishes", "lookup", "materials",
+GROUPS = ("commercial", "concrete", "estimating", "fees", "finishes", "lookup", "materials",
           "references", "routing", "units", "trades", "envelope")
 # Missing required fields and wrong JSON types fail before domain dispatch.
 SCHEMA_ERRORS = {("concrete", 7), ("estimating", 3), ("fees", 7), ("routing", 5),
@@ -131,6 +131,26 @@ def test_all_tools_over_stdio(exchange):
     assert expired["city_estimate"] is None and expired["generic_amount"] == "120.00"
 
 
+def test_room_schedule_bounds(exchange):
+    # A compact UTF-8 request expands both in escaped JSON and in group rows.
+    label = "🔹" * 30
+    area = "\u2000" * 124 + "1 m2"
+    zones = [
+        {"id": f"{label}{i:02}", "use": label + "AB", "area": area,
+         "fixed_seats": 10**20, "plumbing_fixtures": 10**20,
+         "finish": {"id": f"{label}{i:02}", "pack_area": area, "waste_percent": 10**20}}
+        for i in range(20)
+    ]
+    args = {"zones": zones}
+    wire = json.dumps(call(2, "room_schedule", args), ensure_ascii=False).encode()
+    assert len(wire) < MAX_REQUEST
+    _, response = exchange(INIT, READY, wire)
+    api = run("room_schedule", args)
+    assert api["result"]["fixed_seats"] == 20 * 10**20
+    assert response["result"]["structuredContent"] == api
+    assert response["result"]["content"][0]["text"] == encode(api)
+
+
 def test_session_and_recovery(exchange):
     bad_notice = dict(READY, params={"_meta": "private"})
     replies = exchange(
@@ -151,7 +171,14 @@ def test_session_and_recovery(exchange):
 
 
 def test_closed_inputs(exchange):
+    zone = {"id": "A", "use": "office", "area": "1 m2"}
     bad = [
+        ("room_schedule", {"zones": [zone] * 21}),
+        ("room_schedule", {"zones": [dict(zone, use="file:///private")]}),
+        ("room_schedule", {"zones": [dict(zone, fixed_seats="3")]}),
+        ("room_schedule", {"zones": [dict(zone, factor=1)]}),
+        ("room_schedule", {"zones": [dict(zone, finish={"id": "oak", "pack_area": "1 m2",
+                                                       "url": "private"})]}),
         ("fixture", {"value": 1}), ("search_standard", {}), ("fetch_data", {}),
         ("private", {}), ("lookup", ["private"]), ("lookup", {"query": "x" * 257}),
         ("lookup", {"query": "permit", "path": "private"}),

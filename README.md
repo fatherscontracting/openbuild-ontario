@@ -1,7 +1,8 @@
 # OpenBuild Ontario
 
 An offline Python library and command line for construction measurements,
-concrete volumes, finish quantities, [carpentry and roof geometry](#carpentry-and-roof-geometry),
+concrete volumes, finish quantities, [room schedules](#commercial-room-schedules),
+[carpentry and roof geometry](#carpentry-and-roof-geometry),
 [trade calculations](#trade-calculations), costs, quote comparisons, Ontario reference
 status, [offline lookup](#find-an-authority-offline) and
 [municipal questions and fee arithmetic](docs/fees.md). The
@@ -161,6 +162,45 @@ shortest round-trip decimal. The CLI rejects percentages that lose decimal
 value on JSON round trip. Results use the same integer and float convention
 as conversions. Fractional results outside the finite nonzero float range
 give `invalid_inputs`.
+
+## Commercial room schedules
+
+Use `room_schedule` to list measured areas, reported counts and floor finish
+orders. Repeat `--zone` for each room, or send `{"zones": [...]}` through
+`--inputs`, Python or [local MCP](docs/mcp.md). Add `--json` for the envelope.
+
+```sh
+uv run --locked openbuild room_schedule \
+  --zone '{"id":"A","use":"office","area":"10 m2","plumbing_fixtures":0,"finish":{"id":"oak","pack_area":"9 m2"}}' \
+  --zone '{"id":"B","use":"retail","area":"15 m2","fixed_seats":3,"finish":{"id":"oak","pack_area":"9 m2"}}'
+```
+
+The two rooms total 25 m². Only B reports seats. Only A confirms zero
+plumbing fixtures. Each overall count stays unknown until all rooms
+report it. Separate oak orders would need two packs each. The grouped
+order needs three packs (27 m²).
+
+- Supply 1–20 zones. Each needs a unique `id`, a `use` label and a positive
+  `area` measurement. Use trimmed, case-sensitive labels of 1–32 printable
+  characters. Mixed units such as ft² and m² convert to m². Rooms appear
+  in ID order. Labels such as `mixed` and `unknown` remain as supplied.
+- Optional `fixed_seats` must be a positive integer. Optional
+  `plumbing_fixtures` counts all reported fixtures in a room and accepts
+  zero. Use JSON integers through 10²⁰. Omit missing counts. They appear
+  as `null` in the result. An invalid zone prevents the entire schedule.
+- Optional `finish` covers the whole room. Supply a product `id`, positive
+  `pack_area` and optional numeric `waste_percent` (0–10²⁰, default 0).
+  Only rooms with a finish contribute to `finish_groups`. Matching IDs,
+  exact converted pack areas and equal waste rates share one order.
+  Sum exact areas before applying the [flooring calculation](#estimate-concrete-and-finishes)
+  and rounding up once per group. Use grouped packs for a shared order.
+  Per-room packs show how much to buy if you order separately.
+  JSON and text use the same numeric precision.
+
+Have the proposed uses reviewed by a qualified professional. This inventory
+cannot establish legal use, occupant load, exits or approval. An explicit
+design `request` (CLI `--request`) returns `invalid_inputs` with
+`unsupported_design` and a [safe fallback](docs/regulated-design.md#two-commercial-zones).
 
 ## Carpentry and roof geometry
 

@@ -1,5 +1,6 @@
 """Closed input shapes for reviewed operations. Domain rules stay in run()."""
 
+from .commercial import MAX_LABEL, MAX_ZONES
 from .trades import FIELDS
 
 
@@ -35,6 +36,12 @@ _LINE = _object(
     {"scope": _text(), "status": _text(16)}, amount=_DECIMAL, plug=_DECIMAL,
 )
 _BID = _object({"currency": _text(3), "lines": _array(_LINE)})
+_ROOM_LABEL = {**_LABEL, "maxLength": MAX_LABEL}
+_ZONE = _object(
+    {"id": _ROOM_LABEL, "use": _ROOM_LABEL, "area": _MEASURE},
+    fixed_seats=_NUMBER, plumbing_fixtures=_NUMBER,
+    finish=_object({"id": _ROOM_LABEL, "pack_area": _MEASURE}, waste_percent=_NUMBER),
+)
 
 
 def _estimate(*fields, **options):
@@ -74,6 +81,11 @@ SCHEMAS = {
                       openings=_array(_MEASURE), can_size=_MEASURE, waste_percent=_NUMBER)),
     "tile": ("Estimate tile packs.", _surface("pack_area")),
     "flooring": ("Estimate flooring packs.", _surface("pack_area")),
+    "room_schedule": (
+        "Inventory zone areas, positive whole fixed seats and nonnegative whole plumbing "
+        "fixture counts. Group full-zone finish orders. No regulatory decisions.",
+        _object({"zones": _array(_ZONE, MAX_ZONES)}, request=_text(128)),
+    ),
     "trim": ("Estimate trim length and optional pieces.",
              _estimate("length", piece_length=_MEASURE)),
     "board_feet": (

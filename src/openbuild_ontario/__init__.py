@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from importlib.metadata import version
 
 from .carpentry import materials
+from .commercial import room_schedule
 from .concrete import concrete
 from .electrical import electrical
 from .envelope import envelope, insulation
@@ -60,6 +61,7 @@ _OPERATIONS = {
     "tile": Operation(finishes, mcp=True),
     "flooring": Operation(finishes, mcp=True),
     "trim": Operation(finishes, mcp=True),
+    "room_schedule": Operation(room_schedule, mcp=True),
     "board_feet": Operation(materials, mcp=True),
     "member_count": Operation(materials, mcp=True),
     "cut_list": Operation(materials, mcp=True),

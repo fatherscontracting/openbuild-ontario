@@ -38,6 +38,7 @@ directly as its arguments.
 | `convert` | Convert compatible units from an explicit measurement. |
 | `slab`, `footing`, `cylinder`, `combined_pour`, `bags` | Calculate volume, allowance and order rounding from supplied dimensions or yields. |
 | `wall_area`, `drywall`, `paint`, `tile`, `flooring`, `trim` | Apply supplied openings, coverage and package sizes. |
+| `room_schedule` | List [zone areas, counts and grouped floor finishes](../README.md#commercial-room-schedules). Missing counts stay unknown. |
 | `board_feet`, `member_count`, `cut_list`, `roof_area` | Use [actual dimensions, spacing, stock and slope](../README.md#carpentry-and-roof-geometry). No engineering recommendations. |
 | `flow`, `slope`, `pressure` | Solve constant flow, measure slope or convert pressure units. |
 | `power`, `energy`, `energy_cost`, `voltage_drop` | Use supplied electrical magnitudes, elapsed time, flat rates or total DC loop resistance. |
@@ -50,6 +51,13 @@ units, signs and exclusions. Supply only the measured inputs. Adding
 `request` to a valid trade call returns an explicit design refusal with
 `isError` and no calculation. Each scalar input is at most 128 characters.
 Insulation accepts at most 100 openings and returns a single pack count.
+
+For `room_schedule`, send 1–20 objects in `zones` with `id`, `use` and
+`area`. Keep zone and finish labels within 32 characters. Supply optional
+`fixed_seats` as positive integers and `plumbing_fixtures` as nonnegative
+integers. A fractional count fails the whole schedule with `isError`.
+Keep separate and grouped orders distinct. A design `request` returns
+an explicit refusal and no schedule. Ask for use review.
 
 The registry excludes the private fixture, imports and standards search.
 There is no shell, file or URL tool. Do not send paths, documents or
@@ -96,7 +104,7 @@ UV_OFFLINE=1 uv run --locked --extra mcp pytest -q tests/test_mcp.py
 
 The independent line client checks the installed command, list and calls,
 error recovery and clean shutdown with a 20-second subprocess timeout.
-The core suite runs the registry check without the extra. The three stdio
+The core suite runs the registry check without the extra. The four stdio
 tests require the extra. When adding tools, extend the schema inventory and
 fixture groups and ensure every approval has both successful and failing
 wire replays.
