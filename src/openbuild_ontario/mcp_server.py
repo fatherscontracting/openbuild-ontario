@@ -81,6 +81,7 @@ class Session:
                 )
                 self.state = "initializing"
             elif method == "ping":
+                types.PingRequest.model_validate(message, strict=True)
                 result = types.EmptyResult()
             elif self.state != "ready" or method == "initialize":
                 return _error(request_id, types.INVALID_REQUEST, "Invalid session state.")

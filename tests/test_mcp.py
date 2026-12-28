@@ -127,15 +127,17 @@ def test_session_and_recovery(exchange):
     bad_notice = dict(READY, params={"_meta": "private"})
     replies = exchange(
         LIST, request(2, "initialize"), INIT, bad_notice, LIST, READY, INIT,
+        request("bad-ping", "ping", _meta="private"),
         request("ping", "ping"), request(3, "resources/read", uri="file:///private"),
         b"{private", b"\xff", b"[]", b'{"id":1,"id":2}', b'{"n":NaN}', b'{"n":1e999}',
         b" " * MAX_REQUEST + json.dumps(LIST).encode(), LIST,
     )
     assert [r.get("error", {}).get("code") for r in replies] == [
-        -32600, -32602, None, -32600, -32600, None, -32601,
+        -32600, -32602, None, -32600, -32600, -32602, None, -32601,
         -32700, -32700, -32600, -32700, -32700, -32700, -32600, None,
     ]
-    assert replies[5]["id"] == "ping" and replies[5]["result"] == {}
+    assert replies[5]["id"] == "bad-ping" and "result" not in replies[5]
+    assert replies[6]["id"] == "ping" and replies[6]["result"] == {}
     assert replies[-1]["result"]["tools"]
     assert "private" not in json.dumps(replies)
 
