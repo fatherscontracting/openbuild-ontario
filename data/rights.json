@@ -1,0 +1,353 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-12-28",
+  "default": "hold",
+  "release_authorized": false,
+  "decisions": {
+    "link": "Public locator and original identifying metadata only.",
+    "conditional": "Hold until every recorded condition and release review passes.",
+    "hold": "Exclude. New evidence and a reviewed decision are required."
+  },
+  "sources": {
+    "original-code": {
+      "publisher": "OpenBuild Ontario contributors",
+      "edition": "Repository at e2f49ac",
+      "urls": [
+        "https://github.com/orlyprofili/openbuild-ontario/blob/e2f49acf50b5aabd1021e37a1a54d2f59beabb2e/pyproject.toml",
+        "https://github.com/orlyprofili/openbuild-ontario/blob/e2f49acf50b5aabd1021e37a1a54d2f59beabb2e/docs/research.md#sequence-and-boundaries",
+        "https://www.apache.org/licenses/LICENSE-2.0"
+      ],
+      "intended_use": "Independently authored formula implementations",
+      "uses": {
+        "link": "link",
+        "quotation": "hold",
+        "adaptation": "hold",
+        "tables": "hold",
+        "indexing": "hold",
+        "redistribution": "hold",
+        "commercial": "hold"
+      },
+      "basis": "Internal work only. Apache-2.0 proposed for code.",
+      "notice": "None granted. If adopted, ship licence, retained notices, change markers and applicable NOTICE credits.",
+      "accountable_role": "release owner",
+      "requires": "Document authorship, inbound and patent authority, file scope and signed owner approval.",
+      "fallback": "Keep work private."
+    },
+    "original-docs": {
+      "publisher": "OpenBuild Ontario contributors",
+      "edition": "Repository at e2f49ac",
+      "urls": [
+        "https://github.com/orlyprofili/openbuild-ontario/blob/e2f49acf50b5aabd1021e37a1a54d2f59beabb2e/docs/research.md#sequence-and-boundaries",
+        "https://creativecommons.org/licenses/by/4.0/"
+      ],
+      "intended_use": "Original explanations, synthetic fixtures and eligible original data",
+      "uses": {
+        "link": "link",
+        "quotation": "hold",
+        "adaptation": "hold",
+        "tables": "hold",
+        "indexing": "hold",
+        "redistribution": "hold",
+        "commercial": "hold"
+      },
+      "basis": "CC BY 4.0 proposed only for controlled material.",
+      "notice": "None granted. If adopted, supply creator, retained notices, source, licence link and changes.",
+      "accountable_role": "release owner",
+      "requires": "Record provenance and attribution per file, exclude embedded third parties and obtain signed owner approval.",
+      "fallback": "Keep drafts private."
+    },
+    "marks": {
+      "publisher": "Respective mark owners",
+      "edition": "Repository at e2f49ac",
+      "urls": [
+        "https://github.com/orlyprofili/openbuild-ontario/blob/e2f49acf50b5aabd1021e37a1a54d2f59beabb2e/docs/research.md#sequence-and-boundaries"
+      ],
+      "intended_use": "Factual project credit",
+      "uses": {
+        "link": "link",
+        "quotation": "hold",
+        "adaptation": "hold",
+        "tables": "hold",
+        "indexing": "hold",
+        "redistribution": "hold",
+        "commercial": "hold"
+      },
+      "basis": "Names, logos, artwork and endorsement rights excluded from both proposals.",
+      "notice": "No brand licence. Use only reviewed factual attribution.",
+      "accountable_role": "release owner",
+      "requires": "Explicit authorization for the exact asset and placement.",
+      "fallback": "Omit mark and endorsement."
+    },
+    "dependencies": {
+      "publisher": "Upstream maintainers listed by distribution",
+      "edition": "Repository at e2f49ac lock and build requirements",
+      "urls": [
+        "https://github.com/orlyprofili/openbuild-ontario/blob/e2f49acf50b5aabd1021e37a1a54d2f59beabb2e/uv.lock",
+        "https://github.com/orlyprofili/openbuild-ontario/blob/e2f49acf50b5aabd1021e37a1a54d2f59beabb2e/pyproject.toml",
+        "https://github.com/tartley/colorama/blob/0.4.6/LICENSE.txt",
+        "https://pypi.org/project/uv-build/0.14.0/"
+      ],
+      "intended_use": "Separate build and development installs",
+      "uses": {
+        "link": "link",
+        "quotation": "hold",
+        "adaptation": "hold",
+        "tables": "hold",
+        "indexing": "hold",
+        "redistribution": "hold",
+        "commercial": "hold"
+      },
+      "basis": "No runtime requirements beyond Python. See docs/rights.md for per-version evidence. No vendoring approved.",
+      "notice": "Keep each upstream licence, copyright, conditions, disclaimers and applicable notices intact.",
+      "accountable_role": "release owner",
+      "requires": "Inventory exact distributions and transitive files by hash, review all terms and verify notices in each artifact.",
+      "fallback": "Exclude dependency payloads and link to upstream."
+    },
+    "ontario-law": {
+      "publisher": "King's Printer for Ontario",
+      "edition": "O. Reg. 163/24 consolidated 2026-10-02, amending O. Reg. 325/26 and O. Reg. 164/99 consolidated 2025-05-01",
+      "urls": [
+        "https://www.ontario.ca/laws/regulation/240163",
+        "https://www.ontario.ca/laws/regulation/r26325",
+        "https://www.ontario.ca/laws/regulation/990164",
+        "https://www.ontario.ca/page/copyright-information"
+      ],
+      "intended_use": "Cite adoption and transition instruments",
+      "uses": {
+        "link": "link",
+        "quotation": "conditional",
+        "adaptation": "hold",
+        "tables": "hold",
+        "indexing": "hold",
+        "redistribution": "conditional",
+        "commercial": "conditional"
+      },
+      "basis": "Policy updated 2022-09-29 permits accurate reproduction of covered legal materials, including commercial copies. Limit to verified Crown text.",
+      "notice": "© King's Printer for Ontario, 20__. Fill in first publication year. State that the reproduction is unofficial.",
+      "accountable_role": "source editor",
+      "requires": "Verify exact instrument, first publication year, accuracy, scope, notices and absence of incorporated third-party material.",
+      "fallback": "Return the dated official link and open questions only."
+    },
+    "ontario-guidance": {
+      "publisher": "Ontario Ministry of Municipal Affairs and Housing",
+      "edition": "2024 Building Code Compendium through 242/26 and updates through 325/26",
+      "urls": [
+        "https://www.ontario.ca/document/2024-building-code-compendium",
+        "https://www.ontario.ca/page/building-code-updates",
+        "https://www.ontario.ca/page/copyright-information"
+      ],
+      "intended_use": "Locate provincial guidance and compare amendment coverage",
+      "uses": {
+        "link": "link",
+        "quotation": "hold",
+        "adaptation": "hold",
+        "tables": "hold",
+        "indexing": "hold",
+        "redistribution": "hold",
+        "commercial": "hold"
+      },
+      "basis": "General Crown policy allows unchanged non-commercial reproduction with credit subject to exceptions. Compendium includes NRC material licensed to Ontario.",
+      "notice": "Credit Crown and acknowledge copyright where applicable. NRC and other notices unresolved.",
+      "accountable_role": "source editor",
+      "requires": "Clear exact Ontario Amendment Document, ministry material and every incorporated right separately for intended media and commercial reuse.",
+      "fallback": "Return the dated official link and open questions only."
+    },
+    "nbc": {
+      "publisher": "National Research Council Canada",
+      "edition": "National Building Code of Canada 2020, first printing, NRCC-CONST-56435E",
+      "urls": [
+        "https://publications.gc.ca/collections/collection_2022/cnrc-nrc/NR24-28-2020-eng.pdf#page=2",
+        "https://nrc.canada.ca/en/certifications-evaluations-standards/codes-canada/help-using-accessing-codes/contact-codes-canada"
+      ],
+      "intended_use": "Identify adopted base and possible design references",
+      "uses": {
+        "link": "link",
+        "quotation": "hold",
+        "adaptation": "hold",
+        "tables": "hold",
+        "indexing": "hold",
+        "redistribution": "hold",
+        "commercial": "hold"
+      },
+      "basis": "2022 NRC copyright, rights reserved. Codes Canada handles licensing. No downstream grant verified.",
+      "notice": "No content cleared. Identify publisher, edition, URL and check date for links.",
+      "accountable_role": "source editor",
+      "requires": "Document NRC and embedded rights, exact print, permitted transformations, distribution channels and notice text.",
+      "fallback": "Return the dated official link and open questions only."
+    },
+    "csa": {
+      "publisher": "CSA Group",
+      "edition": "C22.1:24 Part I and C22.1 ON:24, OESC 29th edition (2024)",
+      "urls": [
+        "https://store.csastandards.org/store/product/CSA%20C22.1%20ON%3A24/",
+        "https://store.csastandards.org/store/copyright-permissions/",
+        "https://esasafe.com/role/oesc/"
+      ],
+      "intended_use": "Identify electrical standard and proposed table use",
+      "uses": {
+        "link": "link",
+        "quotation": "hold",
+        "adaptation": "hold",
+        "tables": "hold",
+        "indexing": "hold",
+        "redistribution": "hold",
+        "commercial": "hold"
+      },
+      "basis": "CSA specifies advance written permission even for parts and tables. Purchase or digital access supplies no verified project grant.",
+      "notice": "No content cleared. Identify publisher, edition, URL and check date for links.",
+      "accountable_role": "source editor",
+      "requires": "Written coverage of edition, clauses, derived tables, indexing, outputs, recipients and commercial terms plus separate ESA clearance.",
+      "fallback": "Return the dated official link and open questions only."
+    },
+    "esa": {
+      "publisher": "Electrical Safety Authority",
+      "edition": "Ontario amendments 2024-06-12, municipal guidance and order OESC-01-2024 rev 0",
+      "urls": [
+        "https://esasafe.com/municipal-resources/",
+        "https://esasafe.com/role/oesc/",
+        "https://esasafe.com/assets/files/esasafe/pdf/About_ESA/Directors-Order-OESC-29thEdition-Final.pdf",
+        "https://esasafe.com/terms-of-use/"
+      ],
+      "intended_use": "Route electrical questions and identify orders",
+      "uses": {
+        "link": "link",
+        "quotation": "hold",
+        "adaptation": "hold",
+        "tables": "hold",
+        "indexing": "hold",
+        "redistribution": "hold",
+        "commercial": "hold"
+      },
+      "basis": "ESA website terms limit reuse to personal, non-commercial or educational contexts absent written permission. No project clearance.",
+      "notice": "No content cleared. Identify publisher, edition, URL and check date for links.",
+      "accountable_role": "source editor",
+      "requires": "Verify order status and written coverage of website, amendments and bulletins apart from CSA rights.",
+      "fallback": "Return the dated official link and open questions only."
+    },
+    "toronto-guidance": {
+      "publisher": "City of Toronto",
+      "edition": "Residential and non-residential interior alteration guides and permit fee page at check date",
+      "urls": [
+        "https://www.toronto.ca/services-payments/building-construction/building-permit/before-you-apply-for-a-building-permit/building-permit-application-guides/renovation-and-new-house-guides/interior-alterations/",
+        "https://www.toronto.ca/services-payments/building-construction/building-permit/before-you-apply-for-a-building-permit/building-permit-application-guides/guides-for-other-buildings/interior-alterations-non-residential/",
+        "https://www.toronto.ca/services-payments/building-construction/building-permit/before-you-apply-for-a-building-permit/building-permit-fees/",
+        "https://www.toronto.ca/home/copyright-information/"
+      ],
+      "intended_use": "Route permit and fee research",
+      "uses": {
+        "link": "link",
+        "quotation": "hold",
+        "adaptation": "hold",
+        "tables": "hold",
+        "indexing": "hold",
+        "redistribution": "hold",
+        "commercial": "hold"
+      },
+      "basis": "City website restricts copying and retrieval storage absent prior written consent or applicable law. No exception relied on.",
+      "notice": "No content cleared. Identify publisher, edition, URL and check date for links.",
+      "accountable_role": "source editor",
+      "requires": "Verify owner and specific written rights for each guide, fee schedule, table and image.",
+      "fallback": "Return the dated official link and open questions only."
+    },
+    "mississauga-guidance": {
+      "publisher": "City of Mississauga",
+      "edition": "Permit requirement page at check date",
+      "urls": [
+        "https://www.mississauga.ca/services-and-programs/building-and-renovating/building-permits/when-a-building-permit-is-required/",
+        "https://www.mississauga.ca/home/privacy-and-terms/"
+      ],
+      "intended_use": "Route fixture relocation questions",
+      "uses": {
+        "link": "link",
+        "quotation": "hold",
+        "adaptation": "hold",
+        "tables": "hold",
+        "indexing": "hold",
+        "redistribution": "hold",
+        "commercial": "hold"
+      },
+      "basis": "Terms cover a single unchanged private non-commercial or study copy. Other use requires written permission.",
+      "notice": "Private copy retains ownership notices and URL. No project copy cleared.",
+      "accountable_role": "source editor",
+      "requires": "Verify written city and third-party permissions for this exact use.",
+      "fallback": "Return the dated official link and open questions only."
+    },
+    "toronto-permits": {
+      "publisher": "City of Toronto",
+      "edition": "Building Permits Active and Cleared landing pages, Open Government Licence – Toronto v1.0",
+      "urls": [
+        "https://open.toronto.ca/dataset/building-permits-active-permits/",
+        "https://open.toronto.ca/dataset/building-permits-cleared-permits/",
+        "https://open.toronto.ca/open-data-licence/"
+      ],
+      "intended_use": "Privacy-screened cohort tables only",
+      "uses": {
+        "link": "link",
+        "quotation": "hold",
+        "adaptation": "conditional",
+        "tables": "conditional",
+        "indexing": "hold",
+        "redistribution": "conditional",
+        "commercial": "conditional"
+      },
+      "basis": "Licence permits lawful adaptation and distribution including commercial use of covered information. Exclude personal or inaccessible records, uncleared third parties, official identifiers and other IP. No endorsement.",
+      "notice": "Use provider-specific attribution and link licence where possible. Default when none specified: Contains information licensed under the Open Government Licence – Toronto.",
+      "accountable_role": "data editor",
+      "requires": "Bind resource, access date, licence and attribution at access. Check exclusions, suppression, privacy and no row leakage. No actual resource cleared.",
+      "fallback": "Synthetic cohorts only."
+    },
+    "user-source": {
+      "publisher": "User or upstream rightsholder, unverified",
+      "edition": "No submission or edition verified",
+      "urls": [
+        "https://github.com/orlyprofili/openbuild-ontario/blob/e2f49acf50b5aabd1021e37a1a54d2f59beabb2e/docs/research.md#sequence-and-boundaries"
+      ],
+      "intended_use": "Proposed private local lookup",
+      "uses": {
+        "link": "hold",
+        "quotation": "hold",
+        "adaptation": "hold",
+        "tables": "hold",
+        "indexing": "hold",
+        "redistribution": "hold",
+        "commercial": "hold"
+      },
+      "basis": "A file, subscription or assertion of ownership gives no verified processing or redistribution authority.",
+      "notice": "Unknown. Do not ingest.",
+      "accountable_role": "source editor",
+      "requires": "Identify exact source URL, edition, user authority, licence, local search and output limits, retention and notices.",
+      "fallback": "Ask for identifying metadata only."
+    },
+    "other-municipal": {
+      "publisher": "Brampton, Vaughan, Markham, Richmond Hill, Oakville, Burlington, Pickering, Ajax, Whitby and Oshawa respectively",
+      "edition": "Permit entry points at check date",
+      "urls": [
+        "https://www.brampton.ca/EN/residents/Building-Permits",
+        "https://www.vaughan.ca/residential/building-and-construction/building-permits",
+        "https://www.markham.ca/economic-development-business/building-permits/guide-building-permits",
+        "https://www.richmondhill.ca/home-property/building-and-renovating/building-permits/",
+        "https://www.oakville.ca/home-environment/building-renovations/building-permits-inspections/building-permits/",
+        "https://www.burlington.ca/building-and-renovating/renovations-and-additions/",
+        "https://www.pickering.ca/business-building-development/building-and-renovating/building-permits/",
+        "https://ajax.ca/life-in-ajax/town-services/construction-permits-inspections/",
+        "https://www.whitby.ca/services-and-payments/building-and-renovating/building-permits/",
+        "https://www.oshawa.ca/living-here/building-and-renovating/building-permits/"
+      ],
+      "intended_use": "Discover local authorities",
+      "uses": {
+        "link": "link",
+        "quotation": "hold",
+        "adaptation": "hold",
+        "tables": "hold",
+        "indexing": "hold",
+        "redistribution": "hold",
+        "commercial": "hold"
+      },
+      "basis": "Research locators only. No common municipal reuse licence established.",
+      "notice": "No content cleared. Identify publisher, edition, URL and check date for links.",
+      "accountable_role": "source editor",
+      "requires": "Create a distinct reviewed record for each guide, municipality, edition, rightsholder, terms and notices before content use.",
+      "fallback": "Ask municipality and link only to its own entry point."
+    }
+  }
+}

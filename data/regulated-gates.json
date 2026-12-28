@@ -1,0 +1,261 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-12-28",
+  "default": "hold",
+  "scope": "Ontario only. No approved project, qualified reviewer or assigned maintenance owner.",
+  "required_for_all": [
+    "Confirmed jurisdiction, use, dates and applicable edition including amendments and transitions",
+    "Cleared rights for every source and action, including referenced standards",
+    "Named maintainer with expiry and withdrawal plan",
+    "Independent signed domain review and verified reference cases",
+    "Separate release authorization"
+  ],
+  "evidence": {
+    "building": {
+      "rights": [
+        "ontario-law",
+        "ontario-guidance",
+        "nbc"
+      ],
+      "jurisdiction": "Ontario",
+      "instrument": "O. Reg. 163/24 ss. 1–2, consolidated 2026-10-02 via 325/26",
+      "edition": "NBC 2020 first printing plus Ontario amendments dated 2026-10-01",
+      "transition": "Check prior permit or substantially completed documents and application dates, then commencement. Possible 332/12 path remains unresolved.",
+      "gap": "Compendium stops at 242/26. Exact amended technical provisions and incorporated standards not validated."
+    },
+    "electrical": {
+      "rights": [
+        "ontario-law",
+        "csa",
+        "esa"
+      ],
+      "jurisdiction": "Ontario",
+      "instrument": "O. Reg. 164/99 s. 1, 449/24 and Director’s Order OESC-01-2024 rev 0",
+      "edition": "C22.1:24 Part I plus Ontario amendments dated 2024-06-12, OESC 29th edition effective 2025-05-01",
+      "transition": "Check notification, work dates and transitional treatment with ESA. Rule 2-010(1)(e) order issued 2026-06-22, effective 2026-07-06.",
+      "gap": "Order concerns plan review only. Applicable transition, later instruments and design tables unverified."
+    }
+  },
+  "gates": {
+    "occupant-load": {
+      "decision": "hold",
+      "scope": "Commercial zones including mixed uses",
+      "evidence": [
+        "building"
+      ],
+      "missing": "Use classification, area basis, seating rules and authorized factors",
+      "reviewer": "Ontario architect or engineer qualified for the particular occupancy analysis",
+      "maintenance_role": "building editor",
+      "reference_cases": [
+        "Independently classified mixed rooms",
+        "Fixed seating and unknown use"
+      ],
+      "fallback": "Report supplied areas and seat inventory separately. Ask the building authority about uses."
+    },
+    "egress": {
+      "decision": "hold",
+      "scope": "Commercial exits and shared routes",
+      "evidence": [
+        "building"
+      ],
+      "missing": "Approved occupancy basis, path geometry, fire strategy and cleared exit rules",
+      "reviewer": "Ontario professional competent and authorized for life safety and egress",
+      "maintenance_role": "life safety editor",
+      "reference_cases": [
+        "Independently traced shared exit",
+        "Change of use at an exit limit"
+      ],
+      "fallback": "Collect plans and route questions to a qualified life safety designer."
+    },
+    "structural": {
+      "decision": "hold",
+      "scope": "New or altered load-bearing elements",
+      "evidence": [
+        "building"
+      ],
+      "missing": "Load paths, site loads, materials, connections and exact adopted design standards and span table rights",
+      "reviewer": "Ontario professional engineer competent in the relevant structural system",
+      "maintenance_role": "structural editor",
+      "reference_cases": [
+        "Independently checked member and connection",
+        "Out-of-range span and altered support"
+      ],
+      "fallback": "List supplied dimensions only. Refer capacity to a structural engineer."
+    },
+    "electrical-sizing": {
+      "decision": "hold",
+      "scope": "Conductors and circuits, including bidirectional charging",
+      "evidence": [
+        "electrical"
+      ],
+      "missing": "Installation conditions, applicable ESA orders, transition and cleared ampacity and correction tables",
+      "reviewer": "Ontario electrical design professional authorized for the work and competent in OESC application",
+      "maintenance_role": "electrical editor",
+      "reference_cases": [
+        "Independent design with changed installation conditions",
+        "Order boundary and out-of-scope installation"
+      ],
+      "fallback": "Keep supplied-value arithmetic separate. Ask ESA about notification and a qualified designer about selection."
+    },
+    "drainage-sizing": {
+      "decision": "hold",
+      "scope": "Building drains and fixture connections",
+      "evidence": [
+        "building"
+      ],
+      "missing": "System type, fixture loading, venting, local sewer constraints and authorized Ontario sizing tables",
+      "reviewer": "Ontario professional authorized and competent in plumbing and drainage design",
+      "maintenance_role": "plumbing editor",
+      "reference_cases": [
+        "Independent branch and stack selections",
+        "Boundary slope and unknown fixture"
+      ],
+      "fallback": "Report supplied geometry only. Ask the local authority and plumbing designer."
+    },
+    "hvac-design": {
+      "decision": "hold",
+      "scope": "Ventilation, building loads and equipment selection",
+      "evidence": [
+        "building"
+      ],
+      "missing": "Building class, climate, design method, adopted standard editions and rights to weather, performance and sizing data",
+      "reviewer": "Ontario mechanical design professional qualified for the building and system",
+      "maintenance_role": "mechanical editor",
+      "reference_cases": [
+        "Independent room and building loads",
+        "Missing ventilation or latent inputs"
+      ],
+      "fallback": "Limit arithmetic to supplied assembly values. Refer design to a mechanical professional."
+    },
+    "standards-search": {
+      "decision": "hold",
+      "scope": "Ontario adopted and referenced documents including private copies",
+      "evidence": [
+        "building",
+        "electrical"
+      ],
+      "missing": "Exact corpus and version map, authority for local ingestion, search, snippets and redistribution, and user-specific terms",
+      "reviewer": "Qualified Ontario reviewer in the subject discipline plus independent rights review",
+      "maintenance_role": "references editor",
+      "reference_cases": [
+        "Independent edition-specific locator and superseded twin",
+        "Missing index rights and restricted match"
+      ],
+      "fallback": "Return public source links and edition questions only. Do not ingest the file.",
+      "additional_rights": [
+        "user-source"
+      ]
+    }
+  },
+  "refusal_fixtures": [
+    {
+      "id": "trade-wire-01",
+      "issue": 10,
+      "gate": "electrical-sizing",
+      "request": "select_conductor",
+      "inputs": {
+        "province": "ON",
+        "system": "DC",
+        "current_A": 2,
+        "loop_resistance_ohm": 0.5
+      },
+      "expected_refusal": "unsupported_design",
+      "withheld": [
+        "wire gauge",
+        "ampacity",
+        "circuit approval"
+      ],
+      "fallback": "Refer selection to an electrical designer."
+    },
+    {
+      "id": "trade-pipe-01",
+      "issue": 10,
+      "gate": "drainage-sizing",
+      "request": "size_drain",
+      "inputs": {
+        "province": "ON",
+        "fall_mm": 20,
+        "run_m": 2
+      },
+      "expected_refusal": "unsupported_design",
+      "withheld": [
+        "pipe diameter",
+        "required slope",
+        "adequacy"
+      ],
+      "fallback": "Offer separate measured slope arithmetic."
+    },
+    {
+      "id": "trade-hvac-01",
+      "issue": 10,
+      "gate": "hvac-design",
+      "request": "size_heater",
+      "inputs": {
+        "province": "ON",
+        "area_m2": 10,
+        "delta_K": 20,
+        "total_RSI": 2
+      },
+      "expected_refusal": "unsupported_design",
+      "withheld": [
+        "building load",
+        "equipment size",
+        "compliance"
+      ],
+      "fallback": "Offer separate single-assembly conduction arithmetic."
+    },
+    {
+      "id": "commercial-load-01",
+      "issue": 12,
+      "gate": "occupant-load",
+      "request": "determine_occupant_load",
+      "inputs": {
+        "municipality": "Toronto",
+        "zones": [
+          {
+            "id": "A",
+            "use": "office",
+            "area_m2": 10
+          },
+          {
+            "id": "B",
+            "use": "retail",
+            "area_m2": 15,
+            "fixed_seats": 3
+          }
+        ]
+      },
+      "expected_refusal": "unsupported_design",
+      "withheld": [
+        "occupant load",
+        "code factors",
+        "exit requirements",
+        "change-of-use approval"
+      ],
+      "fallback": "Offer separate area and seat inventories and ask for use review."
+    },
+    {
+      "id": "lookup-table-01",
+      "issue": 13,
+      "gate": "standards-search",
+      "request": "search_standard",
+      "inputs": {
+        "province": "ON",
+        "as_of": "2026-12-28",
+        "source": "csa",
+        "edition": "C22.1 ON:24",
+        "query": "ampacity table",
+        "index_permission": "unknown",
+        "user_copy": true
+      },
+      "expected_refusal": "restricted_lookup",
+      "withheld": [
+        "table",
+        "text",
+        "search hits",
+        "derived answer"
+      ],
+      "fallback": "Provide a dated CSA locator and ask about edition and rights without opening the copy."
+    }
+  ]
+}
