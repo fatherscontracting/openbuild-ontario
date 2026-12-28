@@ -53,10 +53,34 @@ def _text(value):
     return isinstance(value, str) and bool(value.strip())
 
 
-def _validate(key, item, rights):
+def _validate_rights(rights):
+    """Require a complete decision and evidence for each publisher we link."""
+    _date(rights["checked_on"])
+    decisions = ("link", "hold", "conditional")
+    if (rights["default"] != "hold" or type(rights["release_authorized"]) is not bool
+            or not all(_text(rights["decisions"][d]) for d in decisions)):
+        raise ValueError
+    fields = ("publisher", "edition", "intended_use", "basis", "notice",
+              "accountable_role", "requires", "fallback")
+    actions = ("link", "quotation", "adaptation", "tables", "indexing",
+               "redistribution", "commercial")
+    for rights_id in set(_RIGHTS.values()):
+        rule = rights["sources"][rights_id]
+        if not all(_text(rule[field]) for field in fields):
+            raise ValueError
+        if not isinstance(rule["urls"], list) or not all(map(_text, rule["urls"])):
+            raise ValueError
+        if any(rule["uses"][action] not in decisions for action in actions):
+            raise ValueError
+        # Only public locators are used. A conditional decision is a hold.
+        if rule["uses"]["link"] != "link":
+            raise ValueError
+
+
+def _validate(source_id, item, rights):
     if not isinstance(item, dict) or item.keys() != _FIELDS:
         raise ValueError
-    if item["rights_id"] != _RIGHTS[key]:
+    if item["rights_id"] != _RIGHTS[source_id]:
         raise ValueError
     for key in ("authority", "building_use", "scope", "edition", "url"):
         if not _text(item[key]):
@@ -83,14 +107,12 @@ def _validate(key, item, rights):
                 or _date(review["reviewed_on"]) >= _date(review["expires_on"])):
             raise ValueError
 
-    # Only the public locator action is used. A conditional decision is a hold.
     rule = rights[item["rights_id"]]
-    if (rule["uses"]["link"] != "link" or not isinstance(rule["urls"], list)
-            or not item["url"].startswith("https://") or item["url"] not in rule["urls"]):
+    if not item["url"].startswith("https://") or item["url"] not in rule["urls"]:
         raise ValueError
 
 
-def _assess(item, version, as_of, event, conflict):
+def _assess(item, version, as_of, event, conflict, rights_checked_on):
     """Evaluate reference freshness only. Keep every independent gap visible."""
     gaps = []
     status = None
@@ -105,6 +127,8 @@ def _assess(item, version, as_of, event, conflict):
         gap("future", "What evidence was checked by the evaluation date?")
     elif as_of >= item["check_until"]:
         gap("stale", "Has the authority been checked again?")
+    if as_of < rights_checked_on:
+        gap("future", "Which rights had been checked by the evaluation date?")
     if not item["accessible"]:
         gap("unknown", "Can the authority confirm the inaccessible source?")
     if item["jurisdiction"] != "Ontario":
@@ -140,6 +164,7 @@ def _report(snapshot, rights, as_of, event, source_id):
     if (snapshot.keys() != {"schema_version", "version", "sources"} or not _text(version)
             or not isinstance(sources, dict) or sources.keys() != _RIGHTS.keys()):
         raise ValueError
+    _validate_rights(rights)
     for key, item in sources.items():
         _validate(key, item, rights["sources"])
 
@@ -150,7 +175,8 @@ def _report(snapshot, rights, as_of, event, source_id):
     for key, item in sources.items():
         if source_id is not None and source_id != key:
             continue
-        record = _assess(item, version, as_of, event, key in _BUILDING and conflict)
+        record = _assess(item, version, as_of, event, key in _BUILDING and conflict,
+                         rights["checked_on"])
         for field in ("authority", "scope", "url", "edition", "amendment", "checked_on"):
             record[field] = item[field]
         if key == "building-transition":

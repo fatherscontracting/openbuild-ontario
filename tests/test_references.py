@@ -144,7 +144,8 @@ def test_frozen_conflict(resources):
 
 @pytest.fixture
 def synthetic(resources):
-    snapshot, _ = resources
+    snapshot, rights = resources
+    rights["checked_on"] = "2026-08-01"
     item = snapshot["sources"]["esa-order"]
     snapshot["version"] = "synthetic"
     item.update(owner="Test owner", building_use="Synthetic use", checked_on="2026-08-01",
@@ -185,6 +186,38 @@ def test_missing_evidence(synthetic, change, expected):
 def test_version_change_invalidates_review(synthetic):
     synthetic["review"]["version"] = "older"
     assert status()["esa-order"]["status"] == "link-only"
+
+
+@pytest.mark.parametrize("field", [
+    "publisher", "edition", "basis", "notice", "intended_use", "accountable_role",
+    "requires", "fallback", "uses", "urls", "only_link",
+])
+def test_incomplete_rights_row(resources, synthetic, field):
+    _, rights = resources
+    row = rights["sources"]["esa"]
+    if field == "only_link":
+        row["uses"] = {"link": "link"}
+    else:
+        del row[field]
+    failed = run(STATUS, {"as_of": TODAY, "event_date": "2026-07-06"})
+    assert failed["result"] is None
+    assert failed["error"]["code"] == "invalid_snapshot"
+    assert_conversion()
+
+
+@pytest.mark.parametrize("field", ["checked_on", "default", "decisions", "release_authorized"])
+def test_incomplete_matrix(resources, field):
+    _, rights = resources
+    del rights[field]
+    assert run(STATUS, {"as_of": TODAY})["error"]["code"] == "invalid_snapshot"
+
+
+def test_rights_clock(resources, synthetic):
+    _, rights = resources
+    rights["checked_on"] = "2026-12-29"
+    assert status()["esa-order"]["status"] == "future"
+    rights["checked_on"] = "invalid"
+    assert run(STATUS, {"as_of": TODAY})["error"]["code"] == "invalid_snapshot"
 
 
 @pytest.mark.parametrize("damage", [
