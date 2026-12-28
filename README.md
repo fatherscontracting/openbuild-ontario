@@ -40,11 +40,18 @@ assert response["units"] == {"value": "mm"}
   zero, decimals (`.25`), simple fractions (`3/8`) or mixed numbers
   (`1 3/8`). Use whole feet followed by less than 12 inches for compound
   lengths. Mark both units, as in `5'3 1/2"` or `5′ 3.5″`.
-- Missing or ambiguous units, signs, zero denominators and nonfinite
-  measurements give `invalid_inputs`. A dimension change such as
+- Field validation returns `invalid_inputs` for missing or ambiguous units,
+  signs, zero denominators and nonfinite measurements. A dimension change like
   `openbuild convert "1 ft" --to ft2 --json` gives `dimension_mismatch`.
   Supply either the complete shorthand or `--inputs`. Combining them
   gives `invalid_arguments`, as does repeating `--to` or `--inputs`.
+  Some Python versions also treat a positional value like `-1ft` as an
+  option and return `invalid_arguments` before field validation. To get
+  `invalid_inputs` consistently, use the JSON form.
+
+  ```sh
+  openbuild convert --inputs '{"measurement":"-1ft","to":"mm"}' --json
+  ```
 
 The envelope trims the measurement and uses the canonical target symbol
 in both `inputs.to` and `units.value`. Calculations use exact fractions.

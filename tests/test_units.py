@@ -9,7 +9,7 @@ from openbuild_ontario.results import encode
 from openbuild_ontario.units import DimensionError, Quantity, Unit, UNITS, parse_measurement
 
 
-CASES = json.loads((Path(__file__).parent / "fixtures/units.json").read_text())
+CASES = json.loads((Path(__file__).parent / "fixtures/units.json").read_text(encoding="utf-8"))
 
 
 def test_registration(installed_cli):
@@ -142,6 +142,15 @@ def test_duplicate_measurements(installed_cli):
     raw = '{"measurement":NaN,"measurement":"1 ft","to":"in"}'
     command = installed_cli("convert", "--inputs", raw, "--json")
     assert command.returncode == 1
+    assert json.loads(command.stdout)["error"]["code"] == "invalid_inputs"
+
+
+def test_signed_input_validation(installed_cli):
+    inputs = {"measurement": "-1ft", "to": "mm"}
+    command = installed_cli("convert", "--inputs", json.dumps(inputs), "--json")
+    assert command.returncode == 1
+    assert command.stderr == ""
+    assert command.stdout == encode(run("convert", inputs)) + "\n"
     assert json.loads(command.stdout)["error"]["code"] == "invalid_inputs"
 
 
