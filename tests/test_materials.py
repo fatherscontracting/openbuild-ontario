@@ -1,6 +1,7 @@
 """Shared material examples and independent stock accounting."""
 
 from collections import Counter
+from decimal import Decimal
 from fractions import Fraction
 import json
 from pathlib import Path
@@ -65,7 +66,8 @@ def test_materials(case, installed_cli, tmp_path):
         lines = []
         for key, value in expected.items():
             unit = case["units"][key]
-            shown = str(value) if unit == "1" else f"{value:.2f} {unit}"
+            # Formatting a large integer directly with .2f loses precision through float.
+            shown = str(value) if unit == "1" else f"{Decimal(value):.2f} {unit}"
             lines.append(f"{key}: {shown}")
     assert display.stdout.splitlines() == lines
 

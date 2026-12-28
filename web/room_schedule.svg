@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 150">
+  <g stroke="#255448" stroke-width="2">
+    <path fill="#fcfcf4" d="M75 20h250v110H75z"/>
+    <path fill="#c4dacc" d="M75 20h100v110H75z"/>
+    <path fill="white" stroke="none" d="M116 126h24v7h-24zm117 0h24v7h-24z"/>
+    <path fill="#e6a681" d="M88 32h16v16H88zm102 0h16v16h-16zm26 0h16v16h-16zm26 0h16v16h-16z"/>
+  </g>
+  <g font-family="monospace" font-size="16" fill="#153c35">
+    <text x="120" y="85">A</text><text x="245" y="85">B</text>
+  </g>
+</svg>

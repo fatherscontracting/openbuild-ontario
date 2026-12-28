@@ -100,5 +100,14 @@
     "error": "invalid_inputs",
     "units": {},
     "tolerance": 0
+  },
+  {
+    "operation": "cylinder",
+    "inputs": {"radius": "1 m", "height": "1 m", "purchase_step": "3.141592653589793 m3"},
+    "expected": {"net": 3.141592653589793, "net_ft3": 110.9442975362005, "allowance": 0,
+                 "gross": 3.141592653589793, "increments": 2, "purchase": 6.283185307179586},
+    "units": {"net": "m3", "net_ft3": "ft3", "allowance": "m3", "gross": "m3",
+              "increments": "1", "purchase": "m3"},
+    "tolerance": 1e-12
   }
 ]

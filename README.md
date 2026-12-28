@@ -368,8 +368,15 @@ unzip dist/web.zip -d "$HOME/OpenBuild Ontario"
 
 Choose a fresh extraction folder. Open **index.html** there directly in a
 modern browser with BigInt support. Keep the extracted files together.
-The same files are also built under `dist/web/`. The local entry points are
-`slab.html`, `drywall.html`, `paint.html`, `flooring.html` and `tile.html`.
+The same files are also built under `dist/web/`. The index links to ten
+calculators and one worksheet.
+
+- Concrete and finishes · `slab.html`, `cylinder.html`, `drywall.html`,
+  `paint.html`, `flooring.html`, `tile.html` and `trim.html`
+- Lumber and roofing · `board_feet.html` and `roof_area.html`
+- Pricing · `markup_margin.html`
+- Commercial inventory · `room_schedule.html`
+
 They need no server, connection, Python or account. JavaScript runs the
 calculations locally. With scripts off, use the links, formulas, worked
 examples, assumptions and source code.
@@ -380,14 +387,23 @@ opening areas with commas. Coats take a positive integer. Waste takes a
 plain unsigned decimal percentage, blank for zero. The browser uses the
 entered decimal exactly. Use percentages that round-trip through JSON
 when comparing with the CLI. Clear optional purchase fields to omit
-packaging. For slab, clear the purchase step before entering a bag yield.
+packaging. For concrete, clear the purchase step before entering a bag
+yield. Use either radius or diameter for a cylinder. For pricing, enter a
+cost without thousands separators and clear one of the two rates.
+
+In the [room worksheet](#commercial-room-schedules), add or remove zones
+to match your inventory. Leave unknown counts blank. Use zero only for
+confirmed zero fixtures. Choose grouped orders for shared stock or separate
+orders for individual purchases. Don't add the two together.
+
 Tab through labelled fields and press Enter to calculate. Focus moves
 to the result or the invalid field. Editing clears the result.
 **Load example** restores the starting values.
 
 The builder exports exact factors from `units.UNITS` and packages only
 the named local assets and generated files. Formula v1 implements the
-[estimate rules](#estimate-concrete-and-finishes) in [estimate.js](web/estimate.js).
+[estimate rules](#estimate-concrete-and-finishes) in [estimate.js](web/estimate.js)
+and [room grouping](web/schedule.js).
 These original calculations, diagrams and examples are internal work
 under [original-code and original-docs](data/rights.json). The ZIP conveys
 no publication or redistribution approval. Keep [rights](docs/rights.md)
@@ -402,7 +418,7 @@ Provision Chromium separately before running the test suite. Playwright
 ```sh
 uv sync --locked
 uv run --locked python -m playwright install chromium
-UV_OFFLINE=1 uv run --locked pytest -q -s tests/test_web.py
+UV_OFFLINE=1 uv run --locked pytest -q -s tests/test_web.py tests/test_web_more.py
 ```
 
 The [runner](tests/web_runner.py) extracts a fresh ZIP outside the checkout
@@ -410,7 +426,7 @@ under a path with spaces. At 390 and 1280 pixels, it denies networking in
 Chromium, checks for requests outside the bundle, replays shared JSON cases
 against Python and visible values, tests keyboard edits and follows local
 links with scripts off. `UV_OFFLINE` covers uv only. For manual checks, open
-the extracted files offline, change a valid length or area to zero, check
+the extracted files offline, change a slab length to zero, check
 that the result disappears and press Enter for the error. Disable JavaScript,
 reload and navigate between examples.
 

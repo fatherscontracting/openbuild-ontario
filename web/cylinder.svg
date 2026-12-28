@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 150">
+  <g stroke="#255448" stroke-width="1.7">
+    <path fill="#a5c6b6" d="M114 39v74a79 21 0 0 0 158 0V39z"/>
+    <ellipse fill="#fcfcf4" cx="193" cy="39" rx="79" ry="21"/>
+    <path stroke="#b04723" d="M118 39h150m17 0h10m-5 0v74m-5 0h10"/>
+  </g>
+  <g font-family="monospace" font-size="12" fill="#913416">
+    <text x="164" y="34">Diameter</text><text x="299" y="80">Height</text>
+  </g>
+</svg>

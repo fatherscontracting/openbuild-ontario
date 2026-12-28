@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 150">
+  <g stroke="#255448" stroke-width="1.6">
+    <path fill="#a5c6b6" d="M60 53h224v52H60z"/>
+    <path fill="#e6a681" d="M284 53h56v52h-56z"/>
+    <path stroke="#b04723" d="M60 32v12m0-6h280m0-6v12"/>
+  </g>
+  <g font-family="monospace" font-size="12" text-anchor="middle" fill="#153c35">
+    <text x="200" y="29">Selling price</text><text x="172" y="83">Cost</text><text x="312" y="83">Profit</text>
+  </g>
+</svg>

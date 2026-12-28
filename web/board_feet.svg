@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 150">
+  <g stroke="#255448" stroke-width="1.6" stroke-linejoin="round">
+    <path fill="#fcfcf4" d="M63 82l214-60 60 24-214 60z"/>
+    <path fill="#a5c6b6" d="M123 106l214-60v18l-214 60z"/>
+    <path fill="#e6a681" d="M63 82l60 24v18l-60-24z"/>
+    <path fill="none" stroke="#b04723" d="M62 72l214-60M59 67l5 10m210-70 4 10M51 82v18m-5-18h10M46 100h10m7 10 60 24m-62-19 4-10m56 34 4-10"/>
+  </g>
+  <text font-family="monospace" font-size="12" fill="#913416" transform="translate(140 44) rotate(-16)">Length</text>
+</svg>

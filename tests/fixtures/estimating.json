@@ -109,5 +109,13 @@
       "b": {"currency": "CAD", "lines": []}
     },
     "error": "invalid_inputs", "units": {}, "tolerance": 0
+  },
+  {
+    "operation": "markup_margin",
+    "inputs": {"currency": "CAD", "cost": "9007199254740993.01", "markup_percent": 0},
+    "expected": {"cost": "9007199254740993.01", "price": "9007199254740993.01", "profit": "0.00",
+                 "markup_percent": "0.000000", "margin_percent": "0.000000"},
+    "units": {"cost": "CAD", "price": "CAD", "profit": "CAD", "markup_percent": "%", "margin_percent": "%"},
+    "tolerance": 0
   }
 ]

@@ -86,24 +86,78 @@ async def replay(page, case):
         assert api["result"] is None
         assert await alert.get_attribute("data-code") == case["error"] == api["error"]["code"]
         assert await alert.is_visible() and await alert.inner_text()
+        assert await page.locator("input[aria-invalid=true]:focus").count() == 1
         assert await cells.count() == 0
         return
 
     assert api["error"] is None and not await alert.inner_text()
     assert await page.locator("#estimate:focus").count() == 1
-    assert await cells.count() == len(case["expected"])
-    for name, expected in case["expected"].items():
-        cell = page.locator(f'dd[data-result="{name}"]')
+    await check_table(page.locator("#estimate dl"), case["expected"], api["result"],
+                      case["units"], case["tolerance"])
+
+
+async def check_table(table, expected, result, units, tolerance):
+    assert await table.locator("dd").count() == len(expected)
+    assert expected.keys() == result.keys()
+    for name, target in expected.items():
+        cell = table.locator(f'dd[data-result="{name}"]')
         assert await cell.is_visible()
         text = await cell.inner_text()
-        unit = case["units"][name]
-        value = api["result"][name]
-        if unit == "1":
-            assert text == str(expected) == str(value)
-        else:
-            number, symbol = text.split()
+        unit = units.get(name, "")
+        value = result[name]
+        if unit and unit != "1":
+            text, symbol = text.split()
             assert symbol == unit.replace("2", "²").replace("3", "³")
-            actual = json.loads(number)
-            tolerance = case["tolerance"]
-            assert actual == pytest.approx(expected, abs=tolerance, rel=0)
+        if target is None:
+            assert value is None and text == "Unknown"
+        elif isinstance(target, str) or (unit == "1" and name != "slope_multiplier"):
+            assert text == str(target) == str(value)
+        else:
+            actual = json.loads(text)
+            assert actual == pytest.approx(target, abs=tolerance, rel=0)
             assert actual == pytest.approx(value, abs=tolerance, rel=0)
+
+
+async def keyboard_edit(page):
+    fields = await page.get_by_role("textbox").all()
+    await fields[0].focus()
+    for field in fields:
+        assert await field.evaluate("input => input === document.activeElement && input.labels.length")
+        await page.keyboard.press("Tab")
+    assert await page.locator("button[type=submit]:focus").count() == 1
+    await page.keyboard.press("Enter")
+    assert await page.locator("#estimate:focus dd").count() > 0
+    await fields[0].focus()
+    await page.keyboard.press("End")
+    await page.keyboard.type("!")
+    assert await page.locator("dd").count() == 0
+    await page.keyboard.press("Enter")
+    assert await page.locator('input[aria-invalid=true]:focus').count() == 1
+    assert await page.get_by_role("alert").get_attribute("data-code") == "invalid_inputs"
+    assert await page.locator("dd").count() == 0
+    await page.get_by_role("button", name="Load example").press("Enter")
+    assert await page.locator("dd").count() > 0
+
+
+async def navigation(directory, width, tools):
+    async with offline_page(directory, width, scripts=False) as page:
+        await page.goto((directory / "index.html").as_uri())
+        assert await page.evaluate("document.body.scrollWidth <= innerWidth")
+        for name in tools:
+            await page.locator(f'a[href="{name}.html"]').press("Enter")
+            assert page.url == (directory / f"{name}.html").as_uri()
+            assert not await page.locator("form").is_visible()
+            assert await page.locator("nav [aria-current]").get_attribute("href") == name + ".html"
+            for title in ("Formula", "Worked example", "Assumptions"):
+                heading = page.get_by_role("heading", name=title)
+                assert await heading.is_visible()
+                assert await heading.locator("+ p").inner_text()
+            assert await page.get_by_role("link", name="Calculation code").is_visible()
+            for anchor in await page.get_by_role("link").all():
+                assert (directory / await anchor.get_attribute("href")).is_file()
+            assert await page.evaluate("document.body.scrollWidth <= innerWidth")
+            other = tools[(tools.index(name) + 1) % len(tools)]
+            await page.locator(f'nav a[href="{other}.html"]').press("Enter")
+            assert page.url == (directory / f"{other}.html").as_uri()
+            await page.get_by_role("link", name="OpenBuild Ontario").press("Enter")
+            assert page.url == (directory / "index.html").as_uri()

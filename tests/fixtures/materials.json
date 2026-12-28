@@ -107,5 +107,12 @@
     "operation": "roof_area",
     "inputs": {"projection": "100 ft2", "rise": "3 in", "run": "4 in", "overhang": "1 ft"},
     "error": "dimension_mismatch", "units": {}, "tolerance": 0
+  },
+  {
+    "operation": "roof_area",
+    "inputs": {"projection": "9007199254740993 m2", "rise": "0 m", "run": "1 m", "overhang": "0 m2"},
+    "expected": {"horizontal_area": 9007199254740993, "slope_multiplier": 1, "roof_area": 9007199254740993},
+    "units": {"horizontal_area": "m2", "slope_multiplier": "1", "roof_area": "m2"},
+    "tolerance": 0
   }
 ]

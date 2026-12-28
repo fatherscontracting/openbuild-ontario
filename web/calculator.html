@@ -1,13 +1,13 @@
 <div class="workspace">
-  <noscript>Enable JavaScript for calculations. The formulas and examples below work offline without scripts.</noscript>
+  <noscript>Enable JavaScript for calculations. The formulas and examples below work offline without scripts.<p>$guide</p></noscript>
   <form hidden data-operation="$operation" novalidate autocomplete="off">
-    <h2>Measurements</h2>
+    <h2>$heading</h2>
     <p id="guide">$guide</p>
-    <div class="fields">$fields</div>
-    <p id="error" role="alert"></p>
+    $controls
+    <p id="error" role="alert" tabindex="-1"></p>
     <div class="actions">
       <button type="submit">Calculate <span aria-hidden="true">→</span></button>
-      <button type="button">Load example</button>
+      <button type="button" id="example">Load example</button>
     </div>
   </form>
   <div class="panel">
@@ -15,14 +15,14 @@
     <section id="estimate" aria-labelledby="heading" tabindex="-1" hidden>
       <h2 id="heading">Estimate</h2>
       <p id="prompt">Calculate to see your updated estimate.</p>
-      <dl></dl>
+      <div id="results"></div>
     </section>
   </div>
 </div>
 <section class="notes">
-  <div><h2>Formula</h2><p>$formula Add net × waste ÷ 100 to get gross. For purchases, divide gross by the unit size, round up once and multiply by the size.</p></div>
+  <div><h2>Formula</h2><p>$formula</p></div>
   <div><h2>Worked example</h2><p>$example</p></div>
-  <div><h2>Assumptions</h2><p>$assumptions Blank waste means 0%.</p>
-    <a href="estimate.js">Calculation code</a> · <a href="units.js">Unit factors</a>
+  <div><h2>Assumptions</h2><p>$assumptions</p>
+    <a href="estimate.js">Calculation code</a> · <a href="units.js">Unit factors</a>$source
   </div>
 </section>

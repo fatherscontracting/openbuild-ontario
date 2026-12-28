@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 150">
+  <g stroke="#255448" stroke-width="1.6" stroke-linejoin="round">
+    <path fill="#fcfcf4" d="M66 20h268v85H66z"/>
+    <path fill="#c4dacc" d="M66 75h268v30H66z"/>
+    <path fill="#e6a681" d="M66 75h95v30H66z"/>
+    <path fill="none" d="M66 83h268m-173-8v30m95-30v30"/>
+    <path stroke="#b04723" d="M66 115v12m0-6h268m0-6v12"/>
+  </g>
+  <text font-family="monospace" font-size="13" fill="#913416" x="80" y="53">Piece</text>
+  <path stroke="#b04723" d="M99 58v19"/>
+</svg>

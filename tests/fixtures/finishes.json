@@ -175,5 +175,13 @@
     "expected": {"net": 0, "allowance": 0, "gross": 0, "packs": 0, "purchase": 0},
     "units": {"net": "m2", "allowance": "m2", "gross": "m2", "packs": "1", "purchase": "m2"},
     "tolerance": 0
+  },
+  {
+    "operation": "trim",
+    "inputs": {"length": "9007199254740992.1 m", "piece_length": "1 m"},
+    "expected": {"net": 9007199254740992.0, "allowance": 0, "gross": 9007199254740992.0,
+                 "pieces": 9007199254740993, "purchase": 9007199254740993},
+    "units": {"net": "m", "allowance": "m", "gross": "m", "pieces": "1", "purchase": "m"},
+    "tolerance": 0
   }
 ]

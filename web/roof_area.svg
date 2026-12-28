@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 150">
+  <g stroke="#255448" stroke-width="1.6" stroke-linejoin="round">
+    <path fill="#fcfcf4" d="M77 110l93-71 92 71z"/>
+    <path fill="#a5c6b6" d="M170 39l66-22 92 71-66 22z"/>
+    <path fill="none" stroke="#b04723" d="M170 39v71m0-12h12v12m-12 6v10m0-5h92m0-5v10"/>
+  </g>
+  <g font-family="monospace" font-size="12" fill="#913416">
+    <text x="129" y="90">Rise</text><text x="205" y="137">Run</text>
+  </g>
+</svg>
