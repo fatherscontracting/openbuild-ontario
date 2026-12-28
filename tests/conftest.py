@@ -167,6 +167,8 @@ def check_trade(installed_cli, tmp_path):
         args = (op, "--inputs", json.dumps(inputs))
         if "measurement" in inputs:
             named = [op, inputs["measurement"], "--to", inputs["to"]]
+            if "request" in inputs:
+                named.extend(["--request", inputs["request"]])
         else:
             named = [op]
             for field, value in inputs.items():
@@ -192,6 +194,11 @@ def check_trade(installed_cli, tmp_path):
                 suffix = "" if unit == "1" else f" {unit}"
                 lines.append(f"{key}: {api['result'][key]}{suffix}")
             assert display.stdout.splitlines() == lines
+        if "request" in inputs:
+            assert "Refused: unsupported_design." in display.stderr
+            refusal = installed_cli(*named)
+            assert refusal.returncode == 1 and refusal.stdout == ""
+            assert refusal.stderr == display.stderr
         return api
 
     return check

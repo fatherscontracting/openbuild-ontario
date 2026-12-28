@@ -56,5 +56,13 @@
   {
     "operation": "conduction", "inputs": {"area": "10 m²", "delta": "20 K", "total_rsi": "2 RSI", "request": "size_heater"},
     "error": "invalid_inputs", "units": {}, "tolerance": 0
+  },
+  {
+    "operation": "airflow", "inputs": {"measurement": "1 m³/s", "to": "L/s", "request": "size_heater"},
+    "error": "invalid_inputs", "units": {}, "tolerance": 0
+  },
+  {
+    "operation": "thermal_resistance", "inputs": {"measurement": "10 R", "to": "RSI", "request": "size_heater"},
+    "error": "invalid_inputs", "units": {}, "tolerance": 0
   }
 ]

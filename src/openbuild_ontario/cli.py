@@ -13,6 +13,7 @@ from .trades import CONVERSIONS, FIELDS
 
 _FLAGS = {
     **{op: (*fields, "request") for op, fields in FIELDS.items() if op not in CONVERSIONS},
+    **dict.fromkeys(CONVERSIONS, ("request",)),
     "insulation": ("area", "pack_area", "waste_percent", "openings", "request"),
     "slab": ("length", "width", "thickness", "waste_percent", "purchase_step", "bag_yield"),
     "board_feet": ("length", "width", "thickness"),
@@ -188,7 +189,7 @@ def main() -> int:
             parser.error("Supply each option only once.")
         shorthand = args.measurement is not None or bool(args.to or args.municipality)
         if options and (options.keys() - set(_FLAGS.get(args.operation, ()))
-                        or args.inputs or shorthand):
+                        or args.inputs or (shorthand and args.operation not in CONVERSIONS)):
             parser.error("Use only options for the selected operation or supply --inputs.")
         if shorthand and args.operation == "lookup":
             if args.inputs or args.to or args.measurement is None:
@@ -204,7 +205,7 @@ def main() -> int:
     else:
         as_json = args.json
         try:
-            if options:
+            if options and not shorthand:
                 inputs = {key: values if key in ("pieces", "openings") else values[0]
                           for key, values in options.items()}
                 if "waste_percent" in inputs:
@@ -217,6 +218,8 @@ def main() -> int:
                     inputs["municipality"] = args.municipality[0]
             elif shorthand:
                 inputs = {"measurement": args.measurement, "to": args.to[0]}
+                if args.request:
+                    inputs["request"] = args.request[0]
             else:
                 raw = args.inputs[0] if args.inputs else "{}"
                 estimate = args.operation in operations() and args.operation != "convert"

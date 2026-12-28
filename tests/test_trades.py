@@ -81,3 +81,15 @@ def test_held_design_cases(installed_cli):
             assert intent["expected_refusal"] in output and intent["fallback"] in output
             for withheld in intent["withheld"]:
                 assert withheld not in output.lower()
+
+
+@pytest.mark.parametrize("args", [
+    ("pressure", "1 kPa", "--to", "Pa", "--time", "1 h"),
+    ("airflow", "1 L/s", "--to", "m3/s", "--request", "size_heater", "--inputs", "{}"),
+    ("thermal_resistance", "1 R", "--to", "RSI", "--request", "a", "--request", "b"),
+    ("convert", "1 m", "--to", "ft", "--request", "size_drain"),
+])
+def test_conversion_option_conflicts(args, installed_cli):
+    cli = installed_cli(*args, "--json")
+    assert cli.returncode == 1 and cli.stderr == ""
+    assert json.loads(cli.stdout)["error"]["code"] == "invalid_arguments"
