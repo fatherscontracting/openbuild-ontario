@@ -9,7 +9,7 @@ import pytest
 from openbuild_ontario import fees, references, run
 
 
-CASES = json.loads((Path(__file__).parent / "fixtures/fees.json").read_text())
+CASES = json.loads((Path(__file__).parent / "fixtures/fees.json").read_text(encoding="utf-8"))
 BASE = CASES[1]["inputs"]
 
 

@@ -8,7 +8,7 @@ import pytest
 from openbuild_ontario import references, run
 
 
-CASES = json.loads((Path(__file__).parent / "fixtures/routing.json").read_text())
+CASES = json.loads((Path(__file__).parent / "fixtures/routing.json").read_text(encoding="utf-8"))
 HOUSE = CASES[0]["inputs"]
 
 
