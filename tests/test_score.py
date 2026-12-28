@@ -75,7 +75,7 @@ class ScoreTests(unittest.TestCase):
 
     def test_reserved_fixture_leak(self):
         reserved = self.peers["construction"]["cases"][-1]
-        for value in (reserved["id"], reserved["inputs"]):
+        for value in (reserved["id"], reserved["inputs"], {reserved["id"]: {}}):
             (self.folder / "nested.json").write_text(json.dumps([{"example": value}]))
             with self.assertRaisesRegex(ValueError, "reserved fixture"):
                 score.check_manifest(self.manifest, self.folder)
@@ -177,6 +177,26 @@ class ScoreTests(unittest.TestCase):
         self.assertEqual(score.replay(self.manifest, self.report)["verdict"], "loss")
         self.rows[3]["candidate"]["details"] = {"gross_ft2": 100, "boxes": 5.01}
         self.assertEqual(len(score.replay(self.manifest, self.report)["losses"]), 2)
+
+    def test_cli_rejects_precision_loss_before_scoring(self):
+        run = self.folder / "paired.json"
+        raw = self.folder / "paired.json.evidence"
+        raw.write_bytes(b"synthetic evidence")
+        self.report["evidence_sha256"] = sha256(raw.read_bytes()).hexdigest()
+        self.rows[0]["baseline"]["details"] = {"net_ft3": 79}
+        original = score.canonical(self.report)
+        for token, altered in (
+            ('"boxes":5', '"boxes":5.0000000000000001'),
+            ('"price_cad":18750', '"price_cad":18750.005000000001'),
+            ("6.096", "6.09600000000000001"),
+        ):
+            # Change the candidate occurrence only and record the new digest
+            # so this exercises numeric validation beyond the file checksum.
+            before, found, after = original.rpartition(token)
+            self.assertTrue(found)
+            data = (before + altered + after).encode()
+            run.write_bytes(data)
+            self.cli("--report", str(run), "--sha256", sha256(data).hexdigest(), success=False)
 
     def test_replay_is_read_only_and_tampering_fails_cli(self):
         run = self.folder / "run.json"

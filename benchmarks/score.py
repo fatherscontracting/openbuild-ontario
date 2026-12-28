@@ -37,11 +37,20 @@ def canonical(value):
     return json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False)
 
 
+def checked_float(token):
+    # Avoid rounding a changed input or a near miss back onto a frozen value.
+    value = float(token)
+    require(isfinite(value) and Decimal(token) == Decimal(str(value)),
+            "number cannot round-trip through canonical JSON")
+    return value
+
+
 def read_json(path, expected_sha=None):
     data = path.read_bytes()
     if expected_sha is not None:
         require(sha256(data).hexdigest() == expected_sha, f"changed file: {path}")
-    value = json.loads(data.decode("utf-8"), object_pairs_hook=unique_object)
+    value = json.loads(data.decode("utf-8"), object_pairs_hook=unique_object,
+                       parse_float=checked_float)
     canonical(value)  # Reject NaN, infinity and overflowing exponents anywhere.
     return value
 
@@ -59,6 +68,7 @@ def generate(peer, split):
 def check_fixtures(folder, reserved_ids, reserved_inputs):
     def inspect(value):
         if isinstance(value, dict):
+            require(reserved_ids.isdisjoint(value), "reserved fixture ID")
             require(canonical(value) not in reserved_inputs, "reserved fixture inputs")
             for child in value.values():
                 inspect(child)
@@ -112,8 +122,11 @@ def details_match(actual, expected, tolerances):
     fields(actual, expected, "quantity breakdown")
     for key, value in actual.items():
         require(type(value) in (float, int) and isfinite(value), f"invalid {key}")
-    return all(abs(Decimal(str(actual[k])) - Decimal(str(value))) <= Decimal(str(tolerances.get(k, 0)))
-               for k, value in expected.items())
+    for key, reference in expected.items():
+        delta = Decimal(str(actual[key])) - Decimal(str(reference))
+        if abs(delta) > Decimal(str(tolerances.get(key, 0))):
+            return False
+    return True
 
 
 def observation(record, version, case, tolerances):
