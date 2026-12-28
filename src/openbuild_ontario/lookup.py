@@ -21,7 +21,7 @@ _FILLER = set("""
     a an the and for to of in on or do i need is it where what which when how
     can get find locate link cite show me please required apply check my with
     ontario ontairo city building bulding buildng interior work house commercial
-    move moving replace replacing new small schedule department construction
+    move moving replace replacing small schedule department
 """.split())
 _CODE = set("""
     obc code edition editions regulation regulations o reg adopting adoption
@@ -78,14 +78,19 @@ def _intent(words, phrases, city, use):
         return None, "clarify", _PLACE
     if {"national", "nbc", "canada", "canadian", "2020"}.intersection(words):
         return None, "clarify", "Do you mean a national publication or an Ontario adoption date?"
-    if {"historical edition", "2024 edition"} <= found:
-        return None, "clarify", _EDITION
     # A year alone cannot switch an electrical request to a building edition.
     if found.intersection(_ELECTRICAL) and "2024" in words and "163/24" not in words:
         found.discard("2024 edition")
+    historical = "historical edition" in found or bool(
+        rest.intersection({"old", "historical", "historic", "archive"})
+    )
+    if historical and ("2024 edition" in found or "current" in rest):
+        return None, "clarify", _EDITION
     if found.intersection(_MUNICIPAL):
         if not city:
             return None, "clarify", _PLACE
+        if rest.intersection({"new", "construction"}):
+            return None, "clarify", "Is the project new construction or an interior alteration?"
         uses = {"house", "commercial"}.intersection(words)
         if uses and uses != {use}:
             return None, "clarify", _USE
@@ -139,7 +144,9 @@ def _search(query, city, use, clock, event):
     words = re.findall(r"\d+/\d+|[^\W_]+", query.casefold())
     result = {"as_of": clock, "event_date": event, "matches": [], "questions": []}
     questions = result["questions"]
-    if {"csa", "ampacity", "c22", "table", "tables"}.intersection(words):
+    electrical_table = ({"table", "tables"}.intersection(words)
+                        and {"oesc", "electrical", "wiring"}.intersection(words))
+    if electrical_table or {"csa", "ampacity", "c22"}.intersection(words):
         result["status"] = "restricted_lookup"
         for _, link, gaps in _candidates("Ontario", ["csa"], "publisher", use, clock, event):
             result["publisher"] = link

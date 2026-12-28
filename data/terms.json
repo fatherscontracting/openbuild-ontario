@@ -10,7 +10,7 @@
       "sources": ["toronto-house", "toronto-commercial", "mississauga-projects", "toronto-contact", "mississauga-permits"]
     },
     "permit fees": {
-      "terms": ["fee", "fees", "cost", "costs", "price", "pricing"],
+      "terms": ["fee", "fees", "fee table", "fee schedule", "cost", "costs", "price", "pricing"],
       "sources": ["toronto-fees"]
     },
     "inspections": {

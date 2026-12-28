@@ -140,6 +140,33 @@ def test_no_substitution(query, city):
     assert not result["matches"] and result["questions"]
 
 
+@pytest.mark.parametrize("query", ["new house permit", "new construction permit",
+                                   "new commercial building permit", "construction permit"])
+@pytest.mark.parametrize("use", ["house", "commercial"])
+def test_no_interior_guide_for_new_builds(query, use):
+    result = search(query, municipality="Toronto", building_use=use)
+    assert result["status"] == "clarify" and not result["matches"]
+    assert "new construction" in result["questions"][0]
+
+
+@pytest.mark.parametrize("query", ["current Ontario 2012 building code", "current 332/12",
+                                   "historical 163/24", "old 2024 Ontario Building Code"])
+def test_era_conflict(query):
+    result = search(query)
+    assert result["status"] == "clarify" and not result["matches"]
+    assert "edition" in result["questions"][0]
+
+
+def test_tables_need_context():
+    unrelated = search("table saw")
+    assert unrelated["status"] == "unknown" and not unrelated["matches"]
+    assert "publisher" not in unrelated
+    fees = search("Toronto building permit fee table", municipality="Toronto")
+    assert [link["source_id"] for link in fees["matches"]] == ["toronto-fees"]
+    assert "publisher" not in fees
+    assert search("OESC tables")["status"] == "restricted_lookup"
+
+
 def test_conflict_and_event_start(installed_cli):
     inputs = {"query": "O. Reg. 163/24", "as_of": TODAY, "event_date": "2026-10-02"}
     result = search(**inputs)
