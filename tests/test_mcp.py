@@ -18,11 +18,13 @@ from openbuild_ontario.results import encode
 REQUIRED = {
     "convert", "slab", "footing", "cylinder", "combined_pour", "bags",
     "wall_area", "drywall", "paint", "tile", "flooring", "trim",
+    "board_feet", "member_count", "cut_list", "roof_area",
     "cost_estimate", "markup_margin", "compare_quotes", "snapshot_status",
     "route_project", "area_fee", "lookup",
 }
 FIXTURES = Path(__file__).parent / "fixtures"
-GROUPS = ("concrete", "estimating", "fees", "finishes", "lookup", "references", "routing", "units")
+GROUPS = ("concrete", "estimating", "fees", "finishes", "lookup", "materials",
+          "references", "routing", "units")
 # Missing required fields and wrong JSON types fail before domain dispatch.
 SCHEMA_ERRORS = {("concrete", 7), ("estimating", 3), ("fees", 7), ("routing", 5)}
 
@@ -87,6 +89,8 @@ def test_all_tools_over_stdio(exchange):
             fee = rows[1]["inputs"]
     # The fixture for invalid footing lacks depth. Also exercise a domain failure.
     cases.append(("footing", {"length": "2 m", "width": "50 cm", "depth": "3 m2"}, False))
+    cases.append(("cut_list", {"stock_length": "1 m", "kerf": "1 mm",
+                               "pieces": ["0.999 m"] * 100}, False))
     cases.append(("area_fee", dict(fee, event_date=fee["valid_until"]), False))
     calls = [call(i, name, args) for i, (name, args, _) in enumerate(cases, 2)]
     init, listing, *responses = exchange(INIT, READY, LIST, *calls)
@@ -118,6 +122,7 @@ def test_all_tools_over_stdio(exchange):
         }
         covered.add((name, error))
     assert covered == {(name, error) for name in operations(mcp_only=True) for error in (True, False)}
+    assert responses[-2]["result"]["structuredContent"]["result"]["stock_count"] == 100
     expired = responses[-1]["result"]["structuredContent"]["result"]
     assert expired["in_interval"] is expired["schedule_eligible"] is False
     assert expired["city_estimate"] is None and expired["generic_amount"] == "120.00"
@@ -152,6 +157,9 @@ def test_closed_inputs(exchange):
         ("lookup", {"query": "file:///private"}), ("lookup", {"query": "https://private.example"}),
         ("route_project", {"as_of": "2026-12-28", "scope": [r"C:\private"]}),
         ("combined_pour", {"volumes": ["1 m3"] * 101}),
+        ("cut_list", {"stock_length": "8 ft", "kerf": "0 in", "pieces": ["1 ft"] * 101}),
+        ("cut_list", {"stock_length": "8 ft", "kerf": "0 in", "pieces": ["1" * 31 + " in"]}),
+        ("roof_area", {"projection": "4 m2", "rise": "1 m", "run": "1 m", "pitch": 1}),
         ("trim", {"length": "1 m", "waste_percent": 1e30}),
         ("compare_quotes", {"scopes": ["tile"], "a": {"currency": "CAD", "lines": []},
                             "b": {"currency": "CAD", "lines": [{"scope": "tile",

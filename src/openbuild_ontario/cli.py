@@ -10,6 +10,15 @@ from . import __version__, operations, run
 from .results import Envelope, encode, failure
 
 
+_FLAGS = {
+    "slab": ("length", "width", "thickness", "waste_percent", "purchase_step", "bag_yield"),
+    "board_feet": ("length", "width", "thickness"),
+    "member_count": ("span", "spacing"),
+    "cut_list": ("stock_length", "kerf", "pieces"),
+    "roof_area": ("projection", "rise", "run", "overhang"),
+}
+
+
 class _Parser(argparse.ArgumentParser):
     def error(self, message: str) -> NoReturn:
         raise ValueError(message)
@@ -104,6 +113,14 @@ def _print_lookup(result) -> None:
 def _print_result(envelope: Envelope) -> None:
     result = envelope["result"]
     assert result is not None
+    if envelope["operation"] == "cut_list":
+        unit = envelope["units"]["boards"]
+        print(f"stock_count: {result['stock_count']}")
+        for index, board in enumerate(result["boards"], 1):
+            pieces = ", ".join(board["pieces"])
+            print(f"Board {index} ({unit}): pieces {pieces} | "
+                  f"kerf loss {board['kerf_loss']} | offcut {board['offcut']}")
+        return
     if envelope["operation"] == "lookup":
         print(envelope["assumptions"][0])
         _print_lookup(result)
@@ -142,21 +159,26 @@ def main() -> int:
     parser.add_argument("measurement", nargs="?", help="Measurement for convert or query for lookup")
     parser.add_argument("--municipality", action="append", help="Municipality for lookup")
     parser.add_argument("--to", action="append", help="Target unit for convert")
-    slab = parser.add_argument_group("slab")
-    fields = ("length", "width", "thickness", "waste_percent", "purchase_step", "bag_yield")
+    named = parser.add_argument_group("slab and material measurements")
+    fields = dict.fromkeys(field for group in _FLAGS.values() for field in group)
     for field in fields:
-        slab.add_argument("--" + field.replace("_", "-"), action="append")
+        if field == "pieces":
+            named.add_argument("--piece", dest="pieces", action="append", help="Repeat per piece")
+        else:
+            named.add_argument("--" + field.replace("_", "-"), action="append")
     parser.add_argument("--inputs", action="append", help="JSON object of operation inputs")
     parser.add_argument("--json", action="store_true", help="Print a JSON envelope")
     try:
         args = parser.parse_intermixed_args()
         options = {key: getattr(args, key) for key in fields if getattr(args, key)}
-        supplied = (args.to, args.inputs, args.municipality, *options.values())
+        single = [value for key, value in options.items() if key != "pieces"]
+        supplied = (args.to, args.inputs, args.municipality, *single)
         if any(len(values or []) > 1 for values in supplied):
             parser.error("Supply each option only once.")
         shorthand = args.measurement is not None or bool(args.to or args.municipality)
-        if options and (args.operation != "slab" or args.inputs or shorthand):
-            parser.error("Use slab options alone or supply --inputs.")
+        if options and (options.keys() - set(_FLAGS.get(args.operation, ()))
+                        or args.inputs or shorthand):
+            parser.error("Use only options for the selected operation or supply --inputs.")
         if shorthand and args.operation == "lookup":
             if args.inputs or args.to or args.measurement is None:
                 parser.error("Use lookup QUERY [--municipality CITY] or supply --inputs alone.")
@@ -172,7 +194,8 @@ def main() -> int:
         as_json = args.json
         try:
             if options:
-                inputs = {key: values[0] for key, values in options.items()}
+                inputs = {key: values if key == "pieces" else values[0]
+                          for key, values in options.items()}
                 if "waste_percent" in inputs:
                     inputs["waste_percent"] = json.loads(
                         inputs["waste_percent"], parse_float=_estimate_float,

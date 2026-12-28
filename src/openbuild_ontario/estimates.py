@@ -29,7 +29,7 @@ def measurements(items: object, unit: Unit) -> Fraction:
     return sum((positive(item).to(unit).value for item in items), Fraction())
 
 
-def _number(value: Fraction) -> int | float:
+def estimate_number(value: Fraction) -> int | float:
     if value.denominator == 1:
         return value.numerator
     try:
@@ -58,10 +58,13 @@ def estimate(
     # Use the JSON decimal representation, never the binary float ratio.
     allowance = net * Fraction(str(waste)) / 100
     gross = net + allowance
-    result = {"net": _number(net), "allowance": _number(allowance), "gross": _number(gross)}
+    result = {
+        "net": estimate_number(net), "allowance": estimate_number(allowance),
+        "gross": estimate_number(gross),
+    }
     units = dict.fromkeys(result, unit.symbol)
     for name, quantity in (details or {}).items():
-        result[name] = _number(quantity.value)
+        result[name] = estimate_number(quantity.value)
         units[name] = quantity.unit.symbol
 
     if increment is not None:
@@ -70,7 +73,7 @@ def estimate(
         count = ceil(gross / increment)
         result[count_name] = count
         units[count_name] = "1"
-        result["purchase"] = _number(count * increment)
+        result["purchase"] = estimate_number(count * increment)
         units["purchase"] = unit.symbol
         rounding = f"Round gross up once to whole {count_name}."
     else:

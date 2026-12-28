@@ -23,6 +23,7 @@ _LABEL = {
     "not": {"pattern": r"\\|(^|[^0-9])/|/([^0-9]|$)|:|[a-zA-Z0-9_-]\.[a-zA-Z]{2,}\b"},
 }
 _MEASURE = {**_text(128), "description": "Measurement with explicit unit, e.g. 4 ft or 5 m2."}
+_CUT = {**_text(32), "description": "Length with explicit unit, e.g. 3/8 in."}
 _NUMBER = {"type": "number", "minimum": -1e20, "maximum": 1e20}
 _DECIMAL = {"anyOf": [_NUMBER, _text(32)], "description": "Use a decimal string for exact values."}
 _DATE = {**_text(10), "description": "Calendar date YYYY-MM-DD."}
@@ -64,6 +65,22 @@ SCHEMAS = {
     "flooring": ("Estimate flooring packs.", _surface("pack_area")),
     "trim": ("Estimate trim length and optional pieces.",
              _estimate("length", piece_length=_MEASURE)),
+    "board_feet": (
+        "Calculate board feet for one board from actual lengths.",
+        _object({"thickness": _MEASURE, "width": _MEASURE, "length": _MEASURE}),
+    ),
+    "member_count": (
+        "Count positions including both ends using supplied spacing. No sizing.",
+        _object({"span": _MEASURE, "spacing": _MEASURE}),
+    ),
+    "cut_list": (
+        "Allocate repeated lengths to identical stock, longest first. Supply kerf per cut.",
+        _object({"stock_length": _CUT, "kerf": _CUT, "pieces": _array(_CUT)}),
+    ),
+    "roof_area": (
+        "Apply rise and run lengths to horizontal projection plus optional overhang area.",
+        _object({"projection": _MEASURE, "rise": _MEASURE, "run": _MEASURE}, overhang=_MEASURE),
+    ),
     "cost_estimate": (
         "Apply contingency to labour, allowance or subtotal. Supply hours in h.",
         _object({"currency": _text(3), "hours": _MEASURE, "hourly_rate": _DECIMAL,

@@ -1,7 +1,8 @@
 # OpenBuild Ontario
 
 An offline Python library and command line for construction measurements,
-concrete volumes, finish quantities, costs, quote comparisons, Ontario reference
+concrete volumes, finish quantities, [carpentry and roof geometry](#carpentry-and-roof-geometry),
+costs, quote comparisons, Ontario reference
 status, [offline lookup](#find-an-authority-offline) and
 [municipal questions and fee arithmetic](docs/fees.md). The
 [browser bundle](#offline-browser-calculators) brings five material estimates
@@ -160,6 +161,52 @@ shortest round-trip decimal. The CLI rejects percentages that lose decimal
 value on JSON round trip. Results use the same integer and float convention
 as conversions. Fractional results outside the finite nonzero float range
 give `invalid_inputs`.
+
+## Carpentry and roof geometry
+
+These four operations use the [measurement syntax](#convert-measurements)
+above. Use named flags or pass the same fields to `--inputs` or Python
+`run`. Use underscores for multiword JSON keys. Supply positive measurements
+except where zero is allowed below. These are quantities only. They do
+not select members, spacing or slopes.
+
+```sh
+openbuild board_feet --thickness "2 in" --width "6 in" --length "10 ft"
+openbuild member_count --span "96 in" --spacing "16 in"
+openbuild roof_area --projection "100 ft2" --rise "3 in" --run "4 in"
+openbuild cut_list --inputs '{"stock_length":"96 in","kerf":"1/8 in","pieces":["60 in","24 in"]}'
+```
+
+- **Board feet** uses one board's actual rectangular dimensions. The first
+  example gives 1,440 in³ or 10 bf. Supply measured sizes even when lumber
+  is sold by a nominal size. No size adjustment is inferred.
+- **Member count** includes both ends. Round span divided by spacing up to
+  whole intervals, then add one position. The example gives 7 positions.
+  A span of 97 in adds a short final interval and gives 8.
+- **Roof area** uses horizontal plan area and a uniform slope. Supply rise
+  and horizontal run as lengths. Zero rise is flat. Add the optional
+  `overhang` as total additional horizontal **area** across all edges once,
+  omitting it if already in the projection. Multiply that sum by
+  √(1 + (rise/run)²). The example gives 125 ft². Including an extra
+  20 ft² gives 150 ft². Both areas use the projection unit.
+- **Cut list** takes one stock length, a kerf (zero allowed) and 1–100
+  finished lengths. Repeat `--piece` for each entry of `pieces`, including
+  duplicates. Each cut list measurement is limited to 32 characters.
+  Place the longest piece first, using the first board with room and opening
+  identical boards as needed. This heuristic does not guarantee minimum waste.
+  A piece that consumes the exact remainder needs no cut. Otherwise allow
+  one full saw kerf, even for the last piece. Reject the entire list if a
+  piece cannot fit a fresh board under this rule. In the example, 84 in of
+  pieces plus 1/4 in of kerf loss leave 11 3/4 in of offcut on one board.
+
+Formula v1 uses exact fractions for fit, counts, volume and rational slope
+multipliers. Other multipliers use floating-point `hypot`. JSON uses the
+same numeric convention as conversions. Text shows areas and board feet
+to two places, counts as integers and the dimensionless multiplier directly.
+In both formats the lengths inside each board are exact integer or fraction
+strings in the stock unit (`units.boards`, inches for compound feet and inches).
+See the [shared examples](tests/fixtures/materials.json) for output fields,
+`invalid_inputs` and `dimension_mismatch` cases.
 
 ## Offline browser calculators
 

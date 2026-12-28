@@ -38,6 +38,7 @@ directly as its arguments.
 | `convert` | Convert compatible units from an explicit measurement. |
 | `slab`, `footing`, `cylinder`, `combined_pour`, `bags` | Calculate volume, allowance and order rounding from supplied dimensions or yields. |
 | `wall_area`, `drywall`, `paint`, `tile`, `flooring`, `trim` | Apply supplied openings, coverage and package sizes. |
+| `board_feet`, `member_count`, `cut_list`, `roof_area` | Use [actual dimensions, spacing, stock and slope](../README.md#carpentry-and-roof-geometry). No engineering recommendations. |
 | `cost_estimate`, `markup_margin`, `compare_quotes` | Use supplied rates, prices and scopes. Keep unpriced gaps visible. |
 | `area_fee`, `route_project`, `lookup`, `snapshot_status` | Apply generic fee arithmetic or read fixed packaged metadata for questions, dated links and refusals. |
 
@@ -66,7 +67,10 @@ Each UTF-8 JSON line including its newline may contain up to 64 KiB.
 Use unique keys and finite numbers that round-trip through Python JSON.
 Use decimal strings for exact money. The advertised schemas bound fields,
 including measurements (128 characters), queries (256), scopes for routing
-(32 items), bid lines and measurement lists (100 each). Numeric fields
+(32 items), bid lines and measurement lists (100 each). For `cut_list`,
+limit each length to 32 characters and repeat each requested piece explicitly.
+At most 100 boards are returned. Preserve the exact fractions and stock unit
+when displaying pieces, kerf losses and offcuts. Numeric fields
 are limited to magnitude 10²⁰ before domain checks. The adapter caps the
 encoded envelope at 128 KiB and the whole response at 512 KiB. It uses the
 [Python SDK](https://github.com/modelcontextprotocol/python-sdk) models

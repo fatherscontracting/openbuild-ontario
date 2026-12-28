@@ -1,0 +1,111 @@
+[
+  {
+    "operation": "board_feet",
+    "inputs": {"thickness": "2 in", "width": "6 in", "length": "10 ft"},
+    "expected": {"board_feet": 10}, "units": {"board_feet": "bf"}, "tolerance": 0
+  },
+  {
+    "operation": "board_feet",
+    "inputs": {"thickness": "38.1 mm", "width": "5 1/2 in", "length": "8 ft"},
+    "expected": {"board_feet": 5.5}, "units": {"board_feet": "bf"}, "tolerance": 0
+  },
+  {
+    "operation": "board_feet",
+    "inputs": {"thickness": "2 in", "width": "6 in2", "length": "10 ft"},
+    "error": "dimension_mismatch", "units": {}, "tolerance": 0
+  },
+  {
+    "operation": "board_feet",
+    "inputs": {"thickness": "0 in", "width": "6 in", "length": "10 ft"},
+    "error": "invalid_inputs", "units": {}, "tolerance": 0
+  },
+  {
+    "operation": "member_count",
+    "inputs": {"span": "96 in", "spacing": "16 in"},
+    "expected": {"positions": 7}, "units": {"positions": "1"}, "tolerance": 0
+  },
+  {
+    "operation": "member_count",
+    "inputs": {"span": "8 ft 1/8 in", "spacing": "16 in"},
+    "expected": {"positions": 8}, "units": {"positions": "1"}, "tolerance": 0
+  },
+  {
+    "operation": "member_count",
+    "inputs": {"span": "1 m", "spacing": "0 mm"},
+    "error": "invalid_inputs", "units": {}, "tolerance": 0
+  },
+  {
+    "operation": "member_count",
+    "inputs": {"span": "1 m2", "spacing": "16 in"},
+    "error": "dimension_mismatch", "units": {}, "tolerance": 0
+  },
+  {
+    "operation": "cut_list",
+    "inputs": {"stock_length": "96 in", "kerf": "1/8 in",
+               "pieces": ["24 in", "5 ft", "35 7/8 in", "60 in", "8 ft"]},
+    "expected": {
+      "stock_count": 3,
+      "boards": [
+        {"pieces": ["96"], "kerf_loss": "0", "offcut": "0"},
+        {"pieces": ["60", "287/8"], "kerf_loss": "1/8", "offcut": "0"},
+        {"pieces": ["60", "24"], "kerf_loss": "1/4", "offcut": "47/4"}
+      ]
+    },
+    "units": {"stock_count": "1", "boards": "in"}, "tolerance": 0
+  },
+  {
+    "operation": "cut_list",
+    "inputs": {"stock_length": "1 m", "kerf": "0 mm", "pieces": ["50 cm", "500 mm"]},
+    "expected": {
+      "stock_count": 1,
+      "boards": [{"pieces": ["1/2", "1/2"], "kerf_loss": "0", "offcut": "0"}]
+    },
+    "units": {"stock_count": "1", "boards": "m"}, "tolerance": 0
+  },
+  {
+    "operation": "cut_list",
+    "inputs": {"stock_length": "8 ft", "kerf": "0 in", "pieces": ["4 ft", "97 in"]},
+    "error": "invalid_inputs", "units": {}, "tolerance": 0
+  },
+  {
+    "operation": "cut_list",
+    "inputs": {"stock_length": "10 in", "kerf": "1/8 in", "pieces": ["9 15/16 in"]},
+    "error": "invalid_inputs", "units": {}, "tolerance": 0
+  },
+  {
+    "operation": "cut_list",
+    "inputs": {"stock_length": "1 m", "kerf": "0 mm", "pieces": ["12 cm2"]},
+    "error": "dimension_mismatch", "units": {}, "tolerance": 0
+  },
+  {
+    "operation": "roof_area",
+    "inputs": {"projection": "100 ft2", "rise": "3 in", "run": "4 in"},
+    "expected": {"horizontal_area": 100, "slope_multiplier": 1.25, "roof_area": 125},
+    "units": {"horizontal_area": "ft2", "slope_multiplier": "1", "roof_area": "ft2"},
+    "tolerance": 0
+  },
+  {
+    "operation": "roof_area",
+    "inputs": {"projection": "100 ft²", "rise": "9 in", "run": "1 ft", "overhang": "2880 in2"},
+    "expected": {"horizontal_area": 120, "slope_multiplier": 1.25, "roof_area": 150},
+    "units": {"horizontal_area": "ft2", "slope_multiplier": "1", "roof_area": "ft2"},
+    "tolerance": 0
+  },
+  {
+    "operation": "roof_area",
+    "inputs": {"projection": "10 m2", "rise": "1 m", "run": "100 cm"},
+    "expected": {"horizontal_area": 10, "slope_multiplier": 1.4142135623730951, "roof_area": 14.142135623730951},
+    "units": {"horizontal_area": "m2", "slope_multiplier": "1", "roof_area": "m2"},
+    "tolerance": 1e-12
+  },
+  {
+    "operation": "roof_area",
+    "inputs": {"projection": "100 ft2", "rise": "3 in", "run": "0 in"},
+    "error": "invalid_inputs", "units": {}, "tolerance": 0
+  },
+  {
+    "operation": "roof_area",
+    "inputs": {"projection": "100 ft2", "rise": "3 in", "run": "4 in", "overhang": "1 ft"},
+    "error": "dimension_mismatch", "units": {}, "tolerance": 0
+  }
+]
