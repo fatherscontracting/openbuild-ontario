@@ -10,6 +10,7 @@ from .results import Envelope, failure
 # Compare coverage of the same building instrument, never unrelated editions.
 _BUILDING = ("building-adoption", "building-amendment", "building-updates", "compendium")
 _RIGHTS = {
+    "building-history": "ontario-law",
     "building-adoption": "ontario-law",
     "building-transition": "ontario-law",
     "building-amendment": "ontario-law",
@@ -112,22 +113,23 @@ def _validate(rights_id, item, rights):
         raise ValueError
 
 
-def _assess(item, version, as_of, event, conflict, rights_checked_on, jurisdiction):
+def _assess(item, version, as_of, event, conflict, rights_checked_on, jurisdiction,
+            *, for_lookup=False):
     """Evaluate reference freshness only. Keep every independent gap visible."""
     gaps = []
-    status = None
+    states = []
 
     def gap(state, question):
-        nonlocal status
-        if not status:
-            status = state
+        states.append(state)
         gaps.append(question)
 
-    if as_of < item["checked_on"]:
+    if not as_of:
+        gap("unknown", "What is the evaluation date?")
+    elif as_of < item["checked_on"]:
         gap("future", "What evidence was checked by the evaluation date?")
     elif as_of >= item["check_until"]:
         gap("stale", "Has the authority been checked again?")
-    if as_of < rights_checked_on:
+    if as_of and as_of < rights_checked_on:
         gap("future", "Which rights had been checked by the evaluation date?")
     if not item["accessible"]:
         gap("unknown", "Can the authority confirm the inaccessible source?")
@@ -147,15 +149,23 @@ def _assess(item, version, as_of, event, conflict, rights_checked_on, jurisdicti
     review = item["review"]
     if not review or review["version"] != version:
         gap("link-only", "Where is the signed independent review of this snapshot?")
-    elif as_of < review["reviewed_on"]:
+    elif as_of and as_of < review["reviewed_on"]:
         gap("future", "Was a review available by the evaluation date?")
-    elif as_of >= review["expires_on"] or review["reviewed_on"] < item["checked_on"]:
+    elif (as_of and as_of >= review["expires_on"]) or review["reviewed_on"] < item["checked_on"]:
         gap("stale", "Has the current evidence been reviewed again?")
     if not item["owner"]:
         gap("link-only", "Who maintains this reference?")
     if item["building_use"] == "Unassessed":
         gap("link-only", "Which building use is in scope?")
-    return {"status": status or "verified", "gaps": gaps}
+    # Status reports preserve the first gap. Search must filter a future
+    # review and demote expiry even when other facts are also missing.
+    status = states[0] if states else "verified"
+    if for_lookup:
+        if "future" in states:
+            status = "future"
+        elif "stale" in states:
+            status = "stale"
+    return {"status": status, "gaps": gaps}
 
 
 class IncompatibleSnapshot(ValueError):
@@ -165,7 +175,7 @@ class IncompatibleSnapshot(ValueError):
 SNAPSHOT_ERRORS = (OSError, KeyError, TypeError, ValueError, RecursionError)
 
 
-def _report(jurisdiction, inventory, as_of, event, source_id=None):
+def _report(jurisdiction, inventory, as_of, event, source_id=None, *, for_lookup=False):
     snapshot = _read(f"sources/{jurisdiction.lower()}.json")
     rights = _read("rights.json")
     for data in (snapshot, rights):
@@ -195,13 +205,16 @@ def _report(jurisdiction, inventory, as_of, event, source_id=None):
         if source_id is not None and source_id != key:
             continue
         record = _assess(item, version, as_of, event, key in _BUILDING and conflict,
-                         rights["checked_on"], jurisdiction)
+                         rights["checked_on"], jurisdiction, for_lookup=for_lookup)
         for field in ("authority", "scope", "url", "edition", "amendment", "checked_on"):
             record[field] = item[field]
-        if jurisdiction != "Ontario":
+        if for_lookup:
+            for field in ("jurisdiction", "effective_from", "effective_until"):
+                record[field] = item[field]
+        if jurisdiction != "Ontario" or for_lookup:
             record["building_use"] = item["building_use"]
             record["dependent_outputs"] = item["dependent_outputs"]
-        if key == "building-transition":
+        if key in ("building-transition", "building-history"):
             record["gaps"].append(
                 "Can Ontario confirm 332/12 given permit, design, application and start dates?"
             )

@@ -105,8 +105,9 @@
     },
     "ontario-law": {
       "publisher": "King's Printer for Ontario",
-      "edition": "O. Reg. 163/24 consolidated 2026-10-02, amending O. Reg. 325/26 and O. Reg. 164/99 consolidated 2025-05-01",
+      "edition": "Historical O. Reg. 332/12 (2012 edition locator), O. Reg. 163/24 consolidated 2026-10-02, amending O. Reg. 325/26 and O. Reg. 164/99 consolidated 2025-05-01",
       "urls": [
+        "https://www.ontario.ca/laws/regulation/120332",
         "https://www.ontario.ca/laws/regulation/240163",
         "https://www.ontario.ca/laws/regulation/r26325",
         "https://www.ontario.ca/laws/regulation/990164",

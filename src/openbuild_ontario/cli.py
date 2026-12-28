@@ -87,9 +87,27 @@ def _print_project(result) -> None:
         print(f"{group}: {question}")
 
 
+def _print_lookup(result) -> None:
+    print(f"{result['status']} | as of {result['as_of'] or 'unknown'} | "
+          f"event {result['event_date'] or 'unknown'}")
+    links = [result["publisher"]] if "publisher" in result else result["matches"]
+    for link in links:
+        print(f"{link['source_id']}: {link['status']} | {link['reason']} | "
+              f"{link['authority']} | {link['title']}")
+        amendment = link["amendment"]
+        print(link["edition"] + (f" | {amendment}" if amendment else ""))
+        print(f"Checked {link['checked_on']} | {link['url']}")
+    for question in result["questions"]:
+        print(question)
+
+
 def _print_result(envelope: Envelope) -> None:
     result = envelope["result"]
     assert result is not None
+    if envelope["operation"] == "lookup":
+        print(envelope["assumptions"][0])
+        _print_lookup(result)
+        return
     if envelope["operation"] in ("route_project", "area_fee"):
         print(envelope["assumptions"][0])
         _print_project(result)
@@ -121,7 +139,8 @@ def main() -> int:
     parser.add_argument("--version", action="version", version=__version__)
     available = ", ".join(operations()) or "none"
     parser.add_argument("operation", help=f"Available operations: {available}")
-    parser.add_argument("measurement", nargs="?", help="For convert, e.g. '5 ft 3 1/2 in'")
+    parser.add_argument("measurement", nargs="?", help="Measurement for convert or query for lookup")
+    parser.add_argument("--municipality", action="append", help="Municipality for lookup")
     parser.add_argument("--to", action="append", help="Target unit for convert")
     slab = parser.add_argument_group("slab")
     fields = ("length", "width", "thickness", "waste_percent", "purchase_step", "bag_yield")
@@ -132,14 +151,18 @@ def main() -> int:
     try:
         args = parser.parse_intermixed_args()
         options = {key: getattr(args, key) for key in fields if getattr(args, key)}
-        if any(len(values or []) > 1 for values in (args.to, args.inputs, *options.values())):
+        supplied = (args.to, args.inputs, args.municipality, *options.values())
+        if any(len(values or []) > 1 for values in supplied):
             parser.error("Supply each option only once.")
-        shorthand = args.measurement is not None or args.to is not None
+        shorthand = args.measurement is not None or bool(args.to or args.municipality)
         if options and (args.operation != "slab" or args.inputs or shorthand):
             parser.error("Use slab options alone or supply --inputs.")
-        if shorthand and (
+        if shorthand and args.operation == "lookup":
+            if args.inputs or args.to or args.measurement is None:
+                parser.error("Use lookup QUERY [--municipality CITY] or supply --inputs alone.")
+        elif shorthand and (
             args.operation != "convert" or args.inputs is not None
-            or args.measurement is None or args.to is None
+            or args.measurement is None or args.to is None or args.municipality
         ):
             parser.error("Use convert MEASUREMENT --to UNIT or supply --inputs alone.")
     except ValueError as exc:
@@ -154,6 +177,10 @@ def main() -> int:
                     inputs["waste_percent"] = json.loads(
                         inputs["waste_percent"], parse_float=_estimate_float,
                     )
+            elif shorthand and args.operation == "lookup":
+                inputs = {"query": args.measurement}
+                if args.municipality:
+                    inputs["municipality"] = args.municipality[0]
             elif shorthand:
                 inputs = {"measurement": args.measurement, "to": args.to[0]}
             else:

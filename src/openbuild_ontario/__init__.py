@@ -9,6 +9,7 @@ from .concrete import concrete
 from .estimating import estimating
 from .fees import area_fee
 from .finishes import finishes
+from .lookup import lookup
 from .references import snapshot_status
 from .results import Envelope, encode, failure
 from .routing import route_project
@@ -61,6 +62,7 @@ _OPERATIONS = {
     "snapshot_status": Operation(snapshot_status),
     "route_project": Operation(route_project),
     "area_fee": Operation(area_fee),
+    "lookup": Operation(lookup),
 }
 
 

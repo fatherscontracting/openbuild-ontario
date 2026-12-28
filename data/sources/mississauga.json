@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "2026-12-28.1",
+  "version": "2026-12-28.2",
   "sources": {
     "mississauga-projects": {
       "authority": "City of Mississauga",
@@ -21,7 +21,8 @@
       "review": null,
       "rights_id": "mississauga-guidance",
       "dependent_outputs": [
-        "route_project"
+        "route_project",
+        "lookup"
       ]
     },
     "mississauga-permits": {
@@ -43,7 +44,8 @@
       "review": null,
       "rights_id": "mississauga-guidance",
       "dependent_outputs": [
-        "route_project"
+        "route_project",
+        "lookup"
       ]
     }
   }

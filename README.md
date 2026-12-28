@@ -2,7 +2,8 @@
 
 An offline Python library and command line for construction measurements,
 concrete volumes, finish quantities, costs, quote comparisons, Ontario reference
-status and [municipal questions and fee arithmetic](docs/fees.md).
+status, [offline lookup](#find-an-authority-offline) and
+[municipal questions and fee arithmetic](docs/fees.md).
 
 ## Try it locally
 
@@ -273,7 +274,7 @@ assert record["status"] == "link-only"
   fills a gap. For the order above, July 5 is `future` and July 6 reaches
   the start of the recorded interval.
 - Omit `source_id` for all records or use one exact key. Building keys are
-  `building-adoption`, `building-transition`, `building-amendment`,
+  `building-adoption`, `building-history`, `building-transition`, `building-amendment`,
   `building-updates` and `compendium`. Electrical keys are
   `electrical-adoption`, `esa-notification`, `oesc`, `esa-order` and `csa`.
   For [lookup-table-01](docs/regulated-design.md#missing-search-rights),
@@ -316,7 +317,9 @@ transition](https://www.ontario.ca/laws/regulation/240163), the
 [updates](https://www.ontario.ca/page/building-code-updates) identify
 325/26. The [compendium](https://www.ontario.ca/document/2024-building-code-compendium)
 still identifies 242/26. Dates describe the instrument or page only.
-The 332/12 transition and individual provisions remain unresolved.
+The [historical 332/12 locator](https://www.ontario.ca/laws/regulation/120332)
+identifies the 2012 edition. The 332/12 transition and individual provisions
+remain unresolved.
 We checked [electrical adoption](https://www.ontario.ca/laws/regulation/990164),
 [ESA notification](https://esasafe.com/municipal-resources/),
 [OESC](https://esasafe.com/role/oesc/), the
@@ -325,10 +328,41 @@ and the [CSA listing](https://store.csastandards.org/store/product/CSA%20C22.1%2
 Edition and locator checks establish neither project applicability nor
 rights to any technical content.
 
-Build from a checkout with symlink support. The five file links under
-`src/openbuild_ontario/data/` select the three snapshots, schema and rights
-matrix for uv_build. Check the resulting wheel for ordinary files
+Build from a checkout with symlink support. The six file links under
+`src/openbuild_ontario/data/` select the three snapshots, schema, rights
+matrix and original lookup terms for uv_build. Check the wheel for ordinary files
 matching those originals. Keep test and regulated refusal fixtures out.
+
+## Find an authority offline
+
+```sh
+uv run --locked openbuild lookup "pluming permit" --municipality Toronto --json
+uv run --locked openbuild lookup --inputs '{"query":"moving fixtures","municipality":"Mississauga","building_use":"house","as_of":"2026-12-28","event_date":"2026-12-28"}'
+uv run --locked openbuild lookup "2012 Ontario Building Code"
+```
+
+In Python, call `run("lookup", {"query": "pluming permit", "municipality": "Toronto"})`.
+The first example returns the Toronto contact page and asks for building
+use and dates. Supply these through `--inputs` to narrow the search.
+The same two clocks and start-inclusive, end-exclusive intervals apply
+as for [reference status](#check-ontario-reference-status).
+
+- Use short phrases (up to 256 printable characters). The [original
+  terms](data/terms.json) cover permit questions, alterations, fees,
+  inspections, code editions and electrical authorities. Use the exact
+  municipality `Toronto` or `Mississauga` for city links. Only explicit
+  `building_use` values `house` and `commercial` select use-specific guides.
+- Read `status`, `questions` and up to three ordered `matches`. A `matched`
+  topic identifies links only. Each citation has its own evidence status.
+  Future evidence and known event mismatches are excluded. Verified metadata
+  ranks first and stale checks or reviews last, with ties in topic order.
+  Missing dates stay unknown. Check all questions with the authority.
+- `clarify` and `unknown` return no matches. Separate national publication
+  dates from Ontario adoption and historical identity from project eligibility.
+  A recognized CSA request returns `restricted_lookup`, no matches, a dated
+  publisher locator when available and questions. It omits the input echo.
+  Never supply documents or standards text. There is no standards search,
+  document index, network request or compliance assessment.
 
 ## JSON contract
 
@@ -417,11 +451,7 @@ a final `unknown_operation` response with exit 1.
    `src/openbuild_ontario/__init__.py`. Both interfaces dispatch through `run`.
 2. Map named CLI arguments to the same inputs in `cli.py` and add a text
    renderer for the result. Keep `--inputs` available for JSON fixture replay.
-   The following command spelling is reserved for future work.
-
-   ```sh
-   openbuild lookup "pluming permit" --municipality Toronto --json
-   ```
+   See [lookup](#find-an-authority-offline) for an example.
 
 3. Keep test operations private with `public=False`. The public list is
    `operations()`. Future local MCP tools must use `operations(mcp_only=True)`.

@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "topics": {
+    "plumbing": {
+      "terms": ["plumbing", "pluming", "plubming", "plumbng", "plumber", "bathroom", "fixture", "fixtures", "drain", "drainage", "water connections"],
+      "sources": ["toronto-house", "mississauga-projects", "toronto-contact", "mississauga-permits"]
+    },
+    "alterations": {
+      "terms": ["alteration", "alterations", "renovation", "renovations", "renovate", "remodel", "remodelling", "remodeling"],
+      "sources": ["toronto-house", "toronto-commercial", "mississauga-projects", "toronto-contact", "mississauga-permits"]
+    },
+    "permit fees": {
+      "terms": ["fee", "fees", "cost", "costs", "price", "pricing"],
+      "sources": ["toronto-fees"]
+    },
+    "inspections": {
+      "terms": ["inspection", "inspections", "inspector", "inspectors"],
+      "sources": ["mississauga-permits", "toronto-contact"]
+    },
+    "contacts": {
+      "terms": ["contact", "contacts", "zoning", "inquiries", "enquiries"],
+      "sources": ["toronto-contact", "mississauga-projects"]
+    },
+    "permits": {
+      "terms": ["permit", "permits", "permt", "permitt", "perimt", "permission", "approval", "licence", "license", "application", "forms"],
+      "sources": ["toronto-house", "toronto-commercial", "mississauga-permits", "toronto-contact", "mississauga-projects"]
+    },
+    "electrical notification": {
+      "terms": ["electrical permit", "electrical notification", "esa notification", "wiring", "esa"],
+      "sources": ["esa-notification"]
+    },
+    "electrical code": {
+      "terms": ["electrical code", "electrical safety code", "oesc", "164/99"],
+      "sources": ["electrical-adoption", "oesc"]
+    },
+    "plan review": {
+      "terms": ["plan review", "esa order"],
+      "sources": ["esa-order"]
+    },
+    "historical edition": {
+      "terms": ["332/12", "2012"],
+      "sources": ["building-history"]
+    },
+    "2024 edition": {
+      "terms": ["163/24", "2024"],
+      "sources": ["building-adoption", "compendium", "building-updates"]
+    },
+    "amendments": {
+      "terms": ["amendment", "amendments", "updates", "325/26", "242/26", "compendium"],
+      "sources": ["building-amendment", "compendium", "building-updates"]
+    },
+    "transition": {
+      "terms": ["transition", "transitions", "grandfathering"],
+      "sources": ["building-transition"]
+    }
+  }
+}

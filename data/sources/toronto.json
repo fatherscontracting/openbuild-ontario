@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "2026-12-28.1",
+  "version": "2026-12-28.2",
   "sources": {
     "toronto-house": {
       "authority": "City of Toronto",
@@ -21,7 +21,8 @@
       "review": null,
       "rights_id": "toronto-guidance",
       "dependent_outputs": [
-        "route_project"
+        "route_project",
+        "lookup"
       ]
     },
     "toronto-commercial": {
@@ -43,7 +44,8 @@
       "review": null,
       "rights_id": "toronto-guidance",
       "dependent_outputs": [
-        "route_project"
+        "route_project",
+        "lookup"
       ]
     },
     "toronto-fees": {
@@ -65,7 +67,8 @@
       "review": null,
       "rights_id": "toronto-guidance",
       "dependent_outputs": [
-        "area_fee"
+        "area_fee",
+        "lookup"
       ]
     },
     "toronto-contact": {
@@ -87,7 +90,8 @@
       "review": null,
       "rights_id": "toronto-guidance",
       "dependent_outputs": [
-        "route_project"
+        "route_project",
+        "lookup"
       ]
     }
   }

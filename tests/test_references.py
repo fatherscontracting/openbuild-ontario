@@ -33,7 +33,7 @@ def test_contract(case, installed_cli, tmp_path):
         "inputs": {} if invalid else inputs,
         "units": case["units"], "warnings": [],
         "result": case.get("expected"), "error": api["error"] if invalid else None,
-        "provenance": {} if invalid else {"source": "ontario", "version": "2026-12-28.1"},
+        "provenance": {} if invalid else {"source": "ontario", "version": "2026-12-28.2"},
         "assumptions": [] if invalid else [LIMIT],
     }
     for _ in range(2):
@@ -117,7 +117,7 @@ def test_packaged_metadata(resources):
     assert set(schema["$defs"]["source"]["required"]) == references._FIELDS
     assert set(schema["$defs"]["review"]["required"]) == references._REVIEW
     result = status()
-    assert len(result) == 10
+    assert len(result) == 11
     assert result["building-transition"]["status"] == "unknown"
     assert any("332/12" in q for q in result["building-transition"]["gaps"])
     assert result["esa-notification"]["url"] == "https://esasafe.com/municipal-resources/"

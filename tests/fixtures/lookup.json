@@ -1,0 +1,143 @@
+[
+  {
+    "operation": "lookup", "inputs": {"query": "pluming permit", "municipality": "Toronto"},
+    "units": {}, "tolerance": 0,
+    "expected": {
+      "as_of": null, "event_date": null, "status": "matched",
+      "matches": [
+        {
+          "source_id": "toronto-contact", "authority": "City of Toronto",
+          "title": "Contacts, zoning and inspections", "edition": "Toronto Building inquiries",
+          "url": "https://www.toronto.ca/services-payments/building-construction/building-permit/forms-documents-additional-resources/toronto-building-contact-us/",
+          "amendment": null, "checked_on": "2026-12-28", "version": "2026-12-28.2",
+          "status": "unknown", "reason": "plumbing"
+        }
+      ],
+      "questions": [
+        "Is this a small house, a commercial space or another use?",
+        "What is the evaluation date?",
+        "What is the event date?",
+        "When did this version take effect?",
+        "Where is the signed independent review of this snapshot?",
+        "Who maintains this reference?"
+      ]
+    }
+  },
+  {
+    "operation": "lookup",
+    "inputs": {"query": "pluming permit", "municipality": "Mississauga", "building_use": "house", "as_of": "2026-12-28", "event_date": "2026-12-28"},
+    "units": {}, "tolerance": 0,
+    "expected": {
+      "as_of": "2026-12-28", "event_date": "2026-12-28", "status": "matched",
+      "matches": [
+        {
+          "source_id": "mississauga-projects", "authority": "City of Mississauga",
+          "title": "Project types, fixtures, drainage, zoning and contacts", "edition": "Permit requirements directory",
+          "url": "https://www.mississauga.ca/services-and-programs/building-and-renovating/building-permits/when-a-building-permit-is-required/",
+          "amendment": null, "checked_on": "2026-12-28", "version": "2026-12-28.2",
+          "status": "unknown", "reason": "plumbing"
+        },
+        {
+          "source_id": "mississauga-permits", "authority": "City of Mississauga",
+          "title": "Forms and inspections", "edition": "Building permit services",
+          "url": "https://www.mississauga.ca/services-and-programs/building-and-renovating/building-permits/",
+          "amendment": null, "checked_on": "2026-12-28", "version": "2026-12-28.2",
+          "status": "unknown", "reason": "plumbing"
+        }
+      ],
+      "questions": [
+        "When did this version take effect?",
+        "Where is the signed independent review of this snapshot?",
+        "Who maintains this reference?",
+        "Which building use is in scope?"
+      ]
+    }
+  },
+  {
+    "operation": "lookup",
+    "inputs": {"query": "plumbing permit", "municipality": "Toronto", "building_use": "house", "as_of": "2026-12-29", "event_date": "2026-12-28"},
+    "units": {}, "tolerance": 0,
+    "expected": {
+      "as_of": "2026-12-29", "event_date": "2026-12-28", "status": "matched",
+      "matches": [
+        {
+          "source_id": "toronto-house", "authority": "City of Toronto",
+          "title": "Residential interior work and plumbing", "edition": "Small residential alteration guide",
+          "url": "https://www.toronto.ca/services-payments/building-construction/building-permit/before-you-apply-for-a-building-permit/building-permit-application-guides/renovation-and-new-house-guides/interior-alterations/",
+          "amendment": null, "checked_on": "2026-12-28", "version": "2026-12-28.2",
+          "status": "stale", "reason": "plumbing"
+        },
+        {
+          "source_id": "toronto-contact", "authority": "City of Toronto",
+          "title": "Contacts, zoning and inspections", "edition": "Toronto Building inquiries",
+          "url": "https://www.toronto.ca/services-payments/building-construction/building-permit/forms-documents-additional-resources/toronto-building-contact-us/",
+          "amendment": null, "checked_on": "2026-12-28", "version": "2026-12-28.2",
+          "status": "stale", "reason": "plumbing"
+        }
+      ],
+      "questions": [
+        "Has the authority been checked again?",
+        "When did this version take effect?",
+        "Where is the signed independent review of this snapshot?",
+        "Who maintains this reference?",
+        "Which building use is in scope?"
+      ]
+    }
+  },
+  {
+    "operation": "lookup",
+    "inputs": {"query": "O. Reg. 332/12", "as_of": "2026-12-28", "event_date": "2020-12-28", "building_use": "house"},
+    "units": {}, "tolerance": 0,
+    "expected": {
+      "as_of": "2026-12-28", "event_date": "2020-12-28", "status": "matched",
+      "matches": [
+        {
+          "source_id": "building-history", "authority": "Ontario",
+          "title": "O. Reg. 332/12", "edition": "2012 Ontario Building Code (historical)",
+          "url": "https://www.ontario.ca/laws/regulation/120332",
+          "amendment": null, "checked_on": "2026-12-28", "version": "2026-12-28.2",
+          "status": "unknown", "reason": "historical edition"
+        }
+      ],
+      "questions": [
+        "When did this version take effect?",
+        "Where is the signed independent review of this snapshot?",
+        "Who maintains this reference?",
+        "Which building use is in scope?",
+        "Can Ontario confirm 332/12 given permit, design, application and start dates?"
+      ]
+    }
+  },
+  {
+    "operation": "lookup", "inputs": {"query": "Toronto permit", "municipality": "Mississauga"},
+    "units": {}, "tolerance": 0,
+    "expected": {
+      "as_of": null, "event_date": null, "status": "clarify", "matches": [],
+      "questions": ["Which municipality governs this site?"]
+    }
+  },
+  {
+    "operation": "lookup", "inputs": {"query": "NBC 2020 or Ontario 2024?"},
+    "units": {}, "tolerance": 0,
+    "expected": {
+      "as_of": null, "event_date": null, "status": "clarify", "matches": [],
+      "questions": ["Do you mean a national publication or an Ontario adoption date?"]
+    }
+  },
+  {
+    "operation": "lookup", "inputs": {"query": "parking permit", "municipality": "Toronto"},
+    "units": {}, "tolerance": 0,
+    "expected": {
+      "as_of": null, "event_date": null, "status": "unknown", "matches": [],
+      "questions": ["Which permit, inspection, code edition or electrical topic do you mean?"]
+    }
+  },
+  {
+    "operation": "lookup", "inputs": {"query": "permit", "as_of": "2026-02-29"},
+    "units": {}, "tolerance": 0, "error": "invalid_inputs"
+  },
+  {
+    "operation": "lookup", "inputs": {"query": "  "},
+    "units": {}, "tolerance": 0, "error": "invalid_inputs"
+  }
+]

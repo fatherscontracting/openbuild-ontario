@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "2026-12-28.1",
+  "version": "2026-12-28.2",
   "sources": {
     "building-adoption": {
       "authority": "Ontario",
@@ -21,7 +21,8 @@
       "review": null,
       "rights_id": "ontario-law",
       "dependent_outputs": [
-        "building-edition"
+        "building-edition",
+        "lookup"
       ]
     },
     "building-transition": {
@@ -43,7 +44,8 @@
       "review": null,
       "rights_id": "ontario-law",
       "dependent_outputs": [
-        "building-transition"
+        "building-transition",
+        "lookup"
       ]
     },
     "building-amendment": {
@@ -65,7 +67,8 @@
       "review": null,
       "rights_id": "ontario-law",
       "dependent_outputs": [
-        "building-edition"
+        "building-edition",
+        "lookup"
       ]
     },
     "compendium": {
@@ -87,7 +90,8 @@
       "review": null,
       "rights_id": "ontario-guidance",
       "dependent_outputs": [
-        "building-edition"
+        "building-edition",
+        "lookup"
       ]
     },
     "building-updates": {
@@ -109,7 +113,8 @@
       "review": null,
       "rights_id": "ontario-guidance",
       "dependent_outputs": [
-        "building-edition"
+        "building-edition",
+        "lookup"
       ]
     },
     "electrical-adoption": {
@@ -131,7 +136,8 @@
       "review": null,
       "rights_id": "ontario-law",
       "dependent_outputs": [
-        "electrical-edition"
+        "electrical-edition",
+        "lookup"
       ]
     },
     "esa-notification": {
@@ -153,7 +159,8 @@
       "review": null,
       "rights_id": "esa",
       "dependent_outputs": [
-        "notification"
+        "notification",
+        "lookup"
       ]
     },
     "oesc": {
@@ -175,7 +182,8 @@
       "review": null,
       "rights_id": "esa",
       "dependent_outputs": [
-        "electrical-edition"
+        "electrical-edition",
+        "lookup"
       ]
     },
     "esa-order": {
@@ -197,7 +205,8 @@
       "review": null,
       "rights_id": "esa",
       "dependent_outputs": [
-        "plan-review"
+        "plan-review",
+        "lookup"
       ]
     },
     "csa": {
@@ -219,7 +228,30 @@
       "review": null,
       "rights_id": "csa",
       "dependent_outputs": [
-        "standards-search"
+        "standards-search",
+        "lookup"
+      ]
+    },
+    "building-history": {
+      "authority": "Ontario",
+      "jurisdiction": "Ontario",
+      "building_use": "Unassessed",
+      "scope": "O. Reg. 332/12",
+      "url": "https://www.ontario.ca/laws/regulation/120332",
+      "edition": "2012 Ontario Building Code (historical)",
+      "amendment": null,
+      "published_on": null,
+      "consolidated_on": null,
+      "effective_from": null,
+      "effective_until": null,
+      "checked_on": "2026-12-28",
+      "check_until": "2026-12-29",
+      "accessible": true,
+      "owner": null,
+      "review": null,
+      "rights_id": "ontario-law",
+      "dependent_outputs": [
+        "lookup"
       ]
     }
   }
