@@ -51,7 +51,8 @@ response (formatted here for readability) is
 Use normalized `inputs` and unrounded `result` fields for further work.
 `units` maps quantity names to labels (`1` means dimensionless). Numeric
 precision for this probe is Python's JSON integer and float precision. Only
-the text display rounds to two places (`1.23`). NaN and infinities are invalid.
+the text display rounds to two places (`1.23`). JSON keys must be unique.
+NaN and infinities are invalid.
 
 Success exits 0. Try `openbuild unknown --json` for an exit of 1. Failures
 keep the same keys, set `result` to null, clear input and metadata fields,

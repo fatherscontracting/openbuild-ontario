@@ -74,6 +74,15 @@ def test_nonfinite(number, installed_cli):
     assert command.stdout == encode(api) + "\n"
 
 
+@pytest.mark.parametrize("first", ["NaN", "Infinity", "-Infinity", "1e999", "2"])
+def test_duplicate_keys_cannot_mask_inputs(first, installed_cli):
+    raw = '{"value":' + first + ',"value":1}'
+    command = installed_cli("fixture", "--inputs", raw, "--json")
+    assert command.returncode == 1
+    assert command.stderr == ""
+    assert json.loads(command.stdout)["error"]["code"] == "invalid_inputs"
+
+
 @pytest.mark.parametrize("raw", ["{", "[]", "{}", '{"value":1,"extra":2}'])
 def test_invalid_object(raw, installed_cli):
     command = installed_cli("fixture", "--inputs", raw, "--json")

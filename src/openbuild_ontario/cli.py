@@ -14,6 +14,14 @@ class _Parser(argparse.ArgumentParser):
         raise ValueError(message)
 
 
+def _unique_object(pairs: list[tuple[str, object]]) -> dict[str, object]:
+    # A later duplicate could otherwise hide a nonfinite value before validation.
+    fields = dict(pairs)
+    if len(fields) != len(pairs):
+        raise ValueError("Duplicate JSON key")
+    return fields
+
+
 def main() -> int:
     parser = _Parser(prog="openbuild", allow_abbrev=False)
     parser.add_argument("--version", action="version", version=__version__)
@@ -29,9 +37,9 @@ def main() -> int:
     else:
         as_json = args.json
         try:
-            inputs = json.loads(args.inputs)
+            inputs = json.loads(args.inputs, object_pairs_hook=_unique_object)
         except (ValueError, RecursionError):
-            envelope = failure(args.operation, "invalid_inputs", "Expected a JSON object.")
+            envelope = failure(args.operation, "invalid_inputs", "Expected JSON with unique keys.")
         else:
             envelope = run(args.operation, inputs)
 
