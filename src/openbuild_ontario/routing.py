@@ -7,6 +7,10 @@ from . import references
 from .results import Envelope, failure
 
 
+def _inventory(prefix, *pages):
+    return {f"{prefix}-{page}": f"{prefix}-guidance" for page in pages}
+
+
 _CITY = {
     "Toronto": dict.fromkeys(
         ("toronto-house", "toronto-commercial", "toronto-contact", "toronto-fees"),
@@ -15,7 +19,14 @@ _CITY = {
     "Mississauga": dict.fromkeys(
         ("mississauga-projects", "mississauga-permits"), "mississauga-guidance",
     ),
+    "Brampton": _inventory("brampton", "permits", "house"),
+    "Vaughan": _inventory("vaughan", "permits", "plumbing", "commercial"),
+    "Markham": _inventory("markham", "permits", "projects", "fees"),
+    "Richmond Hill": _inventory("richmond-hill", "permits", "commercial"),
+    "Oakville": _inventory("oakville", "permits", "house"),
+    "Burlington": _inventory("burlington", "permits", "applications"),
 }
+_WATER = {"bathroom", "plumbing", "replace_fixture", "move_fixture", "drainage", "reverse_driveway"}
 PROJECT_FIELDS = {"as_of", "event_date", "municipality", "building_use"}
 _SCOPE = {
     "alteration": "Which rooms, walls and services will change?",
@@ -105,8 +116,26 @@ def _route(project, scope):
                 local.append(f"toronto-{project.use}")
             if project.use == "house" and "reverse_driveway" not in scope:
                 questions.append("Is there a reverse-sloping driveway or a drainage change?")
-        else:
+        elif project.city == "Mississauga":
             local.extend(["mississauga-projects", "mississauga-permits"])
+        else:
+            # Each directory includes the municipal contact, even for unresolved work.
+            prefix = project.city.lower().replace(" ", "-")
+            local.append(f"{prefix}-permits")
+            if project.city == "Markham":
+                local.append("markham-projects")
+            elif project.city == "Burlington":
+                local.append("burlington-applications")
+            elif project.city == "Brampton" and project.use == "house":
+                local.append("brampton-house")
+            elif project.city in ("Richmond Hill", "Vaughan") and project.use == "commercial":
+                local.append(f"{prefix}-commercial")
+            if _WATER.intersection(scope):
+                if project.city == "Vaughan":
+                    local.append("vaughan-plumbing")
+                elif project.city == "Oakville" and project.use == "house":
+                    local.append("oakville-house")
+                questions.append("Which authority handles the building drains and any service connection?")
         if "electrical" in scope:
             provincial.append("esa-notification")
         if "added_area" not in scope and "change_use" not in scope:

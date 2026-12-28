@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "version": "2026-12-28.1",
+  "sources": {
+    "brampton-permits": {
+      "authority": "City of Brampton",
+      "jurisdiction": "Brampton",
+      "building_use": "Unassessed",
+      "scope": "Home and commercial applications, fee links, zoning, inspections and contacts",
+      "url": "https://www.brampton.ca/EN/residents/Building-Permits",
+      "edition": "Building Division directory",
+      "amendment": null,
+      "published_on": null,
+      "consolidated_on": null,
+      "effective_from": null,
+      "effective_until": null,
+      "checked_on": "2026-12-28",
+      "check_until": "2026-12-29",
+      "accessible": true,
+      "owner": null,
+      "review": null,
+      "rights_id": "brampton-guidance",
+      "dependent_outputs": [
+        "route_project",
+        "lookup"
+      ]
+    },
+    "brampton-house": {
+      "authority": "City of Brampton",
+      "jurisdiction": "Brampton",
+      "building_use": "house",
+      "scope": "Residential alterations and plumbing",
+      "url": "https://www.brampton.ca/en/residents/Building-Permits/homeowners/Pages/WhenaPermitisNotRequired.aspx",
+      "edition": "Homeowner permit overview",
+      "amendment": null,
+      "published_on": null,
+      "consolidated_on": null,
+      "effective_from": null,
+      "effective_until": null,
+      "checked_on": "2026-12-28",
+      "check_until": "2026-12-29",
+      "accessible": true,
+      "owner": null,
+      "review": null,
+      "rights_id": "brampton-guidance",
+      "dependent_outputs": [
+        "route_project",
+        "lookup"
+      ]
+    }
+  }
+}

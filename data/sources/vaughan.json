@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "version": "2026-12-28.1",
+  "sources": {
+    "vaughan-permits": {
+      "authority": "City of Vaughan",
+      "jurisdiction": "Vaughan",
+      "building_use": "Unassessed",
+      "scope": "Home permits, applications, forms, fees, zoning, inspections and contact",
+      "url": "https://www.vaughan.ca/residential/building-and-construction/building-permits",
+      "edition": "Building Standards directory",
+      "amendment": null,
+      "published_on": null,
+      "consolidated_on": null,
+      "effective_from": null,
+      "effective_until": null,
+      "checked_on": "2026-12-28",
+      "check_until": "2026-12-29",
+      "accessible": true,
+      "owner": null,
+      "review": null,
+      "rights_id": "vaughan-guidance",
+      "dependent_outputs": [
+        "route_project",
+        "lookup"
+      ]
+    },
+    "vaughan-plumbing": {
+      "authority": "City of Vaughan",
+      "jurisdiction": "Vaughan",
+      "building_use": "Unassessed",
+      "scope": "Fixture alterations and service connections",
+      "url": "https://www.vaughan.ca/residential/building-and-construction/building-permits/general-construction-permits/plumbing",
+      "edition": "Plumbing applications",
+      "amendment": null,
+      "published_on": null,
+      "consolidated_on": null,
+      "effective_from": null,
+      "effective_until": null,
+      "checked_on": "2026-12-28",
+      "check_until": "2026-12-29",
+      "accessible": true,
+      "owner": null,
+      "review": null,
+      "rights_id": "vaughan-guidance",
+      "dependent_outputs": [
+        "route_project",
+        "lookup"
+      ]
+    },
+    "vaughan-commercial": {
+      "authority": "City of Vaughan",
+      "jurisdiction": "Vaughan",
+      "building_use": "commercial",
+      "scope": "Commercial building applications and alterations",
+      "url": "https://www.vaughan.ca/residential/building-and-construction/building-permits/permit-applications/industrial-commercial-and-institutional",
+      "edition": "Business construction directory",
+      "amendment": null,
+      "published_on": null,
+      "consolidated_on": null,
+      "effective_from": null,
+      "effective_until": null,
+      "checked_on": "2026-12-28",
+      "check_until": "2026-12-29",
+      "accessible": true,
+      "owner": null,
+      "review": null,
+      "rights_id": "vaughan-guidance",
+      "dependent_outputs": [
+        "route_project",
+        "lookup"
+      ]
+    }
+  }
+}

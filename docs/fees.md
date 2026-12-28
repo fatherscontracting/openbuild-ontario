@@ -24,8 +24,14 @@ Municipality, use and scope IDs are printable strings of 1–64 characters.
 | `Toronto` | `toronto-contact` for city contacts, zoning and inspection questions |
 | `house` or `commercial` in Toronto | `toronto-house` or `toronto-commercial` for interior work and forms when scope is recognized and no `added_area` is reported |
 | `Mississauga` | `mississauga-projects` for local project, fixture, zoning and contact questions, `mississauga-permits` for forms and inspections |
-| Either city | `building-adoption` for Ontario evidence including any amendment conflict |
-| `electrical` | Separate `esa-notification` questions for either city, including wiring in a bathroom |
+| [`Brampton`](../data/sources/brampton.json) | `brampton-permits` for the Building Division and home and commercial projects, `brampton-house` for homeowner alterations and plumbing |
+| [`Vaughan`](../data/sources/vaughan.json) | `vaughan-permits` for Building Standards and home projects, `vaughan-commercial` for business projects, `vaughan-plumbing` for fixtures and connections |
+| [`Markham`](../data/sources/markham.json) | `markham-permits` for Building Standards, `markham-projects` for housing, commercial and plumbing forms, `markham-fees` for fee lookup only |
+| [`Richmond Hill`](../data/sources/richmond%20hill.json) | `richmond-hill-permits` for applications, houses, plumbing and city contact, `richmond-hill-commercial` for tenant changes |
+| [`Oakville`](../data/sources/oakville.json) | `oakville-permits` for residential and non-residential guides and town contact, `oakville-house` for residential plumbing inspections |
+| [`Burlington`](../data/sources/burlington.json) | `burlington-permits` for the Building Department and fixtures, `burlington-applications` for residential and commercial submissions, grading and drainage |
+| Any listed municipality | `building-adoption` for Ontario evidence including any amendment conflict |
+| `electrical` | Separate `esa-notification` questions, including wiring in a bathroom |
 | `alteration`, `bathroom`, `plumbing` | Rooms, services, wiring and fixture changes |
 | `replace_fixture`, `move_fixture` | Confirm unchanged location and connections or ask about new ones |
 | `drainage`, `reverse_driveway` | Drain connections, reverse slope and drawing questions |
@@ -35,6 +41,14 @@ A missing or unknown municipality selects no authority. Unsupported or
 mixed uses and incomplete scopes leave questions open. Check the project
 `questions` and each source's `gaps`. A stale link identifies where to
 ask for updated information. It cannot supply current instructions.
+
+For Brampton through Burlington the permit directories also serve as
+contact pages. Use `lookup` with `application`, `zoning`, `fees`, `inspections`
+or `plumbing` and the same municipality. Follow the local directory for
+topics without a dedicated guide. For example, ask Oakville or Brampton
+which plumbing guide covers a commercial site. Ask who handles interior
+drains, lot grading and the service connection separately. No regional
+responsibility, current forms, fees or portal availability are established.
 
 ## Check one supplied fee line
 
@@ -69,10 +83,10 @@ excludes mixed uses, exceptions, other charges and taxes.
 
 ## Evidence limits
 
-The [Toronto](../data/sources/toronto.json) and
-[Mississauga](../data/sources/mississauga.json) inventories record the
-official pages checked on 2026-12-28. The [rights matrix](../data/rights.json)
-limits `toronto-guidance`, `mississauga-guidance`, `ontario-law` and `esa`
+The [Toronto](../data/sources/toronto.json),
+[Mississauga](../data/sources/mississauga.json) and six inventories linked
+above record official pages checked on 2026-12-28. The [rights matrix](../data/rights.json)
+limits each municipality's `-guidance` record, `ontario-law` and `esa`
 here to dated links and identifying metadata. Questions, arithmetic and
 fixtures are original. No owner or qualified review is recorded. Real
 checks expire on 2026-12-29. Follow the [snapshot procedure](../README.md#maintaining-the-snapshot)

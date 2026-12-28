@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "version": "2026-12-28.1",
+  "sources": {
+    "richmond-hill-permits": {
+      "authority": "City of Richmond Hill",
+      "jurisdiction": "Richmond Hill",
+      "building_use": "Unassessed",
+      "scope": "Applications, houses, plumbing, fees, zoning, inspections and city contact",
+      "url": "https://www.richmondhill.ca/home-property/building-and-renovating/building-permits/",
+      "edition": "Building permit directory",
+      "amendment": null,
+      "published_on": null,
+      "consolidated_on": null,
+      "effective_from": null,
+      "effective_until": null,
+      "checked_on": "2026-12-28",
+      "check_until": "2026-12-29",
+      "accessible": true,
+      "owner": null,
+      "review": null,
+      "rights_id": "richmond-hill-guidance",
+      "dependent_outputs": [
+        "route_project",
+        "lookup"
+      ]
+    },
+    "richmond-hill-commercial": {
+      "authority": "City of Richmond Hill",
+      "jurisdiction": "Richmond Hill",
+      "building_use": "commercial",
+      "scope": "Tenant alterations and changes of use",
+      "url": "https://www.richmondhill.ca/business-investment/business-support/starting-a-business/",
+      "edition": "Business startup inquiries",
+      "amendment": null,
+      "published_on": null,
+      "consolidated_on": null,
+      "effective_from": null,
+      "effective_until": null,
+      "checked_on": "2026-12-28",
+      "check_until": "2026-12-29",
+      "accessible": true,
+      "owner": null,
+      "review": null,
+      "rights_id": "richmond-hill-guidance",
+      "dependent_outputs": [
+        "route_project",
+        "lookup"
+      ]
+    }
+  }
+}

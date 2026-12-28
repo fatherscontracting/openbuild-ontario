@@ -56,10 +56,14 @@ def _terms():
 
 def _parse(words, phrases):
     """Consume longer phrases first, independent of JSON key order."""
-    found, rest = set(), set()
+    found, rest, places = set(), set(), set()
     while words:
         for size in range(min(3, len(words)), 0, -1):
             phrase = " ".join(words[:size])
+            if phrase in _CITIES:
+                places.add(_CITIES[phrase])
+                words = words[size:]
+                break
             if phrase in phrases:
                 found.add(phrases[phrase])
                 words = words[size:]
@@ -67,13 +71,12 @@ def _parse(words, phrases):
         else:
             rest.add(words[0])
             words = words[1:]
-    return found, rest - _FILLER - _CITIES.keys()
+    return found, rest - _FILLER, places
 
 
 def _intent(words, phrases, city, use):
     """Resolve one topic or ask a question before loading any inventory."""
-    found, rest = _parse(words, phrases)
-    places = {_CITIES[w] for w in words if w in _CITIES}
+    found, rest, places = _parse(words, phrases)
     if places and places != {city}:
         return None, "clarify", _PLACE
     if {"national", "nbc", "canada", "canadian", "2020"}.intersection(words):

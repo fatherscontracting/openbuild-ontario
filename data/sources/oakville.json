@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "version": "2026-12-28.1",
+  "sources": {
+    "oakville-permits": {
+      "authority": "Town of Oakville",
+      "jurisdiction": "Oakville",
+      "building_use": "Unassessed",
+      "scope": "Residential and non-residential applications, fees, zoning, inspections and contact",
+      "url": "https://www.oakville.ca/home-environment/building-renovations/building-permits-inspections/building-permits/",
+      "edition": "Town permit directory",
+      "amendment": null,
+      "published_on": null,
+      "consolidated_on": null,
+      "effective_from": null,
+      "effective_until": null,
+      "checked_on": "2026-12-28",
+      "check_until": "2026-12-29",
+      "accessible": true,
+      "owner": null,
+      "review": null,
+      "rights_id": "oakville-guidance",
+      "dependent_outputs": [
+        "route_project",
+        "lookup"
+      ]
+    },
+    "oakville-house": {
+      "authority": "Town of Oakville",
+      "jurisdiction": "Oakville",
+      "building_use": "house",
+      "scope": "Plumbing and drain inspection questions",
+      "url": "https://www.oakville.ca/town-hall/online-services/planning-construction/building-inspection-scheduling-process/",
+      "edition": "Residential inspection stages",
+      "amendment": null,
+      "published_on": null,
+      "consolidated_on": null,
+      "effective_from": null,
+      "effective_until": null,
+      "checked_on": "2026-12-28",
+      "check_until": "2026-12-29",
+      "accessible": true,
+      "owner": null,
+      "review": null,
+      "rights_id": "oakville-guidance",
+      "dependent_outputs": [
+        "route_project",
+        "lookup"
+      ]
+    }
+  }
+}

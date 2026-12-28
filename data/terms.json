@@ -3,27 +3,105 @@
   "topics": {
     "plumbing": {
       "terms": ["plumbing", "pluming", "plubming", "plumbng", "plumber", "bathroom", "fixture", "fixtures", "drain", "drainage", "water connections"],
-      "sources": ["toronto-house", "mississauga-projects", "toronto-contact", "mississauga-permits"]
+      "sources": [
+        "toronto-house",
+        "mississauga-projects",
+        "toronto-contact",
+        "mississauga-permits",
+        "brampton-house",
+        "brampton-permits",
+        "vaughan-plumbing",
+        "vaughan-permits",
+        "markham-projects",
+        "markham-permits",
+        "richmond-hill-permits",
+        "oakville-house",
+        "oakville-permits",
+        "burlington-permits",
+        "burlington-applications"
+      ]
     },
     "alterations": {
       "terms": ["alteration", "alterations", "renovation", "renovations", "renovate", "remodel", "remodelling", "remodeling"],
-      "sources": ["toronto-house", "toronto-commercial", "mississauga-projects", "toronto-contact", "mississauga-permits"]
+      "sources": [
+        "toronto-house",
+        "toronto-commercial",
+        "mississauga-projects",
+        "toronto-contact",
+        "mississauga-permits",
+        "brampton-house",
+        "brampton-permits",
+        "vaughan-commercial",
+        "vaughan-permits",
+        "markham-projects",
+        "markham-permits",
+        "richmond-hill-commercial",
+        "richmond-hill-permits",
+        "oakville-permits",
+        "burlington-applications",
+        "burlington-permits"
+      ]
     },
     "permit fees": {
       "terms": ["fee", "fees", "fee table", "fee schedule", "cost", "costs", "price", "pricing"],
-      "sources": ["toronto-fees"]
+      "sources": [
+        "toronto-fees",
+        "brampton-permits",
+        "vaughan-permits",
+        "markham-fees",
+        "richmond-hill-permits",
+        "oakville-permits",
+        "burlington-applications"
+      ]
     },
     "inspections": {
       "terms": ["inspection", "inspections", "inspector", "inspectors"],
-      "sources": ["mississauga-permits", "toronto-contact"]
+      "sources": [
+        "mississauga-permits",
+        "toronto-contact",
+        "brampton-permits",
+        "vaughan-permits",
+        "markham-permits",
+        "richmond-hill-permits",
+        "oakville-house",
+        "oakville-permits",
+        "burlington-applications"
+      ]
     },
     "contacts": {
       "terms": ["contact", "contacts", "zoning", "inquiries", "enquiries"],
-      "sources": ["toronto-contact", "mississauga-projects"]
+      "sources": [
+        "toronto-contact",
+        "mississauga-projects",
+        "brampton-permits",
+        "vaughan-permits",
+        "markham-permits",
+        "richmond-hill-permits",
+        "oakville-permits",
+        "burlington-permits",
+        "burlington-applications"
+      ]
     },
     "permits": {
       "terms": ["permit", "permits", "permt", "permitt", "perimt", "permission", "approval", "licence", "license", "application", "forms"],
-      "sources": ["toronto-house", "toronto-commercial", "mississauga-permits", "toronto-contact", "mississauga-projects"]
+      "sources": [
+        "toronto-house",
+        "toronto-commercial",
+        "mississauga-permits",
+        "toronto-contact",
+        "mississauga-projects",
+        "brampton-house",
+        "brampton-permits",
+        "vaughan-commercial",
+        "vaughan-permits",
+        "markham-projects",
+        "markham-permits",
+        "richmond-hill-commercial",
+        "richmond-hill-permits",
+        "oakville-permits",
+        "burlington-applications",
+        "burlington-permits"
+      ]
     },
     "electrical notification": {
       "terms": ["electrical permit", "electrical notification", "esa notification", "wiring", "esa"],

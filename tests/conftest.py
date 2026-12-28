@@ -202,3 +202,63 @@ def check_trade(installed_cli, tmp_path):
         return api
 
     return check
+
+
+@pytest.fixture
+def check_municipality(installed_cli):
+    """Check a city's permit/contact directory, targeted links and fallback paths."""
+    def invoke(operation, **inputs):
+        api = run(operation, inputs)
+        assert api["error"] is None
+        cli = installed_cli(operation, "--inputs", json.dumps(inputs), "--json")
+        assert cli.returncode == 0 and not cli.stderr
+        assert json.loads(cli.stdout) == api
+        return api["result"]
+
+    def check(city, url, *, topics, house=(), commercial=(), drainage=(), general=()):
+        slug = city.lower().replace(" ", "-")
+        directory = slug + "-permits"
+        authority = ("Town" if city == "Oakville" else "City") + " of " + city
+        dates = {"as_of": "2026-12-28", "event_date": "2026-12-31"}
+        for use, work, extra in [
+            ("house", "alteration", house), ("commercial", "change_use", commercial),
+            ("house", "drainage", drainage), ("mixed", "unresolved", ()),
+        ]:
+            route = invoke("route_project", municipality=city, building_use=use,
+                           scope=[work], **dates)
+            local = {directory, *general, *extra}
+            assert route["sources"].keys() == local | {"building-adoption"}
+            assert route["sources"][directory]["url"] == url
+            for key in local:
+                item = route["sources"][key]
+                assert item["authority"] == authority and item["status"] == "unknown"
+                assert item["checked_on"] == dates["as_of"]
+                gaps = " ".join(item["gaps"])
+                assert all(q in gaps for q in ("signed independent", "maintains", "take effect"))
+            questions = " ".join(route["questions"])
+            if work == "drainage":
+                assert "Which authority" in questions and "service connection" in questions
+            if use == "mixed":
+                assert "small house" in questions and "What work" in questions
+
+        for query in ("building permit", "contact", "application", "pluming", "alterations",
+                      "fees", "zoning", "inspections"):
+            result = invoke("lookup", query=f"{city.upper()} {query}", municipality=city,
+                            building_use="house", **dates)
+            assert result["status"] == "matched"
+            hits = result["matches"]
+            assert 1 <= len(hits) <= 3
+            assert len({hit["url"] for hit in hits}) == len(hits)
+            assert all(hit["authority"] == authority and hit["status"] == "unknown" for hit in hits)
+            assert hits[0]["source_id"] == topics.get(query, directory)
+            if query in ("building permit", "contact"):
+                assert url in {hit["url"] for hit in hits}
+            assert result["questions"] and len(set(result["questions"])) == len(result["questions"])
+
+        for place in (city[:-1], "Milton", f"{city}/Toronto"):
+            route = invoke("route_project", municipality=place, **dates)
+            assert not route["sources"] and "municipality" in route["questions"][0]
+            result = invoke("lookup", query="permit", municipality=place)
+            assert not result["matches"] and result["status"] == "clarify"
+
+    return check

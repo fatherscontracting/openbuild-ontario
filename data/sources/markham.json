@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "version": "2026-12-28.1",
+  "sources": {
+    "markham-permits": {
+      "authority": "City of Markham",
+      "jurisdiction": "Markham",
+      "building_use": "Unassessed",
+      "scope": "Applications, zoning, inspections and contact",
+      "url": "https://www.markham.ca/economic-development-business/building-permits",
+      "edition": "Building Standards services",
+      "amendment": null,
+      "published_on": null,
+      "consolidated_on": null,
+      "effective_from": null,
+      "effective_until": null,
+      "checked_on": "2026-12-28",
+      "check_until": "2026-12-29",
+      "accessible": true,
+      "owner": null,
+      "review": null,
+      "rights_id": "markham-guidance",
+      "dependent_outputs": [
+        "route_project",
+        "lookup"
+      ]
+    },
+    "markham-projects": {
+      "authority": "City of Markham",
+      "jurisdiction": "Markham",
+      "building_use": "Unassessed",
+      "scope": "Housing, commercial alterations and plumbing applications",
+      "url": "https://www.markham.ca/economic-development-business/building-permits/guide-building-permits",
+      "edition": "Permit type directory",
+      "amendment": null,
+      "published_on": null,
+      "consolidated_on": null,
+      "effective_from": null,
+      "effective_until": null,
+      "checked_on": "2026-12-28",
+      "check_until": "2026-12-29",
+      "accessible": true,
+      "owner": null,
+      "review": null,
+      "rights_id": "markham-guidance",
+      "dependent_outputs": [
+        "route_project",
+        "lookup"
+      ]
+    },
+    "markham-fees": {
+      "authority": "City of Markham",
+      "jurisdiction": "Markham",
+      "building_use": "Unassessed",
+      "scope": "Permit fee inquiries",
+      "url": "https://www.markham.ca/economic-development-business/building-permits/fee-schedule",
+      "edition": "Building fee schedule",
+      "amendment": null,
+      "published_on": null,
+      "consolidated_on": null,
+      "effective_from": null,
+      "effective_until": null,
+      "checked_on": "2026-12-28",
+      "check_until": "2026-12-29",
+      "accessible": true,
+      "owner": null,
+      "review": null,
+      "rights_id": "markham-guidance",
+      "dependent_outputs": [
+        "lookup"
+      ]
+    }
+  }
+}

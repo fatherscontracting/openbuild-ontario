@@ -617,8 +617,8 @@ and the [CSA listing](https://store.csastandards.org/store/product/CSA%20C22.1%2
 Edition and locator checks establish neither project applicability nor
 rights to any technical content.
 
-Build from a checkout with symlink support. The six file links under
-`src/openbuild_ontario/data/` select the three snapshots, schema, rights
+Build from a checkout with symlink support. The twelve file links under
+`src/openbuild_ontario/data/` select the nine snapshots, schema, rights
 matrix and original lookup terms for uv_build. Check the wheel for ordinary files
 matching those originals. Keep test and regulated refusal fixtures out.
 
@@ -626,6 +626,7 @@ matching those originals. Keep test and regulated refusal fixtures out.
 
 ```sh
 uv run --locked openbuild lookup "pluming permit" --municipality Toronto --json
+uv run --locked openbuild lookup "Richmond Hill contact" --municipality "Richmond Hill" --json
 uv run --locked openbuild lookup --inputs '{"query":"moving fixtures","municipality":"Mississauga","building_use":"house","as_of":"2026-12-28","event_date":"2026-12-28"}'
 uv run --locked openbuild lookup "2012 Ontario Building Code"
 ```
@@ -639,7 +640,10 @@ as for [reference status](#check-ontario-reference-status).
 - Use short phrases (up to 256 printable characters). The [original
   terms](data/terms.json) cover permit questions, alterations, fees,
   inspections, code editions and electrical authorities. Use the exact
-  municipality `Toronto` or `Mississauga` for city links. Only explicit
+  [municipality](docs/fees.md#find-the-right-questions) for local links.
+  Choose `Toronto`, `Mississauga`, `Brampton`, `Vaughan`, `Markham`,
+  `Richmond Hill`, `Oakville` or `Burlington`. A city in the query must
+  agree with the municipality field and cannot supply it. Only explicit
   `building_use` values `house` and `commercial` select use-specific guides.
 - Read `status`, `questions` and up to three ordered `matches`. A `matched`
   topic identifies links only. Each citation has its own evidence status.

@@ -373,6 +373,152 @@
       "accountable_role": "source editor",
       "requires": "Create a distinct reviewed record for each guide, municipality, edition, rightsholder, terms and notices before content use.",
       "fallback": "Ask municipality and link only to its own entry point."
+    },
+    "brampton-guidance": {
+      "publisher": "City of Brampton",
+      "edition": "Building Division directory, Homeowner permit overview and site terms checked 2026-12-28",
+      "urls": [
+        "https://www.brampton.ca/EN/residents/Building-Permits",
+        "https://www.brampton.ca/en/residents/Building-Permits/homeowners/Pages/WhenaPermitisNotRequired.aspx",
+        "https://www.brampton.ca/EN/Online-Services/Pages/TermsofUse.aspx"
+      ],
+      "intended_use": "Local permit navigation and contact questions",
+      "uses": {
+        "link": "link",
+        "quotation": "hold",
+        "adaptation": "hold",
+        "tables": "hold",
+        "indexing": "hold",
+        "redistribution": "hold",
+        "commercial": "hold"
+      },
+      "basis": "General public information subject to independent checks. No reuse clearance assumed, including for third-party statistics.",
+      "notice": "Identify publisher, page, link and check date. No copied material or marks.",
+      "accountable_role": "source editor",
+      "requires": "Recheck municipal terms and third-party rights before any new use.",
+      "fallback": "Ask the municipality to confirm the current office and guide."
+    },
+    "vaughan-guidance": {
+      "publisher": "City of Vaughan",
+      "edition": "Building Standards directory, Plumbing applications, Business construction directory and site terms checked 2026-12-28",
+      "urls": [
+        "https://www.vaughan.ca/residential/building-and-construction/building-permits",
+        "https://www.vaughan.ca/residential/building-and-construction/building-permits/general-construction-permits/plumbing",
+        "https://www.vaughan.ca/residential/building-and-construction/building-permits/permit-applications/industrial-commercial-and-institutional",
+        "https://www.vaughan.ca/privacy-statement-and-terms-use"
+      ],
+      "intended_use": "Local permit navigation and contact questions",
+      "uses": {
+        "link": "link",
+        "quotation": "hold",
+        "adaptation": "hold",
+        "tables": "hold",
+        "indexing": "hold",
+        "redistribution": "hold",
+        "commercial": "hold"
+      },
+      "basis": "The city requires prior written permission for copying, storage and transmission. Exclude page content.",
+      "notice": "Identify publisher, page, link and check date. No copied material or marks.",
+      "accountable_role": "source editor",
+      "requires": "Recheck municipal terms and third-party rights before any new use.",
+      "fallback": "Ask the municipality to confirm the current office and guide."
+    },
+    "markham-guidance": {
+      "publisher": "City of Markham",
+      "edition": "Building Standards services, Permit type directory, Building fee schedule and site terms checked 2026-12-28",
+      "urls": [
+        "https://www.markham.ca/economic-development-business/building-permits",
+        "https://www.markham.ca/economic-development-business/building-permits/guide-building-permits",
+        "https://www.markham.ca/economic-development-business/building-permits/fee-schedule",
+        "https://www.markham.ca/about-city-markham/terms-use-privacy-policy"
+      ],
+      "intended_use": "Local permit navigation and contact questions",
+      "uses": {
+        "link": "link",
+        "quotation": "hold",
+        "adaptation": "hold",
+        "tables": "hold",
+        "indexing": "hold",
+        "redistribution": "hold",
+        "commercial": "hold"
+      },
+      "basis": "The terms restrict use of city branding. No permission established for reuse of the guides or fee schedule.",
+      "notice": "Identify publisher, page, link and check date. No copied material or marks.",
+      "accountable_role": "source editor",
+      "requires": "Recheck municipal terms and third-party rights before any new use.",
+      "fallback": "Ask the municipality to confirm the current office and guide."
+    },
+    "richmond-hill-guidance": {
+      "publisher": "City of Richmond Hill",
+      "edition": "Building permit directory, Business startup inquiries and site terms checked 2026-12-28",
+      "urls": [
+        "https://www.richmondhill.ca/home-property/building-and-renovating/building-permits/",
+        "https://www.richmondhill.ca/business-investment/business-support/starting-a-business/",
+        "https://www.richmondhill.ca/terms-of-use/"
+      ],
+      "intended_use": "Local permit navigation and contact questions",
+      "uses": {
+        "link": "link",
+        "quotation": "hold",
+        "adaptation": "hold",
+        "tables": "hold",
+        "indexing": "hold",
+        "redistribution": "hold",
+        "commercial": "hold"
+      },
+      "basis": "City copyright terms require prior written permission for copying and storage. Exclude forms and page content.",
+      "notice": "Identify publisher, page, link and check date. No copied material or marks.",
+      "accountable_role": "source editor",
+      "requires": "Recheck municipal terms and third-party rights before any new use.",
+      "fallback": "Ask the municipality to confirm the current office and guide."
+    },
+    "oakville-guidance": {
+      "publisher": "Town of Oakville",
+      "edition": "Town permit directory, Residential inspection stages and site terms checked 2026-12-28",
+      "urls": [
+        "https://www.oakville.ca/home-environment/building-renovations/building-permits-inspections/building-permits/",
+        "https://www.oakville.ca/town-hall/online-services/planning-construction/building-inspection-scheduling-process/",
+        "https://www.oakville.ca/town-hall/policies-procedures/privacy-legal/"
+      ],
+      "intended_use": "Local permit navigation and contact questions",
+      "uses": {
+        "link": "link",
+        "quotation": "hold",
+        "adaptation": "hold",
+        "tables": "hold",
+        "indexing": "hold",
+        "redistribution": "hold",
+        "commercial": "hold"
+      },
+      "basis": "Town copyright terms require advance written consent for copying or distributing information.",
+      "notice": "Identify publisher, page, link and check date. No copied material or marks.",
+      "accountable_role": "source editor",
+      "requires": "Recheck municipal terms and third-party rights before any new use.",
+      "fallback": "Ask the municipality to confirm the current office and guide."
+    },
+    "burlington-guidance": {
+      "publisher": "City of Burlington",
+      "edition": "Building Department directory, Permit application process and site terms checked 2026-12-28",
+      "urls": [
+        "https://www.burlington.ca/building-and-renovating/building-permits/",
+        "https://www.burlington.ca/building-and-renovating/building-permits/applying-for-a-building-permit/",
+        "https://www.burlington.ca/disclaimer-terms-of-service/"
+      ],
+      "intended_use": "Local permit navigation and contact questions",
+      "uses": {
+        "link": "link",
+        "quotation": "hold",
+        "adaptation": "hold",
+        "tables": "hold",
+        "indexing": "hold",
+        "redistribution": "hold",
+        "commercial": "hold"
+      },
+      "basis": "Site terms restrict reproduction and adaptation and reserve rights to the city and its vendors.",
+      "notice": "Identify publisher, page, link and check date. No copied material or marks.",
+      "accountable_role": "source editor",
+      "requires": "Recheck municipal terms and third-party rights before any new use.",
+      "fallback": "Ask the municipality to confirm the current office and guide."
     }
   }
 }

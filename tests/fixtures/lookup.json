@@ -139,5 +139,43 @@
   {
     "operation": "lookup", "inputs": {"query": "  "},
     "units": {}, "tolerance": 0, "error": "invalid_inputs"
+  },
+  {
+    "operation": "lookup",
+    "inputs": {
+      "query": "Oakville contact",
+      "municipality": "Oakville",
+      "building_use": "commercial",
+      "as_of": "2026-12-29",
+      "event_date": "2026-12-28"
+    },
+    "units": {},
+    "tolerance": 0,
+    "expected": {
+      "as_of": "2026-12-29",
+      "event_date": "2026-12-28",
+      "status": "matched",
+      "matches": [
+        {
+          "source_id": "oakville-permits",
+          "authority": "Town of Oakville",
+          "title": "Residential and non-residential applications, fees, zoning, inspections and contact",
+          "edition": "Town permit directory",
+          "url": "https://www.oakville.ca/home-environment/building-renovations/building-permits-inspections/building-permits/",
+          "amendment": null,
+          "checked_on": "2026-12-28",
+          "version": "2026-12-28.1",
+          "status": "stale",
+          "reason": "contacts"
+        }
+      ],
+      "questions": [
+        "Has the authority been checked again?",
+        "When did this version take effect?",
+        "Where is the signed independent review of this snapshot?",
+        "Who maintains this reference?",
+        "Which building use is in scope?"
+      ]
+    }
   }
 ]

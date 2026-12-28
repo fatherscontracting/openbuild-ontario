@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "version": "2026-12-28.1",
+  "sources": {
+    "burlington-permits": {
+      "authority": "City of Burlington",
+      "jurisdiction": "Burlington",
+      "building_use": "Unassessed",
+      "scope": "Permit inquiries, fixture changes and contact",
+      "url": "https://www.burlington.ca/building-and-renovating/building-permits/",
+      "edition": "Building Department directory",
+      "amendment": null,
+      "published_on": null,
+      "consolidated_on": null,
+      "effective_from": null,
+      "effective_until": null,
+      "checked_on": "2026-12-28",
+      "check_until": "2026-12-29",
+      "accessible": true,
+      "owner": null,
+      "review": null,
+      "rights_id": "burlington-guidance",
+      "dependent_outputs": [
+        "route_project",
+        "lookup"
+      ]
+    },
+    "burlington-applications": {
+      "authority": "City of Burlington",
+      "jurisdiction": "Burlington",
+      "building_use": "Unassessed",
+      "scope": "Residential and commercial work, drainage, zoning, fees and inspections",
+      "url": "https://www.burlington.ca/building-and-renovating/building-permits/applying-for-a-building-permit/",
+      "edition": "Permit application process",
+      "amendment": null,
+      "published_on": null,
+      "consolidated_on": null,
+      "effective_from": null,
+      "effective_until": null,
+      "checked_on": "2026-12-28",
+      "check_until": "2026-12-29",
+      "accessible": true,
+      "owner": null,
+      "review": null,
+      "rights_id": "burlington-guidance",
+      "dependent_outputs": [
+        "route_project",
+        "lookup"
+      ]
+    }
+  }
+}

@@ -330,5 +330,59 @@
     "units": {},
     "tolerance": 0,
     "error": "invalid_inputs"
+  },
+  {
+    "operation": "route_project",
+    "inputs": {
+      "as_of": "2026-12-28",
+      "event_date": "2026-12-31",
+      "municipality": "Richmond Hill",
+      "building_use": "house",
+      "scope": [
+        "drainage"
+      ]
+    },
+    "units": {},
+    "tolerance": 0,
+    "expected": {
+      "as_of": "2026-12-28",
+      "event_date": "2026-12-31",
+      "questions": [
+        "Which drains or service connections will change?",
+        "Which city contact can confirm zoning, current forms and inspections?",
+        "Which authority handles the building drains and any service connection?",
+        "Will the use change or floor area increase?"
+      ],
+      "sources": {
+        "richmond-hill-permits": {
+          "authority": "City of Richmond Hill",
+          "edition": "Building permit directory",
+          "url": "https://www.richmondhill.ca/home-property/building-and-renovating/building-permits/",
+          "checked_on": "2026-12-28",
+          "status": "unknown",
+          "gaps": [
+            "When did this version take effect?",
+            "Where is the signed independent review of this snapshot?",
+            "Who maintains this reference?",
+            "Which building use is in scope?"
+          ],
+          "version": "2026-12-28.1"
+        },
+        "building-adoption": {
+          "authority": "Ontario",
+          "edition": "NBC 2020 first printing with Ontario amendments dated 2026-10-01",
+          "url": "https://www.ontario.ca/laws/regulation/240163",
+          "checked_on": "2026-12-28",
+          "status": "conflicting",
+          "gaps": [
+            "Which amendment coverage has Ontario confirmed?",
+            "Where is the signed independent review of this snapshot?",
+            "Who maintains this reference?",
+            "Which building use is in scope?"
+          ],
+          "version": "2026-12-28.2"
+        }
+      }
+    }
   }
 ]
