@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 150">
+  <g fill="#fcfcf4" stroke="#255448" stroke-width="1.6">
+    <path d="M94 20h212v110H94z"/>
+    <path d="M147 20v110m53-110v110m53-110v110"/>
+    <path fill="#c4dacc" stroke="#b04723" d="M129 44h89v52h-89z"/>
+    <path stroke-dasharray="2 10" stroke-width="3" d="M101 26v100m198-100v100M154 26v16m0 60v24M246 26v100"/>
+  </g>
+  <text font-family="monospace" font-size="12" fill="#913416" x="145" y="74">Opening</text>
+</svg>

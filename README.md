@@ -3,7 +3,9 @@
 An offline Python library and command line for construction measurements,
 concrete volumes, finish quantities, costs, quote comparisons, Ontario reference
 status, [offline lookup](#find-an-authority-offline) and
-[municipal questions and fee arithmetic](docs/fees.md).
+[municipal questions and fee arithmetic](docs/fees.md). The
+[browser bundle](#offline-browser-calculators) brings five material estimates
+to a local browser.
 
 ## Try it locally
 
@@ -158,6 +160,63 @@ shortest round-trip decimal. The CLI rejects percentages that lose decimal
 value on JSON round trip. Results use the same integer and float convention
 as conversions. Fractional results outside the finite nonzero float range
 give `invalid_inputs`.
+
+## Offline browser calculators
+
+Build from the checkout after `uv sync --locked`.
+
+```sh
+uv run --locked python scripts/build_web.py --out dist/web
+unzip dist/web.zip -d "$HOME/OpenBuild Ontario"
+```
+
+Choose a fresh extraction folder. Open **index.html** there directly in a
+modern browser with BigInt support. Keep the extracted files together.
+The same files are also built under `dist/web/`. The local entry points are
+`slab.html`, `drywall.html`, `paint.html`, `flooring.html` and `tile.html`.
+They need no server, connection, Python or account. JavaScript runs the
+calculations locally. With scripts off, use the links, formulas, worked
+examples, assumptions and source code.
+
+Each tool opens with an example. Replace the values, including units.
+Use the [measurement syntax](#convert-measurements) above and separate
+opening areas with commas. Coats take a positive integer. Waste takes a
+plain unsigned decimal percentage, blank for zero. The browser uses the
+entered decimal exactly. Use percentages that round-trip through JSON
+when comparing with the CLI. Clear optional purchase fields to omit
+packaging. For slab, clear the purchase step before entering a bag yield.
+Tab through labelled fields and press Enter to calculate. Focus moves
+to the result or the invalid field. Editing clears the result.
+**Load example** restores the starting values.
+
+The builder exports exact factors from `units.UNITS` and packages only
+the named local assets and generated files. Formula v1 implements the
+[estimate rules](#estimate-concrete-and-finishes) in [estimate.js](web/estimate.js).
+These original calculations, diagrams and examples are internal work
+under [original-code and original-docs](data/rights.json). The ZIP conveys
+no publication or redistribution approval. Keep [rights](docs/rights.md)
+and [safety](docs/safety.md) checks in place.
+
+### Verify the browser bundle
+
+Provision Chromium separately before running the test suite. Playwright
+1.66.1 is a locked development tool. Its installer selects revision 1260
+(Chromium 161.0.8219.4 on macOS arm64). Neither ships with the ZIP or wheel.
+
+```sh
+uv sync --locked
+uv run --locked python -m playwright install chromium
+UV_OFFLINE=1 uv run --locked pytest -q -s tests/test_web.py
+```
+
+The [runner](tests/web_runner.py) extracts a fresh ZIP outside the checkout
+under a path with spaces. At 390 and 1280 pixels, it denies networking in
+Chromium, checks for requests outside the bundle, replays shared JSON cases
+against Python and visible values, tests keyboard edits and follows local
+links with scripts off. `UV_OFFLINE` covers uv only. For manual checks, open
+the extracted files offline, change a valid length or area to zero, check
+that the result disappears and press Enter for the error. Disable JavaScript,
+reload and navigate between examples.
 
 ## Price work and compare bids
 
@@ -414,8 +473,8 @@ operation ID if argument parsing failed) and `invalid_result`. Without
 ## Build and verify
 
 From the repository root, use `uv lock` and commit `uv.lock` when changing
-dependencies. To verify an existing checkout and build both an sdist and a
-wheel, run
+dependencies. [Provision Chromium](#verify-the-browser-bundle) once before
+the full suite. To verify a checkout and build both an sdist and a wheel, run
 
 ```sh
 uv lock --check

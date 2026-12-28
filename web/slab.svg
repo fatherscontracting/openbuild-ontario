@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 150">
+  <g stroke="#255448" stroke-width="1.7" stroke-linejoin="round">
+    <path fill="#a5c6b6" d="M73 73v17l106 38 146-52V59z"/>
+    <path fill="#689782" d="M179 128v-17l146-52v17z"/>
+    <path fill="#f9fcf2" d="M73 73l146-52 106 38-146 52z"/>
+    <path fill="none" stroke="#b04723" stroke-width="1.2" d="M64 60l145-52M63 54l3 11M205 4l3 10M232 10l101 36m-99-41-4 10m104 25-4 11M345 59v17m-6-17h12m-12 17h12"/>
+  </g>
+  <g font-family="monospace" font-size="12" fill="#913416" text-anchor="middle">
+    <text transform="translate(133 27) rotate(-20)">Length</text>
+    <text transform="translate(285 22) rotate(20)">Width</text>
+    <text x="341" y="94">Thickness</text>
+  </g>
+</svg>

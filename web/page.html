@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'none'; base-uri 'none'">
+  <title>$title · OpenBuild Ontario</title>
+  <link rel="stylesheet" href="style.css">
+  $scripts
+</head>
+<body>
+  <header>
+    <div class="bar wrap">
+      <a class="brand" href="index.html">
+        <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+          <path fill="none" stroke="currentColor" stroke-width="3" d="M3 31V14L18 4l15 10v17H23V19l-5-3-5 3v12z"/>
+        </svg>
+        OpenBuild Ontario
+      </a>
+      <span class="offline">Offline</span>
+    </div>
+    <nav aria-label="Calculators" class="wrap">$navigation</nav>
+  </header>
+  <main class="wrap">
+    <h1>$title</h1>
+    $content
+  </main>
+  <footer class="wrap">OpenBuild Ontario contributors · Formula v1 · Local estimates only. No design or compliance assessment.</footer>
+</body>
+</html>

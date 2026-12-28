@@ -65,5 +65,40 @@
     "operation": "bags",
     "inputs": {"volume": "1 m3", "bag_yield": "0 L"},
     "error": "invalid_inputs", "units": {}, "tolerance": 0
+  },
+  {
+    "operation": "slab",
+    "inputs": {"length": "20 ft", "width": "12 ft", "thickness": "4 in", "waste_percent": 10, "purchase_step": "0.1 m3"},
+    "expected": {"net": 2.26534772736, "net_ft3": 80, "allowance": 0.226534772736, "gross": 2.491882500096, "increments": 25, "purchase": 2.5},
+    "units": {"net": "m3", "net_ft3": "ft3", "allowance": "m3", "gross": "m3", "increments": "1", "purchase": "m3"},
+    "tolerance": 0
+  },
+  {
+    "operation": "slab",
+    "inputs": {"length": "20 ft", "width": "12 ft", "thickness": "4 in", "waste_percent": 10, "bag_yield": "25 L"},
+    "expected": {"net": 2.26534772736, "net_ft3": 80, "allowance": 0.226534772736, "gross": 2.491882500096, "bags": 100, "purchase": 2.5},
+    "units": {"net": "m3", "net_ft3": "ft3", "allowance": "m3", "gross": "m3", "bags": "1", "purchase": "m3"},
+    "tolerance": 0
+  },
+  {
+    "operation": "slab",
+    "inputs": {"length": "1' 6\"", "width": "2 ft", "thickness": "1/3 ft", "purchase_step": "1 ft³"},
+    "expected": {"net": 0.028316846592, "net_ft3": 1, "allowance": 0, "gross": 0.028316846592, "increments": 1, "purchase": 0.028316846592},
+    "units": {"net": "m3", "net_ft3": "ft3", "allowance": "m3", "gross": "m3", "increments": "1", "purchase": "m3"},
+    "tolerance": 0
+  },
+  {
+    "operation": "slab",
+    "inputs": {"length": "20 ft", "width": "0 ft", "thickness": "4 in", "waste_percent": 10},
+    "error": "invalid_inputs",
+    "units": {},
+    "tolerance": 0
+  },
+  {
+    "operation": "slab",
+    "inputs": {"length": "20 ft", "width": "12 ft", "thickness": "4 in", "waste_percent": 10, "purchase_step": "1 L", "bag_yield": "1 L"},
+    "error": "invalid_inputs",
+    "units": {},
+    "tolerance": 0
   }
 ]

@@ -70,5 +70,96 @@
     "operation": "trim",
     "inputs": {"length": "4 m2"},
     "error": "dimension_mismatch", "units": {}, "tolerance": 0
+  },
+  {
+    "operation": "drywall",
+    "inputs": {"area": "9.290304 m2", "openings": ["1.8580608 m2"], "sheet_area": "2.97289728 m2"},
+    "expected": {"net": 7.4322432, "allowance": 0, "gross": 7.4322432, "sheets": 3, "purchase": 8.91869184},
+    "units": {"net": "m2", "allowance": "m2", "gross": "m2", "sheets": "1", "purchase": "m2"},
+    "tolerance": 0
+  },
+  {
+    "operation": "paint",
+    "inputs": {"area": "9.290304 m2", "openings": ["20 ft2"], "coats": 2, "coverage_per_litre": "100 ft2", "waste_percent": 10},
+    "expected": {"net_area": 7.4322432, "net": 1.6, "allowance": 0.16, "gross": 1.76},
+    "units": {"net_area": "m2", "net": "L", "allowance": "L", "gross": "L"},
+    "tolerance": 0
+  },
+  {
+    "operation": "paint",
+    "inputs": {"area": "9.290304 m2", "openings": ["20 ft2"], "coats": 2, "coverage_per_litre": "100 ft2", "waste_percent": 10, "can_size": "880 cm3"},
+    "expected": {"net_area": 7.4322432, "net": 1.6, "allowance": 0.16, "gross": 1.76, "cans": 2, "purchase": 1.76},
+    "units": {"net_area": "m2", "net": "L", "allowance": "L", "gross": "L", "cans": "1", "purchase": "L"},
+    "tolerance": 0
+  },
+  {
+    "operation": "paint",
+    "inputs": {"area": "9.290304 m2", "openings": ["1.8580608 m2"], "coats": 2, "coverage_per_litre": "9.290304 m²", "can_size": "1 L"},
+    "expected": {"net_area": 7.4322432, "net": 1.6, "allowance": 0, "gross": 1.6, "cans": 2, "purchase": 2},
+    "units": {"net_area": "m2", "net": "L", "allowance": "L", "gross": "L", "cans": "1", "purchase": "L"},
+    "tolerance": 0
+  },
+  {
+    "operation": "flooring",
+    "inputs": {"area": "100 ft2", "openings": ["20 ft2"], "pack_area": "20 ft2", "waste_percent": 10},
+    "expected": {"net": 80, "allowance": 8, "gross": 88, "packs": 5, "purchase": 100},
+    "units": {"net": "ft2", "allowance": "ft2", "gross": "ft2", "packs": "1", "purchase": "ft2"},
+    "tolerance": 0
+  },
+  {
+    "operation": "tile",
+    "inputs": {"area": "9.290304 m2", "openings": ["1.8580608 m2"], "waste_percent": 10, "pack_area": "1.8580608 m2"},
+    "expected": {"net": 7.4322432, "allowance": 0.74322432, "gross": 8.17546752, "packs": 5, "purchase": 9.290304},
+    "units": {"net": "m2", "allowance": "m2", "gross": "m2", "packs": "1", "purchase": "m2"},
+    "tolerance": 0
+  },
+  {
+    "operation": "tile",
+    "inputs": {"area": "1 m2", "pack_area": "1001 cm2", "waste_percent": 0.1},
+    "expected": {"net": 1, "allowance": 0.001, "gross": 1.001, "packs": 10, "purchase": 1.001},
+    "units": {"net": "m2", "allowance": "m2", "gross": "m2", "packs": "1", "purchase": "m2"},
+    "tolerance": 0
+  },
+  {
+    "operation": "tile",
+    "inputs": {"area": "1.00000000000000001 m2", "pack_area": "1001 cm2", "waste_percent": 0.1},
+    "expected": {"net": 1, "allowance": 0.001, "gross": 1.0010000000000001, "packs": 11, "purchase": 1.1011},
+    "units": {"net": "m2", "allowance": "m2", "gross": "m2", "packs": "1", "purchase": "m2"},
+    "tolerance": 0
+  },
+  {
+    "operation": "flooring",
+    "inputs": {"area": "4 m2", "openings": ["3 m2", "2 m2"], "pack_area": "1 m2"},
+    "error": "invalid_inputs",
+    "units": {},
+    "tolerance": 0
+  },
+  {
+    "operation": "drywall",
+    "inputs": {"area": "1 m2", "openings": ["5000 cm2", "0.5 m2"], "waste_percent": 25, "sheet_area": "1 m2"},
+    "expected": {"net": 0, "allowance": 0, "gross": 0, "sheets": 0, "purchase": 0},
+    "units": {"net": "m2", "allowance": "m2", "gross": "m2", "sheets": "1", "purchase": "m2"},
+    "tolerance": 0
+  },
+  {
+    "operation": "paint",
+    "inputs": {"area": "1 m2", "openings": ["5000 cm2", "0.5 m2"], "waste_percent": 25, "coverage_per_litre": "10 m²", "coats": 2, "can_size": "2 L"},
+    "expected": {"net": 0, "allowance": 0, "gross": 0, "net_area": 0, "cans": 0, "purchase": 0},
+    "units": {"net": "L", "allowance": "L", "gross": "L", "net_area": "m2", "cans": "1", "purchase": "L"},
+    "tolerance": 0
+  },
+  {
+    "operation": "flooring",
+    "inputs": {"area": "1 m2", "openings": ["5000 cm2", "0.5 m2"], "waste_percent": 25, "pack_area": "5 m2"},
+    "expected": {"net": 0, "allowance": 0, "gross": 0, "packs": 0, "purchase": 0},
+    "units": {"net": "m2", "allowance": "m2", "gross": "m2", "packs": "1", "purchase": "m2"},
+    "tolerance": 0
+  },
+  {
+    "operation": "tile",
+    "inputs": {"area": "1 m2", "openings": ["5000 cm2", "0.5 m2"], "waste_percent": 25, "pack_area": "3 m2"},
+    "expected": {"net": 0, "allowance": 0, "gross": 0, "packs": 0, "purchase": 0},
+    "units": {"net": "m2", "allowance": "m2", "gross": "m2", "packs": "1", "purchase": "m2"},
+    "tolerance": 0
   }
 ]
