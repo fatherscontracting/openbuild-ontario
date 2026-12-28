@@ -137,7 +137,7 @@ def test_examples_match_shared_cases(tmp_path, builder):
     assert "conflicting" in body("ontario") and "floor drain" in body("basement")
 
 
-@pytest.mark.parametrize("damage", ["expired", "invalid", "rights", "partial"])
+@pytest.mark.parametrize("damage", ["expired", "invalid", "rights", "partial", "event_end"])
 def test_withdrawal(tmp_path, builder, monkeypatch, damage):
     out = tmp_path / "Rebuild here"
     builder.build(out, ORIGIN, today=CHECKED)
@@ -158,10 +158,16 @@ def test_withdrawal(tmp_path, builder, monkeypatch, damage):
         data["sources/toronto.json"]["sources"]["toronto-house"].update(
             checked_on="2026-12-27", check_until="2026-12-28")
         remaining = QUESTIONS - {"basement", "plumbing"}
+    elif damage == "event_end":
+        data["sources/toronto.json"]["sources"]["toronto-house"].update(
+            effective_from=None, effective_until="2026-12-31")
+        remaining = QUESTIONS - {"basement", "plumbing"}
     today = EXPIRED if damage == "expired" else CHECKED
     builder.build(out, ORIGIN, today=today)
     for directory in (out, unpack(out, tmp_path / "Second copy")):
         check_discovery(directory, ORIGIN, remaining)
+        index = (directory / "index.html").read_text(encoding="utf-8")
+        assert all(f'href="{name}.html"' in index for name in remaining)
         content = "".join(f.read_text(encoding="utf-8") for f in directory.glob("*.html"))
         for name in QUESTIONS - remaining:
             assert f"{name}.html" not in content

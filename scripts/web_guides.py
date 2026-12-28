@@ -85,7 +85,9 @@ def locators(today):
         except references.SNAPSHOT_ERRORS:
             continue
         for key, item in report["sources"].items():
+            # An unknown start can mask a known exclusive end in the status report.
             if (not item["accessible"] or item["jurisdiction"] != place
+                    or (item["effective_until"] and EVENT >= item["effective_until"])
                     or item["status"] in ("stale", "future") or "refusal" in item):
                 continue
             links[key] = (
