@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "version": "2026-12-28.1",
+  "sources": {
+    "oshawa-permits": {
+      "authority": "City of Oshawa",
+      "jurisdiction": "Oshawa",
+      "building_use": "Unassessed",
+      "scope": "Home and business applications, plumbing, zoning, fees, service connections and Service Oshawa contact",
+      "url": "https://www.oshawa.ca/living-here/building-and-renovating/building-permits/",
+      "edition": "Building Permit Services directory",
+      "amendment": null,
+      "published_on": null,
+      "consolidated_on": null,
+      "effective_from": null,
+      "effective_until": null,
+      "checked_on": "2026-12-28",
+      "check_until": "2026-12-29",
+      "accessible": true,
+      "owner": null,
+      "review": null,
+      "rights_id": "oshawa-guidance",
+      "dependent_outputs": [
+        "route_project",
+        "lookup"
+      ]
+    },
+    "oshawa-inspections": {
+      "authority": "City of Oshawa",
+      "jurisdiction": "Oshawa",
+      "building_use": "Unassessed",
+      "scope": "Inspection requests and inspector contact",
+      "url": "https://www.oshawa.ca/living-here/building-and-renovating/building-inspections/",
+      "edition": "Building inspection guide",
+      "amendment": null,
+      "published_on": null,
+      "consolidated_on": null,
+      "effective_from": null,
+      "effective_until": null,
+      "checked_on": "2026-12-28",
+      "check_until": "2026-12-29",
+      "accessible": true,
+      "owner": null,
+      "review": null,
+      "rights_id": "oshawa-guidance",
+      "dependent_outputs": [
+        "lookup"
+      ]
+    }
+  }
+}

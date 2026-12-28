@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "version": "2026-12-28.1",
+  "sources": {
+    "whitby-permits": {
+      "authority": "Town of Whitby",
+      "jurisdiction": "Whitby",
+      "building_use": "Unassessed",
+      "scope": "Residential and commercial applications, plumbing, zoning, fees, inspection booking and town contact",
+      "url": "https://www.whitby.ca/services-and-payments/building-and-renovating/building-permits/",
+      "edition": "Building Services permit guide",
+      "amendment": null,
+      "published_on": null,
+      "consolidated_on": null,
+      "effective_from": null,
+      "effective_until": null,
+      "checked_on": "2026-12-28",
+      "check_until": "2026-12-29",
+      "accessible": true,
+      "owner": null,
+      "review": null,
+      "rights_id": "whitby-guidance",
+      "dependent_outputs": [
+        "route_project",
+        "lookup"
+      ]
+    }
+  }
+}

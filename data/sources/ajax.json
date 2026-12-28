@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "version": "2026-12-28.1",
+  "sources": {
+    "ajax-permits": {
+      "authority": "Town of Ajax",
+      "jurisdiction": "Ajax",
+      "building_use": "Unassessed",
+      "scope": "Home and commercial guides, plumbing, fees, inspections and permit submission contact",
+      "url": "https://ajax.ca/life-in-ajax/town-services/construction-permits-inspections/",
+      "edition": "Building Services application directory",
+      "amendment": null,
+      "published_on": null,
+      "consolidated_on": null,
+      "effective_from": null,
+      "effective_until": null,
+      "checked_on": "2026-12-28",
+      "check_until": "2026-12-29",
+      "accessible": true,
+      "owner": null,
+      "review": null,
+      "rights_id": "ajax-guidance",
+      "dependent_outputs": [
+        "route_project",
+        "lookup"
+      ]
+    },
+    "ajax-zoning": {
+      "authority": "Town of Ajax",
+      "jurisdiction": "Ajax",
+      "building_use": "Unassessed",
+      "scope": "Land use, zoning maps and Planning Services contact",
+      "url": "https://ajax.ca/build-invest/for-developers-builders/zoning-land-use/",
+      "edition": "Planning directory",
+      "amendment": null,
+      "published_on": null,
+      "consolidated_on": null,
+      "effective_from": null,
+      "effective_until": null,
+      "checked_on": "2026-12-28",
+      "check_until": "2026-12-29",
+      "accessible": true,
+      "owner": null,
+      "review": null,
+      "rights_id": "ajax-guidance",
+      "dependent_outputs": [
+        "lookup"
+      ]
+    }
+  }
+}

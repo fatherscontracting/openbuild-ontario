@@ -90,7 +90,8 @@ def test_all_tools_over_stdio(exchange):
             cases.append((row["operation"], row["inputs"], (group, i) in SCHEMA_ERRORS))
         if group == "fees":
             fee = rows[1]["inputs"]
-    for city in ("Brampton", "Vaughan", "Markham", "Richmond Hill", "Oakville", "Burlington"):
+    for city in ("Brampton", "Vaughan", "Markham", "Richmond Hill", "Oakville", "Burlington",
+                 "Pickering", "Ajax", "Whitby", "Oshawa"):
         project = {"municipality": city, "as_of": "2026-12-28", "building_use": "commercial"}
         cases.append(("route_project", dict(project, scope=["drainage"]), False))
         cases.append(("lookup", dict(project, query=f"{city} permt"), False))

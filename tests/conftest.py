@@ -218,7 +218,7 @@ def check_municipality(installed_cli):
     def check(city, url, *, topics, house=(), commercial=(), drainage=(), general=()):
         slug = city.lower().replace(" ", "-")
         directory = slug + "-permits"
-        authority = ("Town" if city == "Oakville" else "City") + " of " + city
+        authority = ("Town" if city in ("Oakville", "Ajax", "Whitby") else "City") + " of " + city
         dates = {"as_of": "2026-12-28", "event_date": "2026-12-31"}
         for use, work, extra in [
             ("house", "alteration", house), ("commercial", "change_use", commercial),

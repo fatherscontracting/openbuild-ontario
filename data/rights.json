@@ -519,6 +519,100 @@
       "accountable_role": "source editor",
       "requires": "Recheck municipal terms and third-party rights before any new use.",
       "fallback": "Ask the municipality to confirm the current office and guide."
+    },
+    "pickering-guidance": {
+      "publisher": "City of Pickering",
+      "edition": "Building Services permit directory and site policy checked 2026-12-28",
+      "urls": [
+        "https://www.pickering.ca/business-building-development/building-and-renovating/building-permits/",
+        "https://www.pickering.ca/council-city-administration/privacy-statement/"
+      ],
+      "intended_use": "Local permit navigation and contact questions",
+      "uses": {
+        "link": "link",
+        "quotation": "hold",
+        "adaptation": "hold",
+        "tables": "hold",
+        "indexing": "hold",
+        "redistribution": "hold",
+        "commercial": "hold"
+      },
+      "basis": "The city privacy statement addresses external links. No general permission to reuse permit material was established.",
+      "notice": "Identify publisher, page, link and check date. No copied material or marks.",
+      "accountable_role": "source editor",
+      "requires": "Recheck municipal terms and third-party rights before any new use.",
+      "fallback": "Ask the municipality to confirm the current office and guide."
+    },
+    "ajax-guidance": {
+      "publisher": "Town of Ajax",
+      "edition": "Building Services application directory, Planning directory and site policy checked 2026-12-28",
+      "urls": [
+        "https://ajax.ca/life-in-ajax/town-services/construction-permits-inspections/",
+        "https://ajax.ca/build-invest/for-developers-builders/zoning-land-use/",
+        "https://ajax.ca/privacy/"
+      ],
+      "intended_use": "Local permit navigation and contact questions",
+      "uses": {
+        "link": "link",
+        "quotation": "hold",
+        "adaptation": "hold",
+        "tables": "hold",
+        "indexing": "hold",
+        "redistribution": "hold",
+        "commercial": "hold"
+      },
+      "basis": "Town terms require written consent for copying, distributing, transmitting or selling site information.",
+      "notice": "Identify publisher, page, link and check date. No copied material or marks.",
+      "accountable_role": "source editor",
+      "requires": "Recheck municipal terms and third-party rights before any new use.",
+      "fallback": "Ask the municipality to confirm the current office and guide."
+    },
+    "whitby-guidance": {
+      "publisher": "Town of Whitby",
+      "edition": "Building Services permit guide and site policy checked 2026-12-28",
+      "urls": [
+        "https://www.whitby.ca/services-and-payments/building-and-renovating/building-permits/",
+        "https://www.whitby.ca/terms-and-conditions/"
+      ],
+      "intended_use": "Local permit navigation and contact questions",
+      "uses": {
+        "link": "link",
+        "quotation": "hold",
+        "adaptation": "hold",
+        "tables": "hold",
+        "indexing": "hold",
+        "redistribution": "hold",
+        "commercial": "hold"
+      },
+      "basis": "The town terms page points to chatbot conditions. No reuse permission established for the building guide.",
+      "notice": "Identify publisher, page, link and check date. No copied material or marks.",
+      "accountable_role": "source editor",
+      "requires": "Recheck municipal terms and third-party rights before any new use.",
+      "fallback": "Ask the municipality to confirm the current office and guide."
+    },
+    "oshawa-guidance": {
+      "publisher": "City of Oshawa",
+      "edition": "Building Permit Services directory, Building inspection guide and site policy checked 2026-12-28",
+      "urls": [
+        "https://www.oshawa.ca/living-here/building-and-renovating/building-permits/",
+        "https://www.oshawa.ca/living-here/building-and-renovating/building-inspections/",
+        "https://www.oshawa.ca/terms-of-use/"
+      ],
+      "intended_use": "Local permit navigation and contact questions",
+      "uses": {
+        "link": "link",
+        "quotation": "hold",
+        "adaptation": "hold",
+        "tables": "hold",
+        "indexing": "hold",
+        "redistribution": "hold",
+        "commercial": "hold"
+      },
+      "basis": "City terms limit use to personal, non-commercial purposes and reserve content and mark rights. No reproduction authorized here.",
+      "notice": "Identify publisher, page, link and check date. No copied material or marks.",
+      "accountable_role": "source editor",
+      "requires": "Recheck municipal terms and third-party rights before any new use.",
+      "fallback": "Ask the municipality to confirm the current office and guide."
     }
   }
 }

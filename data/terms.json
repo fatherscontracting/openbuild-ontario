@@ -18,7 +18,11 @@
         "oakville-house",
         "oakville-permits",
         "burlington-permits",
-        "burlington-applications"
+        "burlington-applications",
+        "pickering-permits",
+        "ajax-permits",
+        "whitby-permits",
+        "oshawa-permits"
       ]
     },
     "alterations": {
@@ -39,7 +43,11 @@
         "richmond-hill-permits",
         "oakville-permits",
         "burlington-applications",
-        "burlington-permits"
+        "burlington-permits",
+        "pickering-permits",
+        "ajax-permits",
+        "whitby-permits",
+        "oshawa-permits"
       ]
     },
     "permit fees": {
@@ -51,7 +59,11 @@
         "markham-fees",
         "richmond-hill-permits",
         "oakville-permits",
-        "burlington-applications"
+        "burlington-applications",
+        "pickering-permits",
+        "ajax-permits",
+        "whitby-permits",
+        "oshawa-permits"
       ]
     },
     "inspections": {
@@ -65,7 +77,11 @@
         "richmond-hill-permits",
         "oakville-house",
         "oakville-permits",
-        "burlington-applications"
+        "burlington-applications",
+        "pickering-permits",
+        "ajax-permits",
+        "whitby-permits",
+        "oshawa-inspections"
       ]
     },
     "contacts": {
@@ -79,7 +95,12 @@
         "richmond-hill-permits",
         "oakville-permits",
         "burlington-permits",
-        "burlington-applications"
+        "burlington-applications",
+        "pickering-permits",
+        "ajax-permits",
+        "ajax-zoning",
+        "whitby-permits",
+        "oshawa-permits"
       ]
     },
     "permits": {
@@ -100,7 +121,11 @@
         "richmond-hill-permits",
         "oakville-permits",
         "burlington-applications",
-        "burlington-permits"
+        "burlington-permits",
+        "pickering-permits",
+        "ajax-permits",
+        "whitby-permits",
+        "oshawa-permits"
       ]
     },
     "electrical notification": {

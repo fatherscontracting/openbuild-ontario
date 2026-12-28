@@ -25,6 +25,10 @@ _CITY = {
     "Richmond Hill": _inventory("richmond-hill", "permits", "commercial"),
     "Oakville": _inventory("oakville", "permits", "house"),
     "Burlington": _inventory("burlington", "permits", "applications"),
+    "Pickering": _inventory("pickering", "permits"),
+    "Ajax": _inventory("ajax", "permits", "zoning"),
+    "Whitby": _inventory("whitby", "permits"),
+    "Oshawa": _inventory("oshawa", "permits", "inspections"),
 }
 _WATER = {"bathroom", "plumbing", "replace_fixture", "move_fixture", "drainage", "reverse_driveway"}
 PROJECT_FIELDS = {"as_of", "event_date", "municipality", "building_use"}

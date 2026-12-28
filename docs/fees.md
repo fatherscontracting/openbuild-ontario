@@ -30,6 +30,10 @@ Municipality, use and scope IDs are printable strings of 1–64 characters.
 | [`Richmond Hill`](../data/sources/richmond%20hill.json) | `richmond-hill-permits` for applications, houses, plumbing and city contact, `richmond-hill-commercial` for tenant changes |
 | [`Oakville`](../data/sources/oakville.json) | `oakville-permits` for residential and non-residential guides and town contact, `oakville-house` for residential plumbing inspections |
 | [`Burlington`](../data/sources/burlington.json) | `burlington-permits` for the Building Department and fixtures, `burlington-applications` for residential and commercial submissions, grading and drainage |
+| [`Pickering`](../data/sources/pickering.json) | `pickering-permits` for Building Services, residential and non-residential submissions, plumbing forms and inspection requests |
+| [`Ajax`](../data/sources/ajax.json) | `ajax-permits` for Building Services, home and commercial guides and inspections. Zoning and contact lookups also include `ajax-zoning` for Planning Services. |
+| [`Whitby`](../data/sources/whitby.json) | `whitby-permits` for home and commercial applications, plumbing, inspection booking and Building Services contact under “Before you apply” |
+| [`Oshawa`](../data/sources/oshawa.json) | `oshawa-permits` for application types, plumbing, connections and Service Oshawa. Inspection lookup uses `oshawa-inspections` for inspector contact. |
 | Any listed municipality | `building-adoption` for Ontario evidence including any amendment conflict |
 | `electrical` | Separate `esa-notification` questions, including wiring in a bathroom |
 | `alteration`, `bathroom`, `plumbing` | Rooms, services, wiring and fixture changes |
@@ -42,7 +46,7 @@ mixed uses and incomplete scopes leave questions open. Check the project
 `questions` and each source's `gaps`. A stale link identifies where to
 ask for updated information. It cannot supply current instructions.
 
-For Brampton through Burlington the permit directories also serve as
+For Brampton through Oshawa the permit directories also serve as
 contact pages. Use `lookup` with `application`, `zoning`, `fees`, `inspections`
 or `plumbing` and the same municipality. Follow the local directory for
 topics without a dedicated guide. For example, ask Oakville or Brampton
@@ -84,7 +88,7 @@ excludes mixed uses, exceptions, other charges and taxes.
 ## Evidence limits
 
 The [Toronto](../data/sources/toronto.json),
-[Mississauga](../data/sources/mississauga.json) and six inventories linked
+[Mississauga](../data/sources/mississauga.json) and ten inventories linked
 above record official pages checked on 2026-12-28. The [rights matrix](../data/rights.json)
 limits each municipality's `-guidance` record, `ontario-law` and `esa`
 here to dated links and identifying metadata. Questions, arithmetic and

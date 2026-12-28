@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "version": "2026-12-28.1",
+  "sources": {
+    "pickering-permits": {
+      "authority": "City of Pickering",
+      "jurisdiction": "Pickering",
+      "building_use": "Unassessed",
+      "scope": "Residential and non-residential applications, plumbing, fees, zoning, inspection requests and Building Services contact",
+      "url": "https://www.pickering.ca/business-building-development/building-and-renovating/building-permits/",
+      "edition": "Building Services permit directory",
+      "amendment": null,
+      "published_on": null,
+      "consolidated_on": null,
+      "effective_from": null,
+      "effective_until": null,
+      "checked_on": "2026-12-28",
+      "check_until": "2026-12-29",
+      "accessible": true,
+      "owner": null,
+      "review": null,
+      "rights_id": "pickering-guidance",
+      "dependent_outputs": [
+        "route_project",
+        "lookup"
+      ]
+    }
+  }
+}
