@@ -4,7 +4,7 @@ Use the repository [LFG cycle](.agents/skills/lfg-cycle/SKILL.md) for issue work
 
 ## Tracker handoff
 
-After closing a completed child **#2 through #33**, run the skill’s `issue check <next>` before ending the cycle. Follow the delivery order in #1, currently #2 → #3 → … → #34. The next issue is the next open child in that order. For example, #2 normally checks #3 and #33 checks #34. **#34 is terminal**. Do not wrap to #1, pick an unrelated issue, or start implementation. This order assigns checks and leaves independent work unblocked.
+After closing a completed child other than #34, run the skill’s `issue check <next>` before ending the cycle. Follow the **Delivery order** checklist in #1. Check the first open child listed after the one just shipped, even if blocked. Issue numbers and the GitHub sidebar can differ from this order. Skip entries explicitly consolidated by #1. **#34 is terminal**. Do not wrap to #1, pick an unrelated issue, or start implementation. The checklist assigns checks and leaves independent work unblocked.
 
 1. **Confirm the shipped state.** Verify the reviewed commit reached both remote refs. Fetch origin, switch to main with a clean worktree, fast-forward only and verify `git rev-parse HEAD` equals `git rev-parse origin/main` and `git status --porcelain` is empty. Record the shipped SHA and the synchronized base SHA if different. Never overwrite local work.
 2. **Resolve the successor.** Read the live tracker, successor body, comments, state and native blockers. Skip completed children and record why. If the intended successor is blocked, check it anyway. If no later child remains, record that outcome. Resolve contradictory ordering or cancellation explicitly before changing scope.
