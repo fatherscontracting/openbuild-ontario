@@ -1,0 +1,20 @@
+[project]
+name = "openbuild-ontario"
+version = "0.1.0"
+description = "Offline construction tools for Python and the command line"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+openbuild = "openbuild_ontario.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = ["pytest>=9,<10"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

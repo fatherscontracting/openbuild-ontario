@@ -1,0 +1,23 @@
+[
+  {
+    "operation": "fixture",
+    "inputs": {"value": 1.23456},
+    "expected": {"value": 1.23456},
+    "units": {"value": "1"},
+    "tolerance": 0
+  },
+  {
+    "operation": "fixture",
+    "inputs": {"value": false},
+    "error": "invalid_inputs",
+    "units": {},
+    "tolerance": 0
+  },
+  {
+    "operation": "unknown",
+    "inputs": {},
+    "error": "unknown_operation",
+    "units": {},
+    "tolerance": 0
+  }
+]
