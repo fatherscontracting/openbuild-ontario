@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from importlib.metadata import version
 
 from .results import Envelope, encode, failure
+from .units import convert
 
 __version__ = version("openbuild-ontario")
 
@@ -34,7 +35,10 @@ def _fixture(operation: str, inputs: dict[str, object]) -> Envelope:
     }
 
 
-_OPERATIONS = {"fixture": Operation(_fixture, public=False)}
+_OPERATIONS = {
+    "fixture": Operation(_fixture, public=False),
+    "convert": Operation(convert),
+}
 
 
 def operations(*, mcp_only: bool = False) -> list[str]:

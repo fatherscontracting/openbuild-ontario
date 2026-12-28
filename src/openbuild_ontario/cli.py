@@ -27,17 +27,31 @@ def main() -> int:
     parser.add_argument("--version", action="version", version=__version__)
     available = ", ".join(operations()) or "none"
     parser.add_argument("operation", help=f"Available operations: {available}")
-    parser.add_argument("--inputs", default="{}", help="JSON object of operation inputs")
+    parser.add_argument("measurement", nargs="?", help="For convert, e.g. '5 ft 3 1/2 in'")
+    parser.add_argument("--to", action="append", help="Target unit for convert")
+    parser.add_argument("--inputs", action="append", help="JSON object of operation inputs")
     parser.add_argument("--json", action="store_true", help="Print a JSON envelope")
     try:
-        args = parser.parse_args()
+        args = parser.parse_intermixed_args()
+        if len(args.to or []) > 1 or len(args.inputs or []) > 1:
+            parser.error("Supply --to or --inputs only once.")
+        shorthand = args.measurement is not None or args.to is not None
+        if shorthand and (
+            args.operation != "convert" or args.inputs is not None
+            or args.measurement is None or args.to is None
+        ):
+            parser.error("Use convert MEASUREMENT --to UNIT or supply --inputs alone.")
     except ValueError as exc:
         as_json = "--json" in sys.argv[1:]
         envelope = failure("", "invalid_arguments", str(exc))
     else:
         as_json = args.json
         try:
-            inputs = json.loads(args.inputs, object_pairs_hook=_unique_object)
+            if shorthand:
+                inputs = {"measurement": args.measurement, "to": args.to[0]}
+            else:
+                raw = args.inputs[0] if args.inputs else "{}"
+                inputs = json.loads(raw, object_pairs_hook=_unique_object)
         except (ValueError, RecursionError):
             envelope = failure(args.operation, "invalid_inputs", "Expected JSON with unique keys.")
         else:
@@ -53,5 +67,8 @@ def main() -> int:
         assert result is not None
         value = result["value"]
         # Formatting an integer with .2f would first convert it to a float.
-        print(f"{value}.00" if isinstance(value, int) else f"{value:.2f}")
+        display = f"{value}.00" if isinstance(value, int) else f"{value:.2f}"
+        if envelope["operation"] == "convert":
+            display += " " + envelope["units"]["value"]
+        print(display)
     return 1 if error else 0

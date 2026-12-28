@@ -1,0 +1,107 @@
+[
+  {
+    "operation": "convert",
+    "inputs": {"measurement": "1 in", "to": "mm"},
+    "expected": {"value": 25.4},
+    "units": {"value": "mm"},
+    "tolerance": 0
+  },
+  {
+    "operation": "convert",
+    "inputs": {"measurement": "5 ft 3 1/2 in", "to": "mm"},
+    "expected": {"value": 1612.9},
+    "units": {"value": "mm"},
+    "tolerance": 0
+  },
+  {
+    "operation": "convert",
+    "inputs": {"measurement": "10 ft", "to": "m"},
+    "expected": {"value": 3.048},
+    "units": {"value": "m"},
+    "tolerance": 0
+  },
+  {
+    "operation": "convert",
+    "inputs": {"measurement": "3/8 in", "to": "mm"},
+    "expected": {"value": 9.525},
+    "units": {"value": "mm"},
+    "tolerance": 0
+  },
+  {
+    "operation": "convert",
+    "inputs": {"measurement": "1.5 yd²", "to": "ft2"},
+    "expected": {"value": 13.5},
+    "units": {"value": "ft2"},
+    "tolerance": 0
+  },
+  {
+    "operation": "convert",
+    "inputs": {"measurement": "1 ft3", "to": "m3"},
+    "expected": {"value": 0.028316846592},
+    "units": {"value": "m3"},
+    "tolerance": 0
+  },
+  {
+    "operation": "convert",
+    "inputs": {"measurement": "12 bf", "to": "ft3"},
+    "expected": {"value": 1},
+    "units": {"value": "ft3"},
+    "tolerance": 0
+  },
+  {
+    "operation": "convert",
+    "inputs": {"measurement": "1 ft3", "to": "bf"},
+    "expected": {"value": 12},
+    "units": {"value": "bf"},
+    "tolerance": 0
+  },
+  {
+    "operation": "convert",
+    "inputs": {"measurement": "1 bf", "to": "in3"},
+    "expected": {"value": 144},
+    "units": {"value": "in3"},
+    "tolerance": 0
+  },
+  {
+    "operation": "convert",
+    "inputs": {"measurement": "1 ft", "to": "ft2"},
+    "error": "dimension_mismatch",
+    "units": {},
+    "tolerance": 0
+  },
+  {
+    "operation": "convert",
+    "inputs": {"measurement": "7 ft", "to": "ft2"},
+    "error": "dimension_mismatch",
+    "units": {},
+    "tolerance": 0
+  },
+  {
+    "operation": "convert",
+    "inputs": {"measurement": "1 bf", "to": "ft"},
+    "error": "dimension_mismatch",
+    "units": {},
+    "tolerance": 0
+  },
+  {
+    "operation": "convert",
+    "inputs": {"measurement": "1/0 in", "to": "m"},
+    "error": "invalid_inputs",
+    "units": {},
+    "tolerance": 0
+  },
+  {
+    "operation": "convert",
+    "inputs": {"measurement": "5' 3", "to": "mm"},
+    "error": "invalid_inputs",
+    "units": {},
+    "tolerance": 0
+  },
+  {
+    "operation": "convert",
+    "inputs": {"measurement": "8", "to": "ft"},
+    "error": "invalid_inputs",
+    "units": {},
+    "tolerance": 0
+  }
+]

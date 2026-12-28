@@ -1,7 +1,7 @@
 # OpenBuild Ontario
 
-An offline Python library and command line for construction tools. This first
-version supports a version check and a test fixture. It has no estimators yet.
+An offline Python library and command line for construction measurements.
+It has no estimators yet.
 
 ## Try it locally
 
@@ -13,9 +13,60 @@ wheel uses only the standard library and needs no network or account.
 uv sync --locked
 uv run --locked openbuild --version
 uv run --locked python -m openbuild_ontario --version
+uv run --locked openbuild convert "5 ft 3 1/2 in" --to mm
+uv run --locked openbuild convert --inputs '{"measurement":"5 ft 3 1/2 in","to":"mm"}' --json
 uv run --locked openbuild fixture --inputs '{"value":1.23456}' --json
 uv run --locked openbuild fixture --inputs '{"value":1.23456}'
 ```
+
+## Convert measurements
+
+The first conversion prints `1612.90 mm`. Both CLI forms accept `--json`
+and use the same two string fields as Python.
+
+```python
+import openbuild_ontario as ob
+
+response = ob.run("convert", {"measurement": "5 ft 3 1/2 in", "to": "mm"})
+assert response["result"] == {"value": 1612.9}
+assert response["units"] == {"value": "mm"}
+```
+
+- Use `mm`, `cm`, `m`, `in`, `ft` or `yd`. Append `2` for area or `3` for
+  volume. Superscripts like `ft²` and `m³` are accepted. Volumes also
+  include litres (`L`) and board feet (`bf`, each 144 cubic inches).
+  One inch is exactly 25.4 mm. Symbols are case-sensitive.
+- Each field accepts up to 128 characters. Use unsigned integers including
+  zero, decimals (`.25`), simple fractions (`3/8`) or mixed numbers
+  (`1 3/8`). Use whole feet followed by less than 12 inches for compound
+  lengths. Mark both units, as in `5'3 1/2"` or `5′ 3.5″`.
+- Missing or ambiguous units, signs, zero denominators and nonfinite
+  measurements give `invalid_inputs`. A dimension change such as
+  `openbuild convert "1 ft" --to ft2 --json` gives `dimension_mismatch`.
+  Supply either the complete shorthand or `--inputs`. Combining them
+  gives `invalid_arguments`, as does repeating `--to` or `--inputs`.
+
+The envelope trims the measurement and uses the canonical target symbol
+in both `inputs.to` and `units.value`. Calculations use exact fractions.
+JSON returns an integer for whole results and the nearest Python float
+otherwise. Text formats that number to two decimal places.
+
+For further calculations use `parse_measurement` and `Quantity.to(Unit)`
+to retain exact values. Additional units can be local to an operation.
+Give each unit a symbol, a dimension and a positive `Fraction` scale in
+that dimension's base units (m, m2 and m3 for the built-ins). Built-in
+symbols take precedence. Cross-dimension conversions raise `DimensionError`.
+
+```python
+from fractions import Fraction
+from openbuild_ontario.units import Unit, UNITS, parse_measurement
+
+mil = Unit("mil", "length", Fraction(254, 10_000_000))
+thickness = parse_measurement("6 mil", extra_units=(mil,))
+assert thickness.to(UNITS["in"]).value == Fraction(6, 1000)
+```
+
+## JSON contract
 
 The test-only `fixture` operation echoes one finite, dimensionless JSON number.
 In Python, use the same ID and inputs.
@@ -27,8 +78,6 @@ response = ob.run("fixture", {"value": 1.23456})
 assert response["error"] is None
 assert response["result"] == {"value": 1.23456}
 ```
-
-## JSON contract
 
 With `--json`, stdout contains one deterministic JSON object. The schema
 version is independent of the package version. For the example above, the
@@ -70,7 +119,7 @@ wheel, run
 ```sh
 uv lock --check
 uv sync --locked
-uv run --locked pytest -q tests/test_contract.py
+uv run --locked pytest -q
 uv build
 ```
 
@@ -107,7 +156,6 @@ a final `unknown_operation` response with exit 1.
    The following IDs and command spellings are reserved for future work.
 
    ```sh
-   openbuild convert "5 ft 3 1/2 in" --to mm --json
    openbuild slab --length "20 ft" --width "12 ft" --thickness "4 in" --waste-percent 10 --json
    openbuild lookup "pluming permit" --municipality Toronto --json
    ```
