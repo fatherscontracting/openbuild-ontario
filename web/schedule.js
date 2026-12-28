@@ -93,7 +93,9 @@ function inventory(seats, fixtures) {
 
 function schedule(form) {
   const rows = form.querySelectorAll("fieldset");
-  if (form.elements.namedItem("request")) fail("Refused: unsupported_design. Inventory only.");
+  if (form.elements.namedItem("request")) {
+    fail("Refused: unsupported_design. Offer separate area and seat inventories and ask for use review.");
+  }
   if (!rows.length || rows.length > maxZones) fail("Supply 1–20 zones.");
   const rooms = new Map(), groups = [];
   let total = new Fraction(0n), seats = 0n, fixtures = 0n;

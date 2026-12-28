@@ -106,7 +106,7 @@ async def replay_rooms(page, case):
         assert await alert.get_attribute("data-code") == case["error"] == api["error"]["code"]
         assert api["result"] is None and not await page.locator("#results > *").count()
         if "request" in inputs:
-            assert "unsupported_design" in await alert.inner_text()
+            assert await alert.inner_text() == api["error"]["message"]
             await page.locator("[name=request]").evaluate("field => field.remove()")
         else:
             assert await page.locator("input[aria-invalid=true]:focus").count() == 1
@@ -159,6 +159,11 @@ async def worksheet(directory, width):
         for case in cases:
             await replay_rooms(page, case)
         print(f"{WORKSHEET}: {len(cases)} shared cases")
+        # Distinct printable labels must stay distinguishable in the visible orders.
+        spaced = [{"id": f"Unit{gap}A", "use": f"Open{gap}office", "area": "1 m2",
+                   "finish": {"id": f"White{gap}oak", "pack_area": "2 m2"}}
+                  for gap in (" ", "  ")]
+        await replay_rooms(page, live_case(WORKSHEET, {"zones": spaced}))
         oak = {"id": "oak", "pack_area": "1 m2"}
         zones = [{"id": str(i), "use": "mixed", "area": "1/2 m2", "finish": finish}
                  for i, finish in enumerate([oak, oak, dict(oak, waste_percent=10),

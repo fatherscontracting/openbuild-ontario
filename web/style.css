@@ -57,6 +57,7 @@ dl { display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr); margi
 dt, dd { padding: .5rem 0; border-top: 1px solid #e0e7e2; }
 dt { overflow-wrap: anywhere; color: var(--soft); padding-right: .5rem; }
 dd { margin: 0; font-weight: 600; text-align: right; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+dd:is([data-result="id"], [data-result="use"], [data-result="finish_id"]) { white-space: pre-wrap; }
 dt:last-of-type, dd:last-child { color: var(--accent); font-weight: bold; font-size: 1.2rem; padding-bottom: 0; }
 .notes, .cards { grid-template-columns: repeat(3, 1fr); }
 .notes, footer.wrap { border-top: 1px solid var(--line); margin-top: 2.5rem; padding: 2rem 0; }
