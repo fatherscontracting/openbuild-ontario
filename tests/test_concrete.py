@@ -117,7 +117,8 @@ def test_out_of_range_geometry(length):
 @pytest.mark.parametrize("raw", ["-1e-400", "10.000000000000000001", "1e999", "NaN"])
 def test_lossy_or_nonfinite_waste(installed_cli, raw):
     payload = json.dumps(SLAB).replace('"waste_percent": 10', '"waste_percent": ' + raw)
-    for args in [(*FLAGS[:-1], raw), ("slab", "--inputs", payload)]:
+    # Older argparse versions treat a separate negative exponent as an option.
+    for args in [(*FLAGS[:-2], f"--waste-percent={raw}"), ("slab", "--inputs", payload)]:
         command = installed_cli(*args, "--json")
         assert command.returncode == 1
         api = json.loads(command.stdout)
