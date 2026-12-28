@@ -84,3 +84,51 @@ def check_estimate(installed_cli, tmp_path):
         assert not list(tmp_path.iterdir())
 
     return check
+
+
+@pytest.fixture
+def check_project(installed_cli, tmp_path):
+    """Exact fixture replay for municipal questions and caller-supplied fees."""
+    def check(case, assumption):
+        op, inputs = case["operation"], case["inputs"]
+        assert op in operations() and op not in operations(mcp_only=True)
+        assert case["tolerance"] == 0
+        invalid = "error" in case
+        api = run(op, inputs)
+        assert run(op, inputs) == api
+        if invalid:
+            assert api["error"]["code"] == case["error"] and api["error"]["message"]
+        assert api == {
+            "schema_version": 1, "operation": op, "inputs": {} if invalid else inputs,
+            "result": case.get("expected"), "units": case["units"], "warnings": [],
+            "assumptions": [] if invalid else [assumption],
+            "provenance": {} if invalid else {"source": op, "version": "1"},
+            "error": api["error"] if invalid else None,
+        }
+        args = (op, "--inputs", json.dumps(inputs))
+        for _ in range(2):
+            cli = installed_cli(*args, "--json")
+            assert cli.returncode == int(invalid) and cli.stderr == ""
+            assert cli.stdout == encode(api) + "\n"
+            assert json.loads(cli.stdout) == api
+        display = installed_cli(*args)
+        assert display.returncode == int(invalid)
+        assert not list(tmp_path.iterdir())
+        if invalid:
+            assert display.stdout == ""
+            assert display.stderr == f"{case['error']}: {api['error']['message']}\n"
+        else:
+            expected = case["expected"]
+            assert display.stderr == ""
+            assert display.stdout.startswith(assumption + "\n")
+            assert expected["as_of"] in display.stdout
+            assert (expected["event_date"] or "unknown") in display.stdout
+            assert all(question in display.stdout for question in expected["questions"])
+            for key, item in expected["sources"].items():
+                assert f"{key}: {item['status']}" in display.stdout
+                for field in ("authority", "edition", "url", "checked_on"):
+                    assert item[field] in display.stdout
+                assert all(gap in display.stdout for gap in item["gaps"])
+        return display.stdout
+
+    return check

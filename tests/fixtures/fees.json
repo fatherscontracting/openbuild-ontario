@@ -1,0 +1,302 @@
+[
+  {
+    "operation": "area_fee",
+    "inputs": {
+      "as_of": "2026-12-31",
+      "event_date": "2026-12-31",
+      "municipality": "Toronto",
+      "building_use": "house",
+      "line_id": "area_rate",
+      "rate": "2",
+      "rate_unit": "CAD/m2",
+      "area": "50 m²",
+      "minimum_cad": "120",
+      "valid_from": "2027-01-01",
+      "valid_until": "2028-01-01",
+      "rounding": "half_up_cent",
+      "label": "synthetic",
+      "exceptions": false
+    },
+    "units": {
+      "generic_amount": "CAD"
+    },
+    "tolerance": 0,
+    "expected": {
+      "as_of": "2026-12-31",
+      "event_date": "2026-12-31",
+      "label": "synthetic",
+      "generic_amount": "120.00",
+      "in_interval": false,
+      "schedule_eligible": false,
+      "city_estimate": null,
+      "questions": [
+        "Which supplied interval covers the event?",
+        "Where is the reviewed schedule item matching this use, rate and minimum?"
+      ],
+      "sources": {
+        "toronto-fees": {
+          "authority": "City of Toronto",
+          "edition": "Building permit fee page",
+          "url": "https://www.toronto.ca/services-payments/building-construction/building-permit/before-you-apply-for-a-building-permit/building-permit-fees/",
+          "checked_on": "2026-12-28",
+          "status": "stale",
+          "gaps": [
+            "Has the authority been checked again?",
+            "When did this version take effect?",
+            "Where is the signed independent review of this snapshot?",
+            "Who maintains this reference?",
+            "Which building use is in scope?"
+          ],
+          "version": "2026-12-28.1"
+        }
+      },
+      "exclusions": [
+        "Mixed uses and exceptions",
+        "Other lines, charges and taxes"
+      ]
+    }
+  },
+  {
+    "operation": "area_fee",
+    "inputs": {
+      "as_of": "2027-01-01",
+      "event_date": "2027-01-01",
+      "municipality": "Toronto",
+      "building_use": "house",
+      "line_id": "area_rate",
+      "rate": "2",
+      "rate_unit": "CAD/m2",
+      "area": "50 m²",
+      "minimum_cad": "120",
+      "valid_from": "2027-01-01",
+      "valid_until": "2028-01-01",
+      "rounding": "half_up_cent",
+      "label": "synthetic",
+      "exceptions": false
+    },
+    "units": {
+      "generic_amount": "CAD"
+    },
+    "tolerance": 0,
+    "expected": {
+      "as_of": "2027-01-01",
+      "event_date": "2027-01-01",
+      "label": "synthetic",
+      "generic_amount": "120.00",
+      "in_interval": true,
+      "schedule_eligible": false,
+      "city_estimate": null,
+      "questions": [
+        "Where is the reviewed schedule item matching this use, rate and minimum?"
+      ],
+      "sources": {
+        "toronto-fees": {
+          "authority": "City of Toronto",
+          "edition": "Building permit fee page",
+          "url": "https://www.toronto.ca/services-payments/building-construction/building-permit/before-you-apply-for-a-building-permit/building-permit-fees/",
+          "checked_on": "2026-12-28",
+          "status": "stale",
+          "gaps": [
+            "Has the authority been checked again?",
+            "When did this version take effect?",
+            "Where is the signed independent review of this snapshot?",
+            "Who maintains this reference?",
+            "Which building use is in scope?"
+          ],
+          "version": "2026-12-28.1"
+        }
+      },
+      "exclusions": [
+        "Mixed uses and exceptions",
+        "Other lines, charges and taxes"
+      ]
+    }
+  },
+  {
+    "operation": "area_fee",
+    "inputs": {
+      "as_of": "2027-01-01",
+      "event_date": "2027-01-01",
+      "municipality": "Toronto",
+      "building_use": "house",
+      "line_id": "area_rate",
+      "rate": "120.005",
+      "rate_unit": "CAD/m2",
+      "area": "1 m2",
+      "minimum_cad": "120",
+      "valid_from": "2027-01-01",
+      "valid_until": "2028-01-01",
+      "rounding": "half_up_cent",
+      "label": "supplied",
+      "exceptions": false
+    },
+    "units": {
+      "generic_amount": "CAD"
+    },
+    "tolerance": 0,
+    "expected": {
+      "as_of": "2027-01-01",
+      "event_date": "2027-01-01",
+      "label": "supplied",
+      "generic_amount": "120.01",
+      "in_interval": true,
+      "schedule_eligible": false,
+      "city_estimate": null,
+      "questions": [
+        "Where is the reviewed schedule item matching this use, rate and minimum?"
+      ],
+      "sources": {
+        "toronto-fees": {
+          "authority": "City of Toronto",
+          "edition": "Building permit fee page",
+          "url": "https://www.toronto.ca/services-payments/building-construction/building-permit/before-you-apply-for-a-building-permit/building-permit-fees/",
+          "checked_on": "2026-12-28",
+          "status": "stale",
+          "gaps": [
+            "Has the authority been checked again?",
+            "When did this version take effect?",
+            "Where is the signed independent review of this snapshot?",
+            "Who maintains this reference?",
+            "Which building use is in scope?"
+          ],
+          "version": "2026-12-28.1"
+        }
+      },
+      "exclusions": [
+        "Mixed uses and exceptions",
+        "Other lines, charges and taxes"
+      ]
+    }
+  },
+  {
+    "operation": "area_fee",
+    "inputs": {
+      "as_of": "2026-12-31",
+      "event_date": "2026-12-31",
+      "municipality": "Toronto",
+      "building_use": "house",
+      "line_id": "hourly",
+      "rate": "2",
+      "rate_unit": "CAD/m2",
+      "area": "50 m²",
+      "minimum_cad": "120",
+      "valid_from": "2027-01-01",
+      "valid_until": "2028-01-01",
+      "rounding": "half_up_cent",
+      "label": "synthetic",
+      "exceptions": false
+    },
+    "units": {},
+    "tolerance": 0,
+    "error": "invalid_inputs"
+  },
+  {
+    "operation": "area_fee",
+    "inputs": {
+      "as_of": "2026-12-31",
+      "event_date": "2026-12-31",
+      "municipality": "Toronto",
+      "building_use": "house",
+      "line_id": "area_rate",
+      "rate": "2",
+      "rate_unit": "CAD/m2",
+      "area": "-1 m2",
+      "minimum_cad": "120",
+      "valid_from": "2027-01-01",
+      "valid_until": "2028-01-01",
+      "rounding": "half_up_cent",
+      "label": "synthetic",
+      "exceptions": false
+    },
+    "units": {},
+    "tolerance": 0,
+    "error": "invalid_inputs"
+  },
+  {
+    "operation": "area_fee",
+    "inputs": {
+      "as_of": "2026-12-31",
+      "event_date": "2026-12-31",
+      "municipality": "Toronto",
+      "building_use": "house",
+      "line_id": "area_rate",
+      "rate": "-1",
+      "rate_unit": "CAD/m2",
+      "area": "50 m²",
+      "minimum_cad": "120",
+      "valid_from": "2027-01-01",
+      "valid_until": "2028-01-01",
+      "rounding": "half_up_cent",
+      "label": "synthetic",
+      "exceptions": false
+    },
+    "units": {},
+    "tolerance": 0,
+    "error": "invalid_inputs"
+  },
+  {
+    "operation": "area_fee",
+    "inputs": {
+      "as_of": "2026-12-31",
+      "event_date": "2026-12-31",
+      "municipality": "Toronto",
+      "building_use": "house",
+      "line_id": "area_rate",
+      "rate": "2",
+      "rate_unit": "CAD/m2",
+      "area": "50",
+      "minimum_cad": "120",
+      "valid_from": "2027-01-01",
+      "valid_until": "2028-01-01",
+      "rounding": "half_up_cent",
+      "label": "synthetic",
+      "exceptions": false
+    },
+    "units": {},
+    "tolerance": 0,
+    "error": "invalid_inputs"
+  },
+  {
+    "operation": "area_fee",
+    "inputs": {
+      "as_of": "2026-12-31",
+      "event_date": "2026-12-31",
+      "municipality": "Toronto",
+      "building_use": "house",
+      "line_id": "area_rate",
+      "rate": "2",
+      "area": "50 m²",
+      "minimum_cad": "120",
+      "valid_from": "2027-01-01",
+      "valid_until": "2028-01-01",
+      "rounding": "half_up_cent",
+      "label": "synthetic",
+      "exceptions": false
+    },
+    "units": {},
+    "tolerance": 0,
+    "error": "invalid_inputs"
+  },
+  {
+    "operation": "area_fee",
+    "inputs": {
+      "as_of": "2026-12-31",
+      "event_date": "2026-12-31",
+      "municipality": "Toronto",
+      "building_use": "house",
+      "line_id": "area_rate",
+      "rate": "2",
+      "rate_unit": "CAD/m2",
+      "area": "50 m",
+      "minimum_cad": "120",
+      "valid_from": "2027-01-01",
+      "valid_until": "2028-01-01",
+      "rounding": "half_up_cent",
+      "label": "synthetic",
+      "exceptions": false
+    },
+    "units": {},
+    "tolerance": 0,
+    "error": "dimension_mismatch"
+  }
+]

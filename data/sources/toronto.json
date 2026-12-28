@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "version": "2026-12-28.1",
+  "sources": {
+    "toronto-house": {
+      "authority": "City of Toronto",
+      "jurisdiction": "Toronto",
+      "building_use": "house",
+      "scope": "Residential interior work and plumbing",
+      "url": "https://www.toronto.ca/services-payments/building-construction/building-permit/before-you-apply-for-a-building-permit/building-permit-application-guides/renovation-and-new-house-guides/interior-alterations/",
+      "edition": "Small residential alteration guide",
+      "amendment": null,
+      "published_on": null,
+      "consolidated_on": null,
+      "effective_from": null,
+      "effective_until": null,
+      "checked_on": "2026-12-28",
+      "check_until": "2026-12-29",
+      "accessible": true,
+      "owner": null,
+      "review": null,
+      "rights_id": "toronto-guidance",
+      "dependent_outputs": [
+        "route_project"
+      ]
+    },
+    "toronto-commercial": {
+      "authority": "City of Toronto",
+      "jurisdiction": "Toronto",
+      "building_use": "commercial",
+      "scope": "Commercial interior work",
+      "url": "https://www.toronto.ca/services-payments/building-construction/building-permit/before-you-apply-for-a-building-permit/building-permit-application-guides/guides-for-other-buildings/interior-alterations-non-residential/",
+      "edition": "Non-residential alteration guide",
+      "amendment": null,
+      "published_on": null,
+      "consolidated_on": null,
+      "effective_from": null,
+      "effective_until": null,
+      "checked_on": "2026-12-28",
+      "check_until": "2026-12-29",
+      "accessible": true,
+      "owner": null,
+      "review": null,
+      "rights_id": "toronto-guidance",
+      "dependent_outputs": [
+        "route_project"
+      ]
+    },
+    "toronto-fees": {
+      "authority": "City of Toronto",
+      "jurisdiction": "Toronto",
+      "building_use": "Unassessed",
+      "scope": "Fee schedule questions",
+      "url": "https://www.toronto.ca/services-payments/building-construction/building-permit/before-you-apply-for-a-building-permit/building-permit-fees/",
+      "edition": "Building permit fee page",
+      "amendment": null,
+      "published_on": null,
+      "consolidated_on": null,
+      "effective_from": null,
+      "effective_until": null,
+      "checked_on": "2026-12-28",
+      "check_until": "2026-12-29",
+      "accessible": true,
+      "owner": null,
+      "review": null,
+      "rights_id": "toronto-guidance",
+      "dependent_outputs": [
+        "area_fee"
+      ]
+    },
+    "toronto-contact": {
+      "authority": "City of Toronto",
+      "jurisdiction": "Toronto",
+      "building_use": "Unassessed",
+      "scope": "Contacts, zoning and inspections",
+      "url": "https://www.toronto.ca/services-payments/building-construction/building-permit/forms-documents-additional-resources/toronto-building-contact-us/",
+      "edition": "Toronto Building inquiries",
+      "amendment": null,
+      "published_on": null,
+      "consolidated_on": null,
+      "effective_from": null,
+      "effective_until": null,
+      "checked_on": "2026-12-28",
+      "check_until": "2026-12-29",
+      "accessible": true,
+      "owner": null,
+      "review": null,
+      "rights_id": "toronto-guidance",
+      "dependent_outputs": [
+        "route_project"
+      ]
+    }
+  }
+}

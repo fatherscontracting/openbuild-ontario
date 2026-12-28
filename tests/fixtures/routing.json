@@ -1,0 +1,334 @@
+[
+  {
+    "operation": "route_project",
+    "inputs": {
+      "as_of": "2026-12-28",
+      "event_date": "2026-12-31",
+      "municipality": "Toronto",
+      "building_use": "house",
+      "scope": [
+        "bathroom",
+        "electrical"
+      ]
+    },
+    "units": {},
+    "tolerance": 0,
+    "expected": {
+      "as_of": "2026-12-28",
+      "event_date": "2026-12-31",
+      "questions": [
+        "Will any bathroom fixtures, drains or wiring move?",
+        "Which wiring changes, notification dates and inspections should ESA confirm separately?",
+        "Which city contact can confirm zoning, current forms and inspections?",
+        "Is there a reverse-sloping driveway or a drainage change?",
+        "Will the use change or floor area increase?"
+      ],
+      "sources": {
+        "toronto-contact": {
+          "authority": "City of Toronto",
+          "edition": "Toronto Building inquiries",
+          "url": "https://www.toronto.ca/services-payments/building-construction/building-permit/forms-documents-additional-resources/toronto-building-contact-us/",
+          "checked_on": "2026-12-28",
+          "status": "unknown",
+          "gaps": [
+            "When did this version take effect?",
+            "Where is the signed independent review of this snapshot?",
+            "Who maintains this reference?",
+            "Which building use is in scope?"
+          ],
+          "version": "2026-12-28.1"
+        },
+        "toronto-house": {
+          "authority": "City of Toronto",
+          "edition": "Small residential alteration guide",
+          "url": "https://www.toronto.ca/services-payments/building-construction/building-permit/before-you-apply-for-a-building-permit/building-permit-application-guides/renovation-and-new-house-guides/interior-alterations/",
+          "checked_on": "2026-12-28",
+          "status": "unknown",
+          "gaps": [
+            "When did this version take effect?",
+            "Where is the signed independent review of this snapshot?",
+            "Who maintains this reference?"
+          ],
+          "version": "2026-12-28.1"
+        },
+        "building-adoption": {
+          "authority": "Ontario",
+          "edition": "NBC 2020 first printing with Ontario amendments dated 2026-10-01",
+          "url": "https://www.ontario.ca/laws/regulation/240163",
+          "checked_on": "2026-12-28",
+          "status": "conflicting",
+          "gaps": [
+            "Which amendment coverage has Ontario confirmed?",
+            "Where is the signed independent review of this snapshot?",
+            "Who maintains this reference?",
+            "Which building use is in scope?"
+          ],
+          "version": "2026-12-28.1"
+        },
+        "esa-notification": {
+          "authority": "Electrical Safety Authority",
+          "edition": "Resources for Municipalities",
+          "url": "https://esasafe.com/municipal-resources/",
+          "checked_on": "2026-12-28",
+          "status": "unknown",
+          "gaps": [
+            "When did this version take effect?",
+            "Where is the signed independent review of this snapshot?",
+            "Who maintains this reference?",
+            "Which building use is in scope?"
+          ],
+          "version": "2026-12-28.1"
+        }
+      }
+    }
+  },
+  {
+    "operation": "route_project",
+    "inputs": {
+      "as_of": "2026-12-28",
+      "event_date": "2026-12-31",
+      "municipality": "Toronto",
+      "building_use": "commercial",
+      "scope": [
+        "alteration",
+        "change_use"
+      ]
+    },
+    "units": {},
+    "tolerance": 0,
+    "expected": {
+      "as_of": "2026-12-28",
+      "event_date": "2026-12-31",
+      "questions": [
+        "Which rooms, walls and services will change?",
+        "What are the existing and proposed uses of each space?",
+        "Which city contact can confirm zoning, current forms and inspections?",
+        "Will the floor area increase?"
+      ],
+      "sources": {
+        "toronto-contact": {
+          "authority": "City of Toronto",
+          "edition": "Toronto Building inquiries",
+          "url": "https://www.toronto.ca/services-payments/building-construction/building-permit/forms-documents-additional-resources/toronto-building-contact-us/",
+          "checked_on": "2026-12-28",
+          "status": "unknown",
+          "gaps": [
+            "When did this version take effect?",
+            "Where is the signed independent review of this snapshot?",
+            "Who maintains this reference?",
+            "Which building use is in scope?"
+          ],
+          "version": "2026-12-28.1"
+        },
+        "toronto-commercial": {
+          "authority": "City of Toronto",
+          "edition": "Non-residential alteration guide",
+          "url": "https://www.toronto.ca/services-payments/building-construction/building-permit/before-you-apply-for-a-building-permit/building-permit-application-guides/guides-for-other-buildings/interior-alterations-non-residential/",
+          "checked_on": "2026-12-28",
+          "status": "unknown",
+          "gaps": [
+            "When did this version take effect?",
+            "Where is the signed independent review of this snapshot?",
+            "Who maintains this reference?"
+          ],
+          "version": "2026-12-28.1"
+        },
+        "building-adoption": {
+          "authority": "Ontario",
+          "edition": "NBC 2020 first printing with Ontario amendments dated 2026-10-01",
+          "url": "https://www.ontario.ca/laws/regulation/240163",
+          "checked_on": "2026-12-28",
+          "status": "conflicting",
+          "gaps": [
+            "Which amendment coverage has Ontario confirmed?",
+            "Where is the signed independent review of this snapshot?",
+            "Who maintains this reference?",
+            "Which building use is in scope?"
+          ],
+          "version": "2026-12-28.1"
+        }
+      }
+    }
+  },
+  {
+    "operation": "route_project",
+    "inputs": {
+      "as_of": "2026-12-28",
+      "event_date": "2026-12-31",
+      "municipality": "Mississauga",
+      "building_use": "house",
+      "scope": [
+        "move_fixture",
+        "drainage"
+      ]
+    },
+    "units": {},
+    "tolerance": 0,
+    "expected": {
+      "as_of": "2026-12-28",
+      "event_date": "2026-12-31",
+      "questions": [
+        "Where will the fixture move and how will its connections change?",
+        "Which drains or service connections will change?",
+        "Which city contact can confirm zoning, current forms and inspections?",
+        "Will the use change or floor area increase?"
+      ],
+      "sources": {
+        "mississauga-projects": {
+          "authority": "City of Mississauga",
+          "edition": "Permit requirements directory",
+          "url": "https://www.mississauga.ca/services-and-programs/building-and-renovating/building-permits/when-a-building-permit-is-required/",
+          "checked_on": "2026-12-28",
+          "status": "unknown",
+          "gaps": [
+            "When did this version take effect?",
+            "Where is the signed independent review of this snapshot?",
+            "Who maintains this reference?",
+            "Which building use is in scope?"
+          ],
+          "version": "2026-12-28.1"
+        },
+        "mississauga-permits": {
+          "authority": "City of Mississauga",
+          "edition": "Building permit services",
+          "url": "https://www.mississauga.ca/services-and-programs/building-and-renovating/building-permits/",
+          "checked_on": "2026-12-28",
+          "status": "unknown",
+          "gaps": [
+            "When did this version take effect?",
+            "Where is the signed independent review of this snapshot?",
+            "Who maintains this reference?",
+            "Which building use is in scope?"
+          ],
+          "version": "2026-12-28.1"
+        },
+        "building-adoption": {
+          "authority": "Ontario",
+          "edition": "NBC 2020 first printing with Ontario amendments dated 2026-10-01",
+          "url": "https://www.ontario.ca/laws/regulation/240163",
+          "checked_on": "2026-12-28",
+          "status": "conflicting",
+          "gaps": [
+            "Which amendment coverage has Ontario confirmed?",
+            "Where is the signed independent review of this snapshot?",
+            "Who maintains this reference?",
+            "Which building use is in scope?"
+          ],
+          "version": "2026-12-28.1"
+        }
+      }
+    }
+  },
+  {
+    "operation": "route_project",
+    "inputs": {
+      "as_of": "2026-12-28",
+      "event_date": "2026-12-31",
+      "municipality": "Mississauga",
+      "building_use": "house",
+      "scope": [
+        "replace_fixture"
+      ]
+    },
+    "units": {},
+    "tolerance": 0,
+    "expected": {
+      "as_of": "2026-12-28",
+      "event_date": "2026-12-31",
+      "questions": [
+        "Will the replacement stay in place with unchanged connections?",
+        "Which city contact can confirm zoning, current forms and inspections?",
+        "Will the use change or floor area increase?"
+      ],
+      "sources": {
+        "mississauga-projects": {
+          "authority": "City of Mississauga",
+          "edition": "Permit requirements directory",
+          "url": "https://www.mississauga.ca/services-and-programs/building-and-renovating/building-permits/when-a-building-permit-is-required/",
+          "checked_on": "2026-12-28",
+          "status": "unknown",
+          "gaps": [
+            "When did this version take effect?",
+            "Where is the signed independent review of this snapshot?",
+            "Who maintains this reference?",
+            "Which building use is in scope?"
+          ],
+          "version": "2026-12-28.1"
+        },
+        "mississauga-permits": {
+          "authority": "City of Mississauga",
+          "edition": "Building permit services",
+          "url": "https://www.mississauga.ca/services-and-programs/building-and-renovating/building-permits/",
+          "checked_on": "2026-12-28",
+          "status": "unknown",
+          "gaps": [
+            "When did this version take effect?",
+            "Where is the signed independent review of this snapshot?",
+            "Who maintains this reference?",
+            "Which building use is in scope?"
+          ],
+          "version": "2026-12-28.1"
+        },
+        "building-adoption": {
+          "authority": "Ontario",
+          "edition": "NBC 2020 first printing with Ontario amendments dated 2026-10-01",
+          "url": "https://www.ontario.ca/laws/regulation/240163",
+          "checked_on": "2026-12-28",
+          "status": "conflicting",
+          "gaps": [
+            "Which amendment coverage has Ontario confirmed?",
+            "Where is the signed independent review of this snapshot?",
+            "Who maintains this reference?",
+            "Which building use is in scope?"
+          ],
+          "version": "2026-12-28.1"
+        }
+      }
+    }
+  },
+  {
+    "operation": "route_project",
+    "inputs": {
+      "as_of": "2026-12-28",
+      "municipality": "Other"
+    },
+    "units": {},
+    "tolerance": 0,
+    "expected": {
+      "as_of": "2026-12-28",
+      "event_date": null,
+      "questions": [
+        "Which municipality governs this site?",
+        "Is this a small house, a commercial space or another use?",
+        "What is the event date?",
+        "What work is planned, including plumbing and electrical changes?"
+      ],
+      "sources": {}
+    }
+  },
+  {
+    "operation": "route_project",
+    "inputs": {
+      "as_of": "2026-12-28",
+      "event_date": "2026-12-31",
+      "municipality": "Toronto",
+      "building_use": "house",
+      "scope": "plumbing"
+    },
+    "units": {},
+    "tolerance": 0,
+    "error": "invalid_inputs"
+  },
+  {
+    "operation": "route_project",
+    "inputs": {
+      "as_of": "2026-12-28",
+      "event_date": "2026-02-29",
+      "municipality": "Toronto",
+      "building_use": "house"
+    },
+    "units": {},
+    "tolerance": 0,
+    "error": "invalid_inputs"
+  }
+]

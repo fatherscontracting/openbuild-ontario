@@ -53,7 +53,7 @@ def _text(value):
     return isinstance(value, str) and bool(value.strip())
 
 
-def _validate_rights(rights):
+def _validate_rights(rights, inventory):
     """Require a complete decision and evidence for each publisher we link."""
     _date(rights["checked_on"])
     decisions = ("link", "hold", "conditional")
@@ -64,7 +64,7 @@ def _validate_rights(rights):
               "accountable_role", "requires", "fallback")
     actions = ("link", "quotation", "adaptation", "tables", "indexing",
                "redistribution", "commercial")
-    for rights_id in set(_RIGHTS.values()):
+    for rights_id in set(inventory.values()):
         rule = rights["sources"][rights_id]
         if not all(_text(rule[field]) for field in fields):
             raise ValueError
@@ -77,10 +77,10 @@ def _validate_rights(rights):
             raise ValueError
 
 
-def _validate(source_id, item, rights):
+def _validate(rights_id, item, rights):
     if not isinstance(item, dict) or item.keys() != _FIELDS:
         raise ValueError
-    if item["rights_id"] != _RIGHTS[source_id]:
+    if item["rights_id"] != rights_id:
         raise ValueError
     for key in ("authority", "building_use", "scope", "edition", "url"):
         if not _text(item[key]):
@@ -112,7 +112,7 @@ def _validate(source_id, item, rights):
         raise ValueError
 
 
-def _assess(item, version, as_of, event, conflict, rights_checked_on):
+def _assess(item, version, as_of, event, conflict, rights_checked_on, jurisdiction):
     """Evaluate reference freshness only. Keep every independent gap visible."""
     gaps = []
     status = None
@@ -131,7 +131,7 @@ def _assess(item, version, as_of, event, conflict, rights_checked_on):
         gap("future", "Which rights had been checked by the evaluation date?")
     if not item["accessible"]:
         gap("unknown", "Can the authority confirm the inaccessible source?")
-    if item["jurisdiction"] != "Ontario":
+    if item["jurisdiction"] != jurisdiction:
         gap("unknown", "Which jurisdiction applies?")
     if conflict:
         gap("conflicting", "Which amendment coverage has Ontario confirmed?")
@@ -158,27 +158,49 @@ def _assess(item, version, as_of, event, conflict, rights_checked_on):
     return {"status": status or "verified", "gaps": gaps}
 
 
-def _report(snapshot, rights, as_of, event, source_id):
+class IncompatibleSnapshot(ValueError):
+    """An installed resource needs a different reader."""
+
+
+SNAPSHOT_ERRORS = (OSError, KeyError, TypeError, ValueError, RecursionError)
+
+
+def _report(jurisdiction, inventory, as_of, event, source_id=None):
+    snapshot = _read(f"sources/{jurisdiction.lower()}.json")
+    rights = _read("rights.json")
+    for data in (snapshot, rights):
+        if type(data["schema_version"]) is not int or data["schema_version"] != 1:
+            raise IncompatibleSnapshot
     version = snapshot["version"]
     sources = snapshot["sources"]
     if (snapshot.keys() != {"schema_version", "version", "sources"} or not _text(version)
-            or not isinstance(sources, dict) or sources.keys() != _RIGHTS.keys()):
+            or not isinstance(sources, dict) or sources.keys() != inventory.keys()):
         raise ValueError
-    _validate_rights(rights)
+    _validate_rights(rights, inventory)
     for key, item in sources.items():
-        _validate(key, item, rights["sources"])
+        _validate(inventory[key], item, rights["sources"])
+        if jurisdiction != "Ontario" and (
+            item["jurisdiction"] != jurisdiction
+            or item["authority"] != rights["sources"][inventory[key]]["publisher"]
+        ):
+            raise ValueError
 
-    amendments = {sources[key]["amendment"] for key in _BUILDING}
-    conflict = len(amendments) != 1 or None in amendments
+    conflict = False
+    if jurisdiction == "Ontario":
+        amendments = {sources[key]["amendment"] for key in _BUILDING}
+        conflict = len(amendments) != 1 or None in amendments
 
     records = {}
     for key, item in sources.items():
         if source_id is not None and source_id != key:
             continue
         record = _assess(item, version, as_of, event, key in _BUILDING and conflict,
-                         rights["checked_on"])
+                         rights["checked_on"], jurisdiction)
         for field in ("authority", "scope", "url", "edition", "amendment", "checked_on"):
             record[field] = item[field]
+        if jurisdiction != "Ontario":
+            record["building_use"] = item["building_use"]
+            record["dependent_outputs"] = item["dependent_outputs"]
         if key == "building-transition":
             record["gaps"].append(
                 "Can Ontario confirm 332/12 given permit, design, application and start dates?"
@@ -207,14 +229,11 @@ def snapshot_status(operation: str, inputs: dict[str, object]) -> Envelope:
                        "Supply as_of, optional event_date (YYYY-MM-DD) and optional source_id.")
 
     try:
-        snapshot = _read("sources/ontario.json")
-        rights = _read("rights.json")
-        for data in (snapshot, rights):
-            if type(data["schema_version"]) is not int or data["schema_version"] != 1:
-                return failure(operation, "incompatible_snapshot",
-                               "Unsupported reference or rights schema. Expected version 1.")
-        result = _report(snapshot, rights, as_of, event, source_id)
-    except (OSError, KeyError, TypeError, ValueError, RecursionError):
+        result = _report("Ontario", _RIGHTS, as_of, event, source_id)
+    except IncompatibleSnapshot:
+        return failure(operation, "incompatible_snapshot",
+                       "Unsupported reference or rights schema. Expected version 1.")
+    except SNAPSHOT_ERRORS:
         return failure(operation, "invalid_snapshot",
                        "Missing, invalid or unauthorized reference data.")
 

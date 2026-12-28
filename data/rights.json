@@ -226,11 +226,12 @@
     },
     "toronto-guidance": {
       "publisher": "City of Toronto",
-      "edition": "Residential and non-residential interior alteration guides and permit fee page at check date",
+      "edition": "Interior alteration guides, building contacts and permit fee page at check date",
       "urls": [
         "https://www.toronto.ca/services-payments/building-construction/building-permit/before-you-apply-for-a-building-permit/building-permit-application-guides/renovation-and-new-house-guides/interior-alterations/",
         "https://www.toronto.ca/services-payments/building-construction/building-permit/before-you-apply-for-a-building-permit/building-permit-application-guides/guides-for-other-buildings/interior-alterations-non-residential/",
         "https://www.toronto.ca/services-payments/building-construction/building-permit/before-you-apply-for-a-building-permit/building-permit-fees/",
+        "https://www.toronto.ca/services-payments/building-construction/building-permit/forms-documents-additional-resources/toronto-building-contact-us/",
         "https://www.toronto.ca/home/copyright-information/"
       ],
       "intended_use": "Route permit and fee research",
@@ -251,12 +252,13 @@
     },
     "mississauga-guidance": {
       "publisher": "City of Mississauga",
-      "edition": "Permit requirement page at check date",
+      "edition": "Building permit directory and permit requirement page at check date",
       "urls": [
         "https://www.mississauga.ca/services-and-programs/building-and-renovating/building-permits/when-a-building-permit-is-required/",
+        "https://www.mississauga.ca/services-and-programs/building-and-renovating/building-permits/",
         "https://www.mississauga.ca/home/privacy-and-terms/"
       ],
-      "intended_use": "Route fixture relocation questions",
+      "intended_use": "Route project, fixture, drainage, form and inspection questions",
       "uses": {
         "link": "link",
         "quotation": "hold",

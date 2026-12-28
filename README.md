@@ -1,7 +1,8 @@
 # OpenBuild Ontario
 
 An offline Python library and command line for construction measurements,
-concrete volumes, finish quantities, costs, quote comparisons and Ontario reference status.
+concrete volumes, finish quantities, costs, quote comparisons, Ontario reference
+status and [municipal questions and fee arithmetic](docs/fees.md).
 
 ## Try it locally
 
@@ -300,12 +301,14 @@ The [schema](data/source.schema.json) has its own compatibility number.
 Bump the snapshot `version` on edits. Preserve historical cases separately
 in tests. The source key identifies a record and `rights_id` selects the
 [link decision](data/rights.json). Keep the ID allowlist in
-`references.py` synchronized. Follow the [review checklist](docs/contributing.md).
+`references.py` and the separate city inventories in `routing.py` synchronized.
+Follow the [review checklist](docs/contributing.md).
 A review must identify signed evidence covering that record and exact
 version. Software cannot authenticate a signature or grant release clearance.
 No real owner or review is recorded. A missing or unauthorized bundle gives
 `invalid_snapshot`, an unsupported schema gives `incompatible_snapshot`.
-Calculations do not read this data.
+The [fee check](docs/fees.md) uses the Toronto snapshot for evidence only.
+Ordinary arithmetic remains independent.
 
 On 2026-12-28 we checked the linked pages by content. [Adoption and
 transition](https://www.ontario.ca/laws/regulation/240163), the
@@ -322,8 +325,8 @@ and the [CSA listing](https://store.csastandards.org/store/product/CSA%20C22.1%2
 Edition and locator checks establish neither project applicability nor
 rights to any technical content.
 
-Build from a checkout with symlink support. The three file links under
-`src/openbuild_ontario/data/` select the snapshot, schema and rights
+Build from a checkout with symlink support. The five file links under
+`src/openbuild_ontario/data/` select the three snapshots, schema and rights
 matrix for uv_build. Check the resulting wheel for ordinary files
 matching those originals. Keep test and regulated refusal fixtures out.
 

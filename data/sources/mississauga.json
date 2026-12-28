@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "version": "2026-12-28.1",
+  "sources": {
+    "mississauga-projects": {
+      "authority": "City of Mississauga",
+      "jurisdiction": "Mississauga",
+      "building_use": "Unassessed",
+      "scope": "Project types, fixtures, drainage, zoning and contacts",
+      "url": "https://www.mississauga.ca/services-and-programs/building-and-renovating/building-permits/when-a-building-permit-is-required/",
+      "edition": "Permit requirements directory",
+      "amendment": null,
+      "published_on": null,
+      "consolidated_on": null,
+      "effective_from": null,
+      "effective_until": null,
+      "checked_on": "2026-12-28",
+      "check_until": "2026-12-29",
+      "accessible": true,
+      "owner": null,
+      "review": null,
+      "rights_id": "mississauga-guidance",
+      "dependent_outputs": [
+        "route_project"
+      ]
+    },
+    "mississauga-permits": {
+      "authority": "City of Mississauga",
+      "jurisdiction": "Mississauga",
+      "building_use": "Unassessed",
+      "scope": "Forms and inspections",
+      "url": "https://www.mississauga.ca/services-and-programs/building-and-renovating/building-permits/",
+      "edition": "Building permit services",
+      "amendment": null,
+      "published_on": null,
+      "consolidated_on": null,
+      "effective_from": null,
+      "effective_until": null,
+      "checked_on": "2026-12-28",
+      "check_until": "2026-12-29",
+      "accessible": true,
+      "owner": null,
+      "review": null,
+      "rights_id": "mississauga-guidance",
+      "dependent_outputs": [
+        "route_project"
+      ]
+    }
+  }
+}

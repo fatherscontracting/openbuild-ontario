@@ -67,9 +67,33 @@ def _print_snapshot(result) -> None:
             print(f"  {question}")
 
 
+def _print_project(result) -> None:
+    print(f"As of {result['as_of']} | event {result['event_date'] or 'unknown'}")
+    if "generic_amount" in result:
+        print(f"{result['label']} arithmetic: {result['generic_amount']} CAD")
+        print(f"Event in supplied interval: {result['in_interval']}")
+        print(f"Schedule eligible: {result['schedule_eligible']} | City estimate withheld")
+        print("Excludes " + ", ".join(result["exclusions"]))
+    for question in result["questions"]:
+        print(question)
+    gaps = {}
+    for key, item in result["sources"].items():
+        print(f"{key}: {item['status']} | {item['authority']} | {item['edition']}")
+        print(f"Checked {item['checked_on']} | {item['url']}")
+        for question in item["gaps"]:
+            gaps.setdefault(question, []).append(key)
+    for question, keys in gaps.items():
+        group = "All sources" if len(keys) == len(result["sources"]) else ", ".join(keys)
+        print(f"{group}: {question}")
+
+
 def _print_result(envelope: Envelope) -> None:
     result = envelope["result"]
     assert result is not None
+    if envelope["operation"] in ("route_project", "area_fee"):
+        print(envelope["assumptions"][0])
+        _print_project(result)
+        return
     if envelope["operation"] == "snapshot_status":
         print(envelope["assumptions"][0])
         _print_snapshot(result)

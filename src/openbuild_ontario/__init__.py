@@ -7,9 +7,11 @@ from importlib.metadata import version
 
 from .concrete import concrete
 from .estimating import estimating
+from .fees import area_fee
 from .finishes import finishes
 from .references import snapshot_status
 from .results import Envelope, encode, failure
+from .routing import route_project
 from .units import convert
 
 __version__ = version("openbuild-ontario")
@@ -57,6 +59,8 @@ _OPERATIONS = {
     "markup_margin": Operation(estimating),
     "compare_quotes": Operation(estimating),
     "snapshot_status": Operation(snapshot_status),
+    "route_project": Operation(route_project),
+    "area_fee": Operation(area_fee),
 }
 
 
