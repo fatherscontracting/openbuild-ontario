@@ -112,6 +112,7 @@ git push origin <base> <branch>
 ```
 
 7. Comment with shipped summary, verification evidence, reviewer outcome, and merge SHA; close as completed. Close multi-phase trackers only at the final deliverable.
+8. Before ending the cycle, follow any repository or issue instructions for a successor readiness check. Run `issue check <id>` and report the result without starting another implementation.
 
 If merge, push, or tracker access is unavailable, leave the topic branch committed, issue open, and report exact remaining commands. Incomplete work, review, validation, or operator verification also keeps the issue open; comment with the precise reason.
 
