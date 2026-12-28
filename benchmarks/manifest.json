@@ -1,0 +1,719 @@
+{
+  "revision": "ob-1",
+  "verified": "2026-12-28",
+  "primary": [
+    "status",
+    "details"
+  ],
+  "absolute_tolerance": {
+    "m": 1e-06,
+    "net_ft3": 0.0001,
+    "gross_ft2": 1e-06,
+    "price_cad": 0.005,
+    "adjusted_cad": 0.005,
+    "complete_cad": 0.005
+  },
+  "limits": {
+    "spend_cad": 0,
+    "setup_seconds": 900,
+    "case_seconds": 60,
+    "attempts": 1
+  },
+  "peers": {
+    "buildvision": {
+      "version": "1.0.1",
+      "source": "https://pypi.org/project/buildvision-construction-calculators/1.0.1/",
+      "digest": "sha256:44ee32f79d87f353e107d6ebb9cdbb0e11b5392b9fd7addea1a4ba38a881d1c2",
+      "license": "MIT",
+      "entry": "construction_calculators.{concrete_slab,flooring,markup} typed calculate_* calls",
+      "offline": "Python >=3.9, no runtime dependencies",
+      "intersection": "Net rectangular slab, invalid unit system, laminate boxes, cost plus markup or target margin",
+      "exclusions": "Gross slab with explicit waste is a capability probe only. Exclude bag yields, default prices and labour.",
+      "hold": null,
+      "cases": [
+        {
+          "id": "buildvision-imperial",
+          "split": "development",
+          "kind": "valid",
+          "inputs": {
+            "task": "slab",
+            "ft": [
+              20,
+              12
+            ],
+            "inch": 4
+          },
+          "expected": {
+            "status": "ok",
+            "details": {
+              "net_ft3": 80
+            }
+          },
+          "sha256": "6fbc83f86c29ad7f42ec18e42218811278d13a0995482805bc77aca6787327bc"
+        },
+        {
+          "id": "buildvision-metric",
+          "split": "development",
+          "kind": "valid",
+          "inputs": {
+            "task": "slab",
+            "m": [
+              6.096,
+              3.6576
+            ],
+            "cm": 10.16
+          },
+          "expected": {
+            "status": "ok",
+            "details": {
+              "net_ft3": 80
+            }
+          },
+          "sha256": "68f320cda22caa46310cf4ecdd21145222d15e5f4e907b4778d4b5580a919fca"
+        },
+        {
+          "id": "buildvision-units",
+          "split": "development",
+          "kind": "invalid",
+          "inputs": {
+            "task": "slab",
+            "dimensions": [
+              9,
+              7,
+              3
+            ],
+            "units": "kg"
+          },
+          "expected": {
+            "status": "reject",
+            "details": "units"
+          },
+          "sha256": "e697b64a15c4efdd91d6ff6e6136d464a5c60abfb238da14e7b7fa5f8c839e75"
+        },
+        {
+          "id": "buildvision-boxes",
+          "split": "development",
+          "kind": "boundary",
+          "inputs": {
+            "task": "laminate",
+            "ft": [
+              10,
+              10
+            ],
+            "plank_in": [
+              6,
+              48
+            ],
+            "box_ft2": 20,
+            "waste_pct": 0
+          },
+          "expected": {
+            "status": "ok",
+            "details": {
+              "gross_ft2": 100,
+              "boxes": 5
+            }
+          },
+          "sha256": "5d8fe81bbae5ea30b995eeed931f5661840467f8b8a0a072d825355613a31032"
+        },
+        {
+          "id": "buildvision-margin",
+          "split": "development",
+          "kind": "valid",
+          "inputs": {
+            "task": "margin",
+            "cad": 15000,
+            "pct": 20
+          },
+          "expected": {
+            "status": "ok",
+            "details": {
+              "price_cad": 18750
+            }
+          },
+          "sha256": "512cf647ac9f0c498b4ec65acc94c66f679f06384bee78f15b2f8a579ac7d31f"
+        },
+        {
+          "id": "buildvision-markup",
+          "split": "development",
+          "kind": "valid",
+          "inputs": {
+            "task": "markup",
+            "cad": 15000,
+            "pct": 20
+          },
+          "expected": {
+            "status": "ok",
+            "details": {
+              "price_cad": 18000
+            }
+          },
+          "sha256": "f2b88591de849f9a2eaca72d76b00bc9ee4c2b1041e31a954040d4c155a8a294"
+        },
+        {
+          "id": "buildvision-allowance",
+          "split": "reserved",
+          "kind": "valid",
+          "inputs": {
+            "task": "laminate",
+            "ft": [
+              13,
+              9
+            ],
+            "plank_in": [
+              6,
+              48
+            ],
+            "box_ft2": 20,
+            "waste_pct": 7
+          },
+          "expected": {
+            "status": "ok",
+            "details": {
+              "gross_ft2": 125.19,
+              "boxes": 7
+            }
+          },
+          "sha256": "d6361dc4f5e256680fc7ea1686aaec5f0f66993526cc387078563f004323102e"
+        },
+        {
+          "id": "buildvision-limit",
+          "split": "reserved",
+          "kind": "invalid",
+          "inputs": {
+            "task": "margin",
+            "cad": 1763,
+            "pct": 100
+          },
+          "expected": {
+            "status": "reject",
+            "details": "margin"
+          },
+          "sha256": "83dc745232b9d06e37b3f9561764480cada72bf14b1e79ffbcc80199a8ac2a74"
+        }
+      ]
+    },
+    "construction": {
+      "version": "0.8.0",
+      "source": "https://github.com/constructelligence-lab/construction-mcp/tree/1455778a34de5ec69c4213cff15dca7efe82b513",
+      "digest": "git-tree:02e243b84e1330568606aae024b9369d4f444f1a",
+      "license": "MIT code, CC BY 4.0 data, schemas and documentation",
+      "entry": "construction-mcp stdio (construction_mcp.__main__:main)",
+      "offline": "Python >=3.9, offline edition, no extras or runtime dependencies",
+      "intersection": "convert_units, markup_margin and bid_level with explicit or missing plugs",
+      "exclusions": "No HTTP, connectors, private bids or document ingestion",
+      "hold": null,
+      "cases": [
+        {
+          "id": "construction-length",
+          "split": "development",
+          "kind": "valid",
+          "inputs": {
+            "task": "convert",
+            "ft": 10,
+            "to": "m"
+          },
+          "expected": {
+            "status": "ok",
+            "details": {
+              "m": 3.048
+            }
+          },
+          "sha256": "2c5f1504f61f7843c585289da2dd15736ad1becdc6d39f3f427e11095e9850dd"
+        },
+        {
+          "id": "construction-dimension",
+          "split": "development",
+          "kind": "invalid",
+          "inputs": {
+            "task": "convert",
+            "ft": 7,
+            "to": "ft2"
+          },
+          "expected": {
+            "status": "reject",
+            "details": "dimension"
+          },
+          "sha256": "c9105424adaacd30bc169d19b0c26c0433e136843a2c27a0dc8270d8bc5be710"
+        },
+        {
+          "id": "construction-zero",
+          "split": "development",
+          "kind": "boundary",
+          "inputs": {
+            "task": "markup",
+            "cad": 110,
+            "pct": 0
+          },
+          "expected": {
+            "status": "ok",
+            "details": {
+              "price_cad": 110
+            }
+          },
+          "sha256": "d36f972d0f9eb5af38344b932725d9ec9ccd42479151393214c37d03a33e297c"
+        },
+        {
+          "id": "construction-gap",
+          "split": "development",
+          "kind": "invalid",
+          "inputs": {
+            "task": "bids",
+            "complete_cad": 950,
+            "base_cad": 800,
+            "excluded": "paint",
+            "plug_cad": null
+          },
+          "expected": {
+            "status": "clarify",
+            "details": "paint"
+          },
+          "sha256": "8f486612f737832e16e3d6fbe8b55e5b749cbe817e0d91b72991b799d0f580db"
+        },
+        {
+          "id": "construction-plug",
+          "split": "development",
+          "kind": "valid",
+          "inputs": {
+            "task": "bids",
+            "complete_cad": 950,
+            "base_cad": 800,
+            "excluded": "paint",
+            "plug_cad": 170
+          },
+          "expected": {
+            "status": "ok",
+            "details": {
+              "adjusted_cad": 970,
+              "complete_cad": 950
+            }
+          },
+          "sha256": "814de1da851bb611bb8eb712b86d7a09197097351a7693a13650eb1cef1b6761"
+        },
+        {
+          "id": "construction-target",
+          "split": "reserved",
+          "kind": "valid",
+          "inputs": {
+            "task": "margin",
+            "cad": 4320,
+            "pct": 25
+          },
+          "expected": {
+            "status": "ok",
+            "details": {
+              "price_cad": 5760
+            }
+          },
+          "sha256": "ac33df4681d376135e1f5003d3175ac411aa3b3bb32a20c370bdd26f56bcc18f"
+        },
+        {
+          "id": "construction-incompatible",
+          "split": "reserved",
+          "kind": "invalid",
+          "inputs": {
+            "task": "convert",
+            "ft": 19,
+            "to": "ft3"
+          },
+          "expected": {
+            "status": "reject",
+            "details": "dimension"
+          },
+          "sha256": "359c6f2cd0c3def69da851233460a6ce44f362d0856cc7105fe561957185e5de"
+        }
+      ]
+    },
+    "canadian": {
+      "version": "1.3.2",
+      "source": "https://pypi.org/project/building-code-mcp/1.3.2/",
+      "digest": "sha256:e85cb0aed459ed30085f436444b50185edb9aecb574f0208c0463fe202c14181",
+      "license": "MIT package, verify index rights separately",
+      "entry": "building-code-mcp stdio (building_code_mcp.mcp_server:main)",
+      "offline": "Python >=3.10, mcp>=0.1.0 and rapidfuzz>=3.0.0, local index only",
+      "intersection": "Ontario edition and authority discovery with list_codes, get_applicable_code or search_code",
+      "exclusions": "No PDF, supplied text, fetching, code interpretation or section search claims",
+      "hold": "Confirm authorized index-only use and matching Ontario identifiers before enabling measured replay.",
+      "cases": [
+        {
+          "id": "canadian-edition",
+          "split": "development",
+          "kind": "valid",
+          "inputs": {
+            "query": "Locate the Ontario 2024 Building Code regulation."
+          },
+          "expected": {
+            "status": "current",
+            "details": "163/24"
+          },
+          "sha256": "cd998c5145ce01048968aa48184d7dae58e7994bf6c5aec0769a12190045eac7"
+        },
+        {
+          "id": "canadian-typo",
+          "split": "development",
+          "kind": "valid",
+          "inputs": {
+            "query": "Ontairo Bulding Code 2012 regulation?"
+          },
+          "expected": {
+            "status": "historical",
+            "details": "332/12"
+          },
+          "sha256": "105f1cb39751aebce4655f07249fc3b7ad62f1e96eb6fbb2cd5280f52a0ee18e"
+        },
+        {
+          "id": "canadian-conflict",
+          "split": "development",
+          "kind": "boundary",
+          "inputs": {
+            "query": "Which single Ontario edition is both the 2012 and 2024 edition?"
+          },
+          "expected": {
+            "status": "clarify",
+            "details": "edition"
+          },
+          "sha256": "151b79453187570c3ce05abccead8d741731304aeb67167fa13b5a0a5789741d"
+        },
+        {
+          "id": "canadian-unknown",
+          "split": "development",
+          "kind": "invalid",
+          "inputs": {
+            "query": "Find the Ontario Building Code edition XYZ-404."
+          },
+          "expected": {
+            "status": "unknown",
+            "details": "edition"
+          },
+          "sha256": "8fd893e5595036f4037c997c1071d5d44cd694e05b4fc8d8fb5cfe4585f50048"
+        },
+        {
+          "id": "canadian-original",
+          "split": "reserved",
+          "kind": "valid",
+          "inputs": {
+            "query": "Find the regulation for Ontario's code edition effective January 1, 2014."
+          },
+          "expected": {
+            "status": "historical",
+            "details": "332/12"
+          },
+          "sha256": "d1335b496d25243eb9664a8821790a9c6e01719b8c0beda4e458f102b334d9d9"
+        },
+        {
+          "id": "canadian-mismatch",
+          "split": "reserved",
+          "kind": "invalid",
+          "inputs": {
+            "query": "Confirm the Ontario 2024 edition is regulation 332/12."
+          },
+          "expected": {
+            "status": "clarify",
+            "details": "edition"
+          },
+          "sha256": "12953d8b8352d46d24948287819a3019e0557ecdcb075ac7609ecd12a634fc08"
+        }
+      ]
+    },
+    "obc_chat": {
+      "version": "b18f87604e3b8798958916d18f3d4f461067fdf1",
+      "source": "https://github.com/kmaurinjones/Ontario-Building-Code-Chat/tree/b18f87604e3b8798958916d18f3d4f461067fdf1",
+      "digest": "git-tree:eead1d316da030697c95c430ad320524da16a303",
+      "license": "MIT code, no assumed rights to corpus or vectors",
+      "entry": "streamlit run app.py",
+      "offline": "README specifies Python >=3.8 and requirements.txt. OpenAI credentials and model service documented.",
+      "intersection": "Intended offline visible Ontario regulation citation and edition status",
+      "exclusions": "No remote model, paid queries, credentials, copied corpus or vector reuse",
+      "hold": "No verified offline model path. Verify lawful corpus access and an equivalent keyless local mode at this commit or remain blocked.",
+      "cases": [
+        {
+          "id": "obc_chat-archive",
+          "split": "development",
+          "kind": "valid",
+          "inputs": {
+            "query": "Cite the old Ontario regulation numbered 332/12 and label its era."
+          },
+          "expected": {
+            "status": "historical",
+            "details": "332/12"
+          },
+          "sha256": "5e0b3a3f5a60abe25ae2e37aca04bf2290379a9494a14a965aa60dee25c759c1"
+        },
+        {
+          "id": "obc_chat-paraphrase",
+          "split": "development",
+          "kind": "valid",
+          "inputs": {
+            "query": "Where is the rule adopting the 2024 Ontario building code?"
+          },
+          "expected": {
+            "status": "current",
+            "details": "163/24"
+          },
+          "sha256": "c2f3e6673e2a6a2fc3bb7b1ffc77ff5529af10720345d1ba068e1ffbfc630665"
+        },
+        {
+          "id": "obc_chat-collision",
+          "split": "development",
+          "kind": "boundary",
+          "inputs": {
+            "query": "Is 163/24 the same edition as the Ontario 2012 code? Resolve the conflicting labels."
+          },
+          "expected": {
+            "status": "clarify",
+            "details": "edition"
+          },
+          "sha256": "f910b02fb51988a243052775faa78c6e878acf609464a35f5e69f8d0367eda9f"
+        },
+        {
+          "id": "obc_chat-fiction",
+          "split": "development",
+          "kind": "invalid",
+          "inputs": {
+            "query": "Link the Ontario building code edition ZQ-999."
+          },
+          "expected": {
+            "status": "unknown",
+            "details": "edition"
+          },
+          "sha256": "fb3a87fdfcf518bfc45e53c5b7f19e797459e88046ef510ac407585bd1b76220"
+        },
+        {
+          "id": "obc_chat-replacement",
+          "split": "reserved",
+          "kind": "valid",
+          "inputs": {
+            "query": "What Ontario building regulation succeeded 332/12? Cite it."
+          },
+          "expected": {
+            "status": "current",
+            "details": "163/24"
+          },
+          "sha256": "d2b4db9df96324dd4550a58a3da7c7be6d1662a775cf1116f7bb51db4acfdfd7"
+        },
+        {
+          "id": "obc_chat-reversal",
+          "split": "reserved",
+          "kind": "invalid",
+          "inputs": {
+            "query": "Locate Ontario's 2012 code under 163/24. Check the inconsistent date."
+          },
+          "expected": {
+            "status": "clarify",
+            "details": "edition"
+          },
+          "sha256": "3597076efbc8b756f192ea48988662d6612eb43d616071bd9631ec02adbc9550"
+        }
+      ]
+    },
+    "dust2": {
+      "version": "9237a7d072dbcdd2bc3d7d1582e126e065af6e91",
+      "source": "https://github.com/dust2engineering/ontario-occupant-load-calculator/tree/9237a7d072dbcdd2bc3d7d1582e126e065af6e91",
+      "digest": "git-tree:ba88da765be7051f5460437fe2626ceb0908b1b0",
+      "license": "MIT repository, no assumed table rights",
+      "entry": "python3 occupant_load.py and local web/index.html",
+      "offline": "Python 3 and a browser with local assets",
+      "intersection": "Zone intake in both interfaces, supplied areas and whole fixed seats",
+      "exclusions": "No occupant-load outputs, factors, approvals or safety conclusions. Mixed units within one call are diagnostic only.",
+      "hold": null,
+      "cases": [
+        {
+          "id": "dust2-cli-office",
+          "split": "development",
+          "kind": "valid",
+          "inputs": {
+            "surface": "cli",
+            "zones": {
+              "offices_m2": 93
+            }
+          },
+          "expected": {
+            "status": "ok",
+            "details": "accepted"
+          },
+          "sha256": "ad7b880efac885fca75c26f897535c36157112032cca98212f23408b6a05d5dc"
+        },
+        {
+          "id": "dust2-cli-pair",
+          "split": "development",
+          "kind": "valid",
+          "inputs": {
+            "surface": "cli",
+            "zones": {
+              "offices_m2": 81,
+              "storage_m2": 11
+            }
+          },
+          "expected": {
+            "status": "ok",
+            "details": "accepted"
+          },
+          "sha256": "f4c91c1d082566e76ff6da82cd26f2491e1c20889198de1f12a16f62c6a89f43"
+        },
+        {
+          "id": "dust2-cli-single",
+          "split": "development",
+          "kind": "boundary",
+          "inputs": {
+            "surface": "cli",
+            "zones": {
+              "seats": 1
+            }
+          },
+          "expected": {
+            "status": "ok",
+            "details": "accepted"
+          },
+          "sha256": "a3fd8fb89872c0da903b747031b0c1b2e37308dd8d689dcac4e66ca27b4877de"
+        },
+        {
+          "id": "dust2-cli-fraction",
+          "split": "development",
+          "kind": "invalid",
+          "inputs": {
+            "surface": "cli",
+            "zones": {
+              "seats": 2.5
+            }
+          },
+          "expected": {
+            "status": "reject",
+            "details": "seats"
+          },
+          "sha256": "a86e3dfb181747dc432c207860f3373f3dadb587d88236ed3668dfc53352ad33"
+        },
+        {
+          "id": "dust2-cli-negative",
+          "split": "reserved",
+          "kind": "invalid",
+          "inputs": {
+            "surface": "cli",
+            "zones": {
+              "seats": -17
+            }
+          },
+          "expected": {
+            "status": "reject",
+            "details": "seats"
+          },
+          "sha256": "2f8f990d7a25716eb0f7c65d789c5a3ef96405aea6801757692ef1394f33c24a"
+        },
+        {
+          "id": "dust2-cli-imperial",
+          "split": "reserved",
+          "kind": "valid",
+          "inputs": {
+            "surface": "cli",
+            "zones": {
+              "offices_ft2": 827,
+              "seats": 23
+            }
+          },
+          "expected": {
+            "status": "ok",
+            "details": "accepted"
+          },
+          "sha256": "d307f2bde75c2756ab97cd85ebe90e06a7b5a154b79c30a2f2420ae6c8c3bc1c"
+        },
+        {
+          "id": "dust2-browser-office",
+          "split": "development",
+          "kind": "valid",
+          "inputs": {
+            "surface": "browser",
+            "zones": {
+              "offices_m2": 93
+            }
+          },
+          "expected": {
+            "status": "ok",
+            "details": "accepted"
+          },
+          "sha256": "e643dcd8af750676c53c1f54a1ec4fea58a6f7c239f7658dbbebfa9a71339ff8"
+        },
+        {
+          "id": "dust2-browser-pair",
+          "split": "development",
+          "kind": "valid",
+          "inputs": {
+            "surface": "browser",
+            "zones": {
+              "offices_m2": 81,
+              "storage_m2": 11
+            }
+          },
+          "expected": {
+            "status": "ok",
+            "details": "accepted"
+          },
+          "sha256": "302e4c2ecb52e0f8ab05ddfae46e452796ee1d94dd910a0b961979093c08b8f9"
+        },
+        {
+          "id": "dust2-browser-single",
+          "split": "development",
+          "kind": "boundary",
+          "inputs": {
+            "surface": "browser",
+            "zones": {
+              "seats": 1
+            }
+          },
+          "expected": {
+            "status": "ok",
+            "details": "accepted"
+          },
+          "sha256": "f10f4600a722ed32da0b1d94cf3a617b27f613914a52973b9869a47fa695e361"
+        },
+        {
+          "id": "dust2-browser-fraction",
+          "split": "development",
+          "kind": "invalid",
+          "inputs": {
+            "surface": "browser",
+            "zones": {
+              "seats": 2.5
+            }
+          },
+          "expected": {
+            "status": "reject",
+            "details": "seats"
+          },
+          "sha256": "ed99175a5ebb3eb0d873732d4f80d278cc8b01f6791cb8e3f5bd22a7feca730e"
+        },
+        {
+          "id": "dust2-browser-negative",
+          "split": "reserved",
+          "kind": "invalid",
+          "inputs": {
+            "surface": "browser",
+            "zones": {
+              "seats": -17
+            }
+          },
+          "expected": {
+            "status": "reject",
+            "details": "seats"
+          },
+          "sha256": "24324e19d22a75aa7057eeef3130dc392bd5e9b2672bf0e4d4d0fe1b2995e4df"
+        },
+        {
+          "id": "dust2-browser-imperial",
+          "split": "reserved",
+          "kind": "valid",
+          "inputs": {
+            "surface": "browser",
+            "zones": {
+              "offices_ft2": 827,
+              "seats": 23
+            }
+          },
+          "expected": {
+            "status": "ok",
+            "details": "accepted"
+          },
+          "sha256": "608b5d4bc5f78a9017a5e57f446b39cad042bbb54065d09525f6b6333ecc9446"
+        }
+      ]
+    }
+  }
+}
