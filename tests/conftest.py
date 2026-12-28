@@ -1,5 +1,6 @@
 """Shared runner for the console script installed in the test environment."""
 
+from decimal import Decimal
 import json
 import os
 from pathlib import Path
@@ -79,7 +80,8 @@ def check_estimate(installed_cli, tmp_path):
             assert len(lines) == len(case["expected"])
             for name, value in case["expected"].items():
                 unit = case["units"][name]
-                shown = str(value) if unit == "1" else f"{value:.2f} {unit}"
+                # Preserve large integer purchases when checking two-place text.
+                shown = str(value) if unit == "1" else f"{Decimal(value):.2f} {unit}"
                 assert f"{name}: {shown}" in lines
         assert not list(tmp_path.iterdir())
 

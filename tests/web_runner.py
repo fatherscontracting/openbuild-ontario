@@ -77,7 +77,7 @@ async def replay(page, case):
     assert case["inputs"].keys() <= controls.keys()
     for name, field in controls.items():
         raw = case["inputs"].get(name, "")
-        await field.fill(", ".join(raw) if isinstance(raw, list) else str(raw))
+        await field.fill(",".join(raw) if isinstance(raw, list) else str(raw))
     await page.get_by_role("button", name="Calculate").press("Enter")
 
     alert = page.get_by_role("alert", include_hidden=True)

@@ -128,8 +128,22 @@
     "tolerance": 0
   },
   {
+    "operation": "tile",
+    "inputs": {"area": "1000000000000000128.1 m2", "pack_area": "1 m2"},
+    "expected": {"net": 1.0000000000000001e+18, "allowance": 0, "gross": 1.0000000000000001e+18, "packs": 1000000000000000129, "purchase": 1000000000000000129},
+    "units": {"net": "m2", "allowance": "m2", "gross": "m2", "packs": "1", "purchase": "m2"},
+    "tolerance": 0
+  },
+  {
     "operation": "flooring",
     "inputs": {"area": "4 m2", "openings": ["3 m2", "2 m2"], "pack_area": "1 m2"},
+    "error": "invalid_inputs",
+    "units": {},
+    "tolerance": 0
+  },
+  {
+    "operation": "tile",
+    "inputs": {"area": "2² ft²", "pack_area": "1 ft²"},
     "error": "invalid_inputs",
     "units": {},
     "tolerance": 0

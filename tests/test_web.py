@@ -48,6 +48,18 @@ async def workflows(directory, width):
                 await replay(page, row)
                 assert await page.evaluate("document.body.scrollWidth <= innerWidth")
         print(f"Replayed {len(CASES)} shared cases")
+        await page.goto((directory / "tile.html").as_uri())
+        # Check raw measurement length before stripping outer whitespace.
+        for padding in (124, 125):
+            inputs = {"area": " " * padding + "1 m2", "pack_area": "1 m2"}
+            case = {"operation": "tile", "inputs": inputs, "units": {}, "tolerance": 0}
+            if padding == 124:
+                case["expected"] = dict(net=1, allowance=0, gross=1, packs=1, purchase=1)
+                case["units"] = dict(net="m2", allowance="m2", gross="m2", packs="1", purchase="m2")
+            else:
+                case["error"] = "invalid_inputs"
+            await replay(page, case)
+
         # Exercise the opening limit and integers beyond binary64 precision.
         area = page.get_by_label("Total area")
         openings = page.get_by_label("Openings", exact=False)

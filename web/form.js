@@ -26,8 +26,9 @@ function clearEstimate() {
 
 function calculate(example = false) {
   clearEstimate();
-  const fields = {};
-  for (const [name, value] of new FormData(form)) fields[name] = value.trim();
+  const fields = Object.fromEntries(new FormData(form));
+  fields.waste_percent = fields.waste_percent.trim();
+  if (fields.coats !== undefined) fields.coats = fields.coats.trim();
   let estimates;
   try {
     estimates = estimate(form.dataset.operation, fields);

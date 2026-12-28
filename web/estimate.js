@@ -31,7 +31,9 @@ class Fraction {
     if (twice > d || (twice === d && q % 2n)) q++;
     const value = Number(q) * 2 ** -shift;
     if (!Number.isFinite(value) || !value) fail("Use quantities within numeric range.");
-    return String(value);
+    // Above the safe integer range, plain digits can look like a different
+    // exact integer when read back. Reserve those for the integer branch.
+    return value > Number.MAX_SAFE_INTEGER ? value.toExponential() : String(value);
   }
 }
 
@@ -58,7 +60,7 @@ const single = new RegExp(String.raw`^${numberPattern}[ \t]*([^\s0-9]\S*)$`);
 
 function measure(text, target) {
   if (text.length > 128) fail("Use at most 128 characters per measurement.");
-  const input = text.trim().replaceAll("²", "2").replaceAll("³", "3");
+  const input = text.trim();
   const feet = input.match(compound);
   let value, unit;
   if (feet) {
@@ -70,7 +72,8 @@ function measure(text, target) {
     const match = input.match(single);
     if (!match) fail("Enter an unsigned measurement including its unit.");
     value = amount(match[1]);
-    unit = match[2].replace(/^['′]$/, "ft").replace(/^["″]$/, "in");
+    unit = match[2].replaceAll("²", "2").replaceAll("³", "3")
+      .replace(/^['′]$/, "ft").replace(/^["″]$/, "in");
   }
   if (!Object.hasOwn(units, unit)) fail("Check the unit and its capitalization.");
   if (!value.n) fail("Enter a positive measurement.");
@@ -120,7 +123,7 @@ function estimate(operation, fields) {
         const openings = fields.openings.split(",", 101);
         if (openings.length > 100) fail("Enter up to 100 openings.");
         for (const opening of openings) {
-          net = net.subtract(convert(measure(opening.trim(), unit), unit));
+          net = net.subtract(convert(measure(opening, unit), unit));
         }
         if (net.n < 0n) fail("Openings exceed the total area.");
       }
