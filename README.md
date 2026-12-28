@@ -1,7 +1,7 @@
 # OpenBuild Ontario
 
 An offline Python library and command line for construction measurements,
-concrete volumes and finish quantities.
+concrete volumes, finish quantities, costs and quote comparisons.
 
 ## Try it locally
 
@@ -154,6 +154,100 @@ value on JSON round trip. Results use the same integer and float convention
 as conversions. Fractional results outside the finite nonzero float range
 give `invalid_inputs`.
 
+## Price work and compare bids
+
+These three operations use caller-supplied figures. They supply no market
+rates, taxes, currency conversion or contractor ranking. Use the same
+objects with Python `run` and CLI `--inputs`. Add `--json` for the envelope.
+
+### Build a cost and set a price
+
+```sh
+uv run --locked openbuild cost_estimate --inputs '{"currency":"CAD","hours":"2 h","hourly_rate":50,"allowance":20,"contingency_base":"subtotal","contingency_percent":10}'
+uv run --locked openbuild markup_margin --inputs '{"currency":"CAD","cost":"15000.00","markup_percent":25}'
+uv run --locked openbuild markup_margin --inputs '{"currency":"CAD","cost":15000,"margin_percent":20}'
+```
+
+- `cost_estimate` requires all six fields. Use an unsigned measurement
+  in hours (`h`, including fractions like `1 1/2 h`) and a rate in currency
+  per hour. Round their product to cents for `labour`. Add the fixed
+  monetary `allowance` for `subtotal`. Choose `labour`, `allowance` or
+  `subtotal` as the contingency base. Multiply that base by
+  `contingency_percent / 100`, round to cents and add once to subtotal.
+  The example gives CAD 100.00 + 20.00 + 12.00 = 132.00 before markup.
+  Use explicit zeros for unused amounts or percentages.
+- `markup_margin` takes `currency`, a positive `cost` (such as the
+  `cost` string from the estimate) and exactly one percentage. For markup
+  on cost, price = cost × (1 + markup / 100). For margin on selling
+  price, price = cost / (1 − margin / 100). Both examples give CAD
+  18,750.00 and CAD 3,750.00 profit. The two percentages describe the
+  unrounded price. Profit uses the cent-rounded price minus cost.
+  Rounding can affect realized percentages, so retain the original input
+  for replay. A zero cost would give zero price and undefined ratios.
+  Reject it, margins at or above 100% and markups whose displayed margin
+  would round to 100%.
+
+### Compare two quotes
+
+```python
+import openbuild_ontario as ob
+
+bids = {
+    "scopes": ["labour", "fixtures"],
+    "a": {"currency": "CAD", "lines": [
+        {"scope": "labour", "status": "included", "amount": 540},
+        {"scope": "fixtures", "status": "allowance", "amount": "80.20"},
+    ]},
+    "b": {"currency": "CAD", "lines": [
+        {"scope": "labour", "status": "included", "amount": 515},
+    ]},
+}
+result = ob.run("compare_quotes", bids)["result"]
+assert result["b"]["known_total"] == "515.00"
+assert result["gaps"] == ["b.fixtures"] and result["difference"] is None
+bids["b"]["lines"].append({"scope": "fixtures", "status": "allowance", "amount": "90.10"})
+assert ob.run("compare_quotes", bids)["result"]["difference"] == "-15.10"
+```
+
+Supply 1–100 unique required `scopes`, even for work missing from both
+bids. IDs start with a lowercase ASCII letter and contain only lowercase
+ASCII letters, digits and underscores (64 characters maximum). Match work
+on the same basis yourself. Each bid requires a matching `currency` and a
+`lines` list, with at most one line per listed scope. Use separate amounts
+for each scope to avoid counting a bundled price twice.
+
+| Line status | Price input | Effect on comparison |
+| --- | --- | --- |
+| `included` | Required `amount` | Include the stated line price |
+| `allowance` | Required `amount` | Include the provisional amount once |
+| `excluded` | Optional `plug` | Add this explicit replacement cost once or leave a gap |
+| `unknown` or missing line | None | Leave a gap |
+
+Each bid reports `lines` by scope, preserving status. The effective
+`amount` includes a plug where supplied. An unresolved amount is null.
+Zero is known. Sum known cents for each `known_total`. Only an empty
+`gaps` list permits a `difference` (b minus a), otherwise it is null.
+The currency units apply to every occurrence of the named amount fields.
+
+### Money and precision
+
+Formula version `"1"` uses the operation ID as provenance source. Inputs
+retain the supplied values. Use three uppercase ASCII letters for
+`currency` and only currencies accounted for in hundredths. The code
+checks the label and agreement between bids, without a currency catalogue.
+Use nonnegative JSON numbers or unsigned plain decimal strings with
+1–16 whole digits and up to two decimal places for money, six for hourly
+rates and percentages. Supply 10 for 10%. Prefer strings for exact input.
+Floats use their shortest round-trip decimal value. The CLI rejects
+decimals that lose value through JSON number parsing.
+
+Arithmetic uses exact fractions and integer cents. Computed lines round
+half up before summing. Return money as two-place decimal strings and
+percentages as six-place decimal strings rounded half up. Extra fields,
+missing required fields, duplicate scopes and invalid values give
+`invalid_inputs`. A different measurement dimension gives
+`dimension_mismatch`.
+
 ## JSON contract
 
 The test-only `fixture` operation echoes one finite, dimensionless JSON number.
@@ -185,7 +279,7 @@ response (formatted here for readability) is
 }
 ```
 
-Use normalized `inputs` and unrounded `result` fields for further work.
+Use `inputs` to replay a calculation. Each operation defines its result precision.
 `units` maps quantity names to labels (`1` means dimensionless). Numeric
 precision for this probe is Python's JSON integer and float precision. Only
 the text display rounds to two places (`1.23`). JSON keys must be unique.

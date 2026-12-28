@@ -1,0 +1,113 @@
+[
+  {
+    "operation": "cost_estimate",
+    "inputs": {"currency": "CAD", "hours": "2 h", "hourly_rate": 50, "allowance": 20, "contingency_base": "subtotal", "contingency_percent": 10},
+    "expected": {"labour": "100.00", "allowance": "20.00", "subtotal": "120.00", "contingency": "12.00", "cost": "132.00"},
+    "units": {"labour": "CAD", "allowance": "CAD", "subtotal": "CAD", "contingency": "CAD", "cost": "CAD"},
+    "tolerance": 0
+  },
+  {
+    "operation": "cost_estimate",
+    "inputs": {"currency": "USD", "hours": "1/2 h", "hourly_rate": "10.09", "allowance": "1.70", "contingency_base": "labour", "contingency_percent": 10},
+    "expected": {"labour": "5.05", "allowance": "1.70", "subtotal": "6.75", "contingency": "0.51", "cost": "7.26"},
+    "units": {"labour": "USD", "allowance": "USD", "subtotal": "USD", "contingency": "USD", "cost": "USD"},
+    "tolerance": 0
+  },
+  {
+    "operation": "cost_estimate",
+    "inputs": {"currency": "CAD", "hours": "2 ft", "hourly_rate": 50, "allowance": 20, "contingency_base": "subtotal", "contingency_percent": 10},
+    "error": "dimension_mismatch", "units": {}, "tolerance": 0
+  },
+  {
+    "operation": "cost_estimate",
+    "inputs": {"currency": "CAD", "hours": "2 h", "hourly_rate": 50, "allowance": 20, "contingency_percent": 10},
+    "error": "invalid_inputs", "units": {}, "tolerance": 0
+  },
+  {
+    "operation": "markup_margin",
+    "inputs": {"currency": "CAD", "cost": 15000, "markup_percent": 25},
+    "expected": {"cost": "15000.00", "price": "18750.00", "profit": "3750.00", "markup_percent": "25.000000", "margin_percent": "20.000000"},
+    "units": {"cost": "CAD", "price": "CAD", "profit": "CAD", "markup_percent": "%", "margin_percent": "%"},
+    "tolerance": 0
+  },
+  {
+    "operation": "markup_margin",
+    "inputs": {"currency": "CAD", "cost": "15000.00", "margin_percent": 20},
+    "expected": {"cost": "15000.00", "price": "18750.00", "profit": "3750.00", "markup_percent": "25.000000", "margin_percent": "20.000000"},
+    "units": {"cost": "CAD", "price": "CAD", "profit": "CAD", "markup_percent": "%", "margin_percent": "%"},
+    "tolerance": 0
+  },
+  {
+    "operation": "markup_margin",
+    "inputs": {"currency": "CAD", "cost": 1.02, "markup_percent": "25.0"},
+    "expected": {"cost": "1.02", "price": "1.28", "profit": "0.26", "markup_percent": "25.000000", "margin_percent": "20.000000"},
+    "units": {"cost": "CAD", "price": "CAD", "profit": "CAD", "markup_percent": "%", "margin_percent": "%"},
+    "tolerance": 0
+  },
+  {
+    "operation": "markup_margin",
+    "inputs": {"currency": "CAD", "cost": 0, "markup_percent": 25},
+    "error": "invalid_inputs", "units": {}, "tolerance": 0
+  },
+  {
+    "operation": "markup_margin",
+    "inputs": {"currency": "CAD", "cost": "1.00", "margin_percent": 100},
+    "error": "invalid_inputs", "units": {}, "tolerance": 0
+  },
+  {
+    "operation": "compare_quotes",
+    "inputs": {
+      "scopes": ["labour", "fixtures"],
+      "a": {"currency": "CAD", "lines": [{"scope": "labour", "status": "included", "amount": 540}, {"scope": "fixtures", "status": "allowance", "amount": "80.20"}]},
+      "b": {"currency": "CAD", "lines": [{"scope": "labour", "status": "included", "amount": 515}]}
+    },
+    "expected": {
+      "a": {"lines": {"labour": {"status": "included", "amount": "540.00"}, "fixtures": {"status": "allowance", "amount": "80.20"}}, "known_total": "620.20"},
+      "b": {"lines": {"labour": {"status": "included", "amount": "515.00"}, "fixtures": {"status": "unknown", "amount": null}}, "known_total": "515.00"},
+      "gaps": ["b.fixtures"], "difference": null
+    },
+    "units": {"known_total": "CAD", "amount": "CAD", "difference": "CAD"}, "tolerance": 0
+  },
+  {
+    "operation": "compare_quotes",
+    "inputs": {
+      "scopes": ["labour", "fixtures"],
+      "a": {"currency": "CAD", "lines": [{"scope": "labour", "status": "included", "amount": 540}, {"scope": "fixtures", "status": "allowance", "amount": "80.20"}]},
+      "b": {"currency": "CAD", "lines": [{"scope": "fixtures", "status": "allowance", "amount": "90.10"}, {"scope": "labour", "status": "included", "amount": 515}]}
+    },
+    "expected": {
+      "a": {"lines": {"labour": {"status": "included", "amount": "540.00"}, "fixtures": {"status": "allowance", "amount": "80.20"}}, "known_total": "620.20"},
+      "b": {"lines": {"labour": {"status": "included", "amount": "515.00"}, "fixtures": {"status": "allowance", "amount": "90.10"}}, "known_total": "605.10"},
+      "gaps": [], "difference": "-15.10"
+    },
+    "units": {"known_total": "CAD", "amount": "CAD", "difference": "CAD"}, "tolerance": 0
+  },
+  {
+    "operation": "compare_quotes",
+    "inputs": {
+      "scopes": ["trim", "delivery"],
+      "a": {"currency": "CAD", "lines": [{"scope": "trim", "status": "excluded"}, {"scope": "delivery", "status": "unknown"}]},
+      "b": {"currency": "CAD", "lines": [{"scope": "delivery", "status": "included", "amount": 0}, {"scope": "trim", "status": "excluded", "plug": 42.75}]}
+    },
+    "expected": {
+      "a": {"lines": {"trim": {"status": "excluded", "amount": null}, "delivery": {"status": "unknown", "amount": null}}, "known_total": "0.00"},
+      "b": {"lines": {"delivery": {"status": "included", "amount": "0.00"}, "trim": {"status": "excluded", "amount": "42.75"}}, "known_total": "42.75"},
+      "gaps": ["a.trim", "a.delivery"], "difference": null
+    },
+    "units": {"known_total": "CAD", "amount": "CAD", "difference": "CAD"}, "tolerance": 0
+  },
+  {
+    "operation": "compare_quotes",
+    "inputs": {"scopes": ["tile"], "a": {"currency": "CAD", "lines": []}, "b": {"currency": "USD", "lines": []}},
+    "error": "invalid_inputs", "units": {}, "tolerance": 0
+  },
+  {
+    "operation": "compare_quotes",
+    "inputs": {
+      "scopes": ["tile", "grout"],
+      "a": {"currency": "CAD", "lines": [{"scope": "tile", "status": "included", "amount": 400}, {"scope": "tile", "status": "allowance", "amount": 65}]},
+      "b": {"currency": "CAD", "lines": []}
+    },
+    "error": "invalid_inputs", "units": {}, "tolerance": 0
+  }
+]

@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from importlib.metadata import version
 
 from .concrete import concrete
+from .estimating import estimating
 from .finishes import finishes
 from .results import Envelope, encode, failure
 from .units import convert
@@ -51,6 +52,9 @@ _OPERATIONS = {
     "tile": Operation(finishes),
     "flooring": Operation(finishes),
     "trim": Operation(finishes),
+    "cost_estimate": Operation(estimating),
+    "markup_margin": Operation(estimating),
+    "compare_quotes": Operation(estimating),
 }
 
 

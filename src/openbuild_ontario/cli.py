@@ -34,11 +34,36 @@ def _estimate_float(raw: str) -> float:
     raise ValueError("Estimate number cannot round-trip through JSON.")
 
 
+def _print_quotes(result, currency: str) -> None:
+    for name in ("a", "b"):
+        bid = result[name]
+        print(f"{name}.known_total: {bid['known_total']} {currency}")
+        for scope, line in bid["lines"].items():
+            status = line["status"]
+            amount = line["amount"]
+            if amount is None:
+                display = "unresolved"
+            else:
+                label = "plug " if status == "excluded" else ""
+                display = f"{label}{amount} {currency}"
+            print(f"{name}.{scope}: {status}, {display}")
+    if result["gaps"]:
+        print("unresolved gaps: " + ", ".join(result["gaps"]))
+    else:
+        print(f"difference (b - a): {result['difference']} {currency}")
+
+
 def _print_result(envelope: Envelope) -> None:
     result = envelope["result"]
     assert result is not None
+    if envelope["operation"] == "compare_quotes":
+        _print_quotes(result, envelope["units"]["amount"])
+        return
     for key, value in result.items():
         unit = envelope["units"][key]
+        if isinstance(value, str):
+            print(f"{key}: {value} {unit}")
+            continue
         if unit == "1" and key != "value":
             print(f"{key}: {value}")
             continue
