@@ -49,7 +49,7 @@ def report(folder, peer):
                 "explicit cause at a newly reviewed pin, preregister and rerun both splits.")
 
 
-def install(side, wheel, root, limits):
+def install(side, wheel, root, limits, log=print):
     start = monotonic()
     env = root / side
     python = env / "bin/python"
@@ -66,14 +66,14 @@ def install(side, wheel, root, limits):
     uv("pip", "install", "--python", str(python), "--no-deps", str(wheel))
     elapsed = monotonic() - start
     score.require(elapsed <= limits["setup_seconds"], "setup timeout")
-    print(score.canonical({"side": side, "setup_seconds": elapsed,
+    log(score.canonical({"side": side, "setup_seconds": elapsed,
                            "wheel_sha256": sha256(wheel.read_bytes()).hexdigest()}), flush=True)
     return python
 
 
-def probe(python, side, inputs, seconds):
+def probe(python, side, inputs, seconds, worker=HERE / "adapter.py"):
     command = ["/usr/bin/sandbox-exec", "-p", "(version 1)(allow default)(deny network*)",
-               str(python), "-I", "-B", str(HERE / "adapter.py"), side]
+               str(python), "-I", "-B", str(worker), side]
     start = monotonic()
     result = subprocess.run(command, input=score.canonical(inputs), text=True, env={},
                             capture_output=True, timeout=seconds)

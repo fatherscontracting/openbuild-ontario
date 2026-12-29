@@ -3,6 +3,7 @@
 from dataclasses import asdict
 from decimal import Decimal
 from inspect import signature
+from operator import call
 import json
 import sys
 
@@ -15,7 +16,7 @@ def slab(inputs):
     return inputs["dimensions"], (inputs["units"],) * 3, inputs["units"]
 
 
-def baseline(inputs):
+def baseline(inputs, invoke=call):
     from construction_calculators import concrete_slab, flooring, markup
 
     task = inputs["task"]
@@ -25,7 +26,7 @@ def baseline(inputs):
         if "waste_pct" in inputs:
             # Capability only. Never apply waste to the subject's net value.
             return {"waste_supported": "waste_percent" in signature(type(request)).parameters}
-        raw = asdict(concrete_slab.calculate_concrete_slab(request))
+        raw = asdict(invoke(concrete_slab.calculate_concrete_slab, request))
         details = {"net_ft3": raw["volume_cubic_yards"] * 27}
         if "units" in inputs:
             details = "accepted"
@@ -35,15 +36,15 @@ def baseline(inputs):
         request = flooring.FlooringInput(
             *inputs["ft"], *inputs["plank_in"], inputs["waste_pct"], "laminate", "imperial"
         )
-        raw = asdict(flooring.calculate_flooring(request))
+        raw = asdict(invoke(flooring.calculate_flooring, request))
         details = {"gross_ft2": raw["total_area_with_waste"], "boxes": raw["boxes_needed"]}
     else:
         if task == "margin":
             request = markup.MarkupFromMarginInput(inputs["cad"], inputs["pct"])
-            raw = asdict(markup.calculate_markup_from_margin(request))
+            raw = asdict(invoke(markup.calculate_markup_from_margin, request))
         elif task == "markup":
             request = markup.MarkupFromCostInput(inputs["cad"], inputs["pct"])
-            raw = asdict(markup.calculate_markup(request))
+            raw = asdict(invoke(markup.calculate_markup, request))
         else:
             raise ValueError("unknown task")
         details = {"price_cad": raw["total_with_markup"]}
@@ -53,7 +54,7 @@ def baseline(inputs):
     return observation(asdict(request), raw, "ok", details, values)
 
 
-def candidate(inputs):
+def candidate(inputs, invoke=call):
     from openbuild_ontario import run
 
     task = inputs["task"]
@@ -76,7 +77,7 @@ def candidate(inputs):
     else:
         raise ValueError("unknown task")
 
-    raw = run(operation, request)
+    raw = invoke(run, operation, request)
     result, units = raw["result"], raw["units"]
     if raw["error"] is not None:
         error = raw["error"]
