@@ -3,7 +3,9 @@
 import asyncio
 from datetime import date
 from email.parser import BytesParser
+import errno
 from hashlib import sha256
+from html.parser import HTMLParser
 import json
 import os
 from pathlib import Path
@@ -17,7 +19,6 @@ import tempfile
 import tomllib
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
-import jsonschema
 from packaging.requirements import Requirement
 from packaging.utils import canonicalize_name, parse_wheel_filename
 
@@ -166,7 +167,8 @@ def dependencies(stage):
         name, version, _, _ = parse_wheel_filename(path.name)
         assert name not in found
         found[name] = str(version)
-    assert found == required | {"uv-build": "0.14.0"}, found.keys() ^ required.keys()
+    expected = required | {"uv-build": "0.14.0"}
+    assert found == expected, found.items() ^ expected.items()
     return required
 
 
@@ -260,6 +262,7 @@ def exercise(home, links, artifact, required, stage, skills, *, tool=False, extr
     with ZipFile(skills) as archive:
         archive.extractall(home)
     cases = ["test_release.py::test_quantities", "test_trades.py::test_held_design_cases",
+             "test_references.py::test_fail_closed",
              "test_commercial.py::test_held_design", "test_references.py::test_held_search",
              "test_lookup.py::test_held_request", "test_skills.py"]
     if extra:
@@ -279,7 +282,6 @@ def check_links(directory):
     from web_runner import check_target
     # This candidate has withdrawn all dated guides. No external authority
     # links should remain. Check asset references as well as anchor targets.
-    from html.parser import HTMLParser
 
     class Links(HTMLParser):
         def handle_starttag(self, tag, attrs):
@@ -351,10 +353,12 @@ def refusal_matrix(out, installs):
 
 
 def main():
+    import jsonschema
+
     if not __debug__ or os.environ.get("UV_OFFLINE") != "1" or os.environ.get("TZ") != "UTC":
         raise SystemExit("Use assertions, UV_OFFLINE=1 and TZ=UTC under OS network denial")
     with socket.socket() as probe:
-        if probe.connect_ex(("127.0.0.1", 9)) not in (1, 13):
+        if probe.connect_ex(("127.0.0.1", 9)) not in (errno.EPERM, errno.EACCES):
             raise SystemExit("Expected OS denial of loopback access")
     stage = Path(os.environ["OPENBUILD_STAGE"]).resolve()
     assert not stage.is_relative_to(ROOT)
@@ -390,6 +394,14 @@ def main():
         from web_runner import unpack
         web = unpack(out / WEB.removesuffix(".zip"), work / "extracted")
         asyncio.run(browser(web))
+        broken = shutil.copytree(web, work / "broken")
+        (broken / "install.html").unlink()
+        try:
+            check_links(broken)
+        except AssertionError:
+            pass
+        else:
+            raise AssertionError("missing install page accepted")
         rows = refusal_matrix(out, installs)
         assert date.today() == today
         run(sys.executable, "-m", "benchmarks.report", "--check")
@@ -399,6 +411,8 @@ def main():
             shutil.copy(out / name, dest)
         (dest / "SHA256SUMS").write_text("".join(f"{h}  {k}\n" for k, h in a["sha256"].items()))
         record = dict(a, revision=revision, date=str(today), version=VERSION, installs=installs,
+                      dependencies={p.name: digest(p) for p in (stage / "deps").iterdir()},
+                      browser={"widths": [390, 1280], "broken_link_rejected": True},
                       second_web_sha256=b["raw_web_sha256"], refusals=rows, publication="hold")
         (dest / "evidence.json").write_text(json.dumps(record, sort_keys=True, indent=2) + "\n")
         print("Local rehearsal passed. Publication on hold.", dest)
