@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.orlyprofili/openbuild-ontario",
+  "title": "OpenBuild Ontario",
+  "description": "Offline construction arithmetic and Ontario reference locators. Local MCP extra required.",
+  "repository": {
+    "url": "https://github.com/orlyprofili/openbuild-ontario",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "openbuild-ontario",
+      "version": "0.1.0",
+      "transport": {"type": "stdio"}
+    }
+  ]
+}
