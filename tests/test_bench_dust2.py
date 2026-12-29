@@ -81,3 +81,50 @@ def test_area_prerequisite_needs_observed_cause():
                            ({}, "cli"), ({"zones": rooms}, "browser")):
         with pytest.raises(ValueError):
             check_admission(rooms, reply, surface)
+
+
+@pytest.mark.parametrize("candidate,digest", [
+    ("db811af5fe32795b1143128e62a06d0363bd5d04",
+     "1d29fe30d2676e966460408d7179d2a04a068b7a0e5160bdaf24e30374d89763"),
+    ("0e8f5272cd2f7212d7c8a204659267ad189c3283",
+     "e88a52302a8e6a057b6fa41c83181122ae3d8009cc97d17e297f97ac76670d3c"),
+])
+def test_archived_intake(candidate, digest, tmp_path):
+    from hashlib import sha256
+
+    folder = ROOT / "benchmarks/dust2/runs" / ("2026-12-29-" + candidate[:7])
+    report = folder / "report.json"
+    expected = "36f92d5106bcde2952b4f7617055d3bdd6a85ee48bfa348a04a32a0811c3661c"
+    result = score.verify(report, expected)
+    assert result["verdict"] == "blocked" and result["peer"] == "dust2"
+    assert result["paired"] == 0 and result["required"] == 12
+    assert "measured area" in result["reason"]
+    changed = tmp_path / "copy.json"
+    changed.write_bytes(report.read_bytes() + b" ")
+    with pytest.raises(ValueError, match="changed file"):
+        score.verify(changed, expected)
+
+    raw = (folder / "development.jsonl").read_bytes()
+    assert sha256(raw).hexdigest() == digest
+    header, *events = map(json.loads, raw.splitlines())
+    assert header["candidate"] == candidate and header["peer"] == PEER["version"]
+    cases = [json.loads(line) for line in generate(PEER, "development")]
+    assert len(cases) == 8
+    for surface in ("cli", "browser"):
+        cases.append({"id": "diagnostic-" + surface,
+                      "inputs": {"surface": surface, "zones": {"offices_ft2": 100, "storage_m2": 1}}})
+    assert len(events) == 2 * len(cases)
+    for case, current, baseline in zip(cases, events[::2], events[1::2], strict=True):
+        inputs = case["inputs"]
+        rooms, rows = adapter.requests(inputs["zones"])
+        for event, side, request in ((current, "candidate", rooms), (baseline, "baseline", rows)):
+            assert event["side"] == side and event["id"] == case["id"] and event["inputs"] == inputs
+            assert canonical(event["request"]) == canonical(request)
+            assert event["reply"]["utf8_bytes"] > 0
+            score.duration(event["seconds"], 60)
+        surface = inputs["surface"]
+        check_admission(rooms, current["reply"], surface)
+        if surface == "cli":
+            assert baseline["reply"]["args"] == adapter.peer_args(rows)
+        if inputs["zones"].get("seats") == 2.5:
+            assert baseline["reply"]["echoes"] == (["2"] if surface == "cli" else ["2.5"])
