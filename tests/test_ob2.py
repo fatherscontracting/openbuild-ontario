@@ -213,3 +213,15 @@ def test_unregistered_transport_cannot_score_a_timeout(modules, sample, side):
     pair[side]["values"]["exception"] = "ArithmeticError"
     with pytest.raises(ValueError, match="unregistered failure evidence"):
         score.replay(*sample)
+
+
+def test_archived_reviewed_evaluation(modules):
+    _, score, _ = modules
+    folder = ROOT / "benchmarks/ob2/runs/2026-12-29-ab561d3"
+    path = folder / "evaluation/report.json"
+    recorded = "8677ad899bf51aafd176fe8a82a5e8d1f2138ffe68b364c42028b17aa9a2bbda"
+    result = score.verify(path, recorded)
+    assert result == score.read_json(folder / "verdict.json")
+    assert result["paired"] == result["required"] == 8
+    assert result["verdict"] == "win" and len(result["gains"]) == 4
+    assert not result["losses"] and not result["incorrect"] and not result["failed_gates"]
