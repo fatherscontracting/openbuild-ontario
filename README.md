@@ -28,6 +28,14 @@ uv run --locked openbuild fixture --inputs '{"value":1.23456}' --json
 uv run --locked openbuild fixture --inputs '{"value":1.23456}'
 ```
 
+## Toronto permit research
+
+Run `openbuild permit_report` for an offline synthetic example. Only the
+explicit `permit_import` operation contacts Toronto. Real data remains
+on hold. See [permit research](docs/permit-research.md) for the review
+requirements, exclusions and suppression rules. Neither operation is an
+MCP tool.
+
 ## Portable agent skills
 
 Choose a folder from [skills](skills) and read its `SKILL.md`. Each stands

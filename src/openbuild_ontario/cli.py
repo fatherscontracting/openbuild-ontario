@@ -142,6 +142,18 @@ def _print_schedule(result) -> None:
 def _print_result(envelope: Envelope) -> None:
     result = envelope["result"]
     assert result is not None
+    if envelope["operation"] in ("permit_report", "permit_import"):
+        for name, value in envelope["provenance"].items():
+            print(f"{name}: {value}")
+        for note in envelope["assumptions"] + envelope["warnings"]:
+            print(note)
+        for name, value in result.items():
+            if isinstance(value, dict):
+                for cell, number in value.items():
+                    print(f"{name}.{cell}: {number if number is not None else 'withheld'}")
+            else:
+                print(f"{name}: {value if value is not None else 'withheld'}")
+        return
     if envelope["operation"] == "room_schedule":
         for assumption in envelope["assumptions"]:
             print(assumption)
@@ -232,7 +244,10 @@ def main() -> int:
             parser.error("Supply a conversion measurement and --to UNIT or use --inputs alone.")
     except ValueError as exc:
         as_json = "--json" in sys.argv[1:]
-        envelope = failure("", "invalid_arguments", str(exc))
+        message = str(exc)
+        if any(arg in ("permit_report", "permit_import") for arg in sys.argv[1:]):
+            message = "Permit operations accept only an empty input object and optional --json."
+        envelope = failure("", "invalid_arguments", message)
     else:
         as_json = args.json
         try:

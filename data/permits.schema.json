@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Toronto permit report v1 (result only)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["included", "excluded", "counts", "median_days"],
+  "$defs": {
+    "count": {"type": ["null", "integer"], "minimum": 10},
+    "days": {"type": ["null", "number"], "minimum": 0, "multipleOf": 0.5}
+  },
+  "properties": {
+    "included": {"$ref": "#/$defs/count"},
+    "excluded": {"$ref": "#/$defs/count"},
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["unissued", "issued", "completed", "missing", "invalid_dates", "uncertain", "conflicting"],
+      "properties": {
+        "unissued": {"$ref": "#/$defs/count"},
+        "issued": {"$ref": "#/$defs/count"},
+        "completed": {"$ref": "#/$defs/count"},
+        "missing": {"$ref": "#/$defs/count"},
+        "invalid_dates": {"$ref": "#/$defs/count"},
+        "uncertain": {"$ref": "#/$defs/count"},
+        "conflicting": {"$ref": "#/$defs/count"}
+      }
+    },
+    "median_days": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["issued", "completed"],
+      "properties": {
+        "issued": {"$ref": "#/$defs/days"},
+        "completed": {"$ref": "#/$defs/days"}
+      }
+    }
+  }
+}

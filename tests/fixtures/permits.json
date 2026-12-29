@@ -1,0 +1,25 @@
+[
+  {
+    "operation": "permit_report",
+    "inputs": {},
+    "units": {"counts": "1", "included": "1", "excluded": "1", "median_days": "days"},
+    "tolerance": 0,
+    "expected": {
+      "included": null,
+      "excluded": null,
+      "counts": {
+        "unissued": 12, "issued": 10, "completed": null,
+        "missing": 11, "invalid_dates": null, "uncertain": null, "conflicting": null
+      },
+      "median_days": {"issued": 5.5, "completed": null}
+    }
+  },
+  {
+    "operation": "permit_report", "inputs": {"rows": ["private"]},
+    "units": {}, "tolerance": 0, "error": "invalid_inputs"
+  },
+  {
+    "operation": "permit_import", "inputs": {"url": "https://private.invalid"},
+    "units": {}, "tolerance": 0, "error": "invalid_inputs"
+  }
+]

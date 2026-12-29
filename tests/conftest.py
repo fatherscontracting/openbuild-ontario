@@ -21,9 +21,9 @@ def installed_cli(tmp_path):
     env = os.environ.copy()
     env.pop("PYTHONPATH", None)
 
-    def invoke(*args):
+    def invoke(*args, guard=None):
         return subprocess.run(
-            [executable, *args], cwd=tmp_path, env=env, capture_output=True,
+            [executable, *args], cwd=tmp_path, env={**env, **(guard or {})}, capture_output=True,
             text=True, timeout=10,
         )
 
@@ -262,3 +262,22 @@ def check_municipality(installed_cli):
             assert not result["matches"] and result["status"] == "clarify"
 
     return check
+
+
+@pytest.fixture
+def io_guard(tmp_path_factory):
+    """Abort a real console process on network access or a read of the test canary."""
+    directory = tmp_path_factory.mktemp("guard")
+    (directory / "sitecustomize.py").write_text("""
+import os
+import sys
+
+def audit(event, args):
+    if event in ("socket.connect", "socket.getaddrinfo", "socket.sendto", "http.client.connect"):
+        os._exit(90)
+    if event == "open" and "private-canary" in str(args[0]):
+        os._exit(91)
+
+sys.addaudithook(audit)
+""")
+    return {"PYTHONPATH": str(directory), "PYTHONDONTWRITEBYTECODE": "1"}

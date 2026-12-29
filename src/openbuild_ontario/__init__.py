@@ -14,6 +14,7 @@ from .estimating import estimating
 from .fees import area_fee
 from .finishes import finishes
 from .lookup import lookup
+from .permits import permit_cohorts
 from .plumbing import plumbing
 from .references import snapshot_status
 from .results import Envelope, encode, failure
@@ -84,6 +85,8 @@ _OPERATIONS = {
     "route_project": Operation(route_project, mcp=True),
     "area_fee": Operation(area_fee, mcp=True),
     "lookup": Operation(lookup, mcp=True),
+    "permit_report": Operation(permit_cohorts),
+    "permit_import": Operation(permit_cohorts),
 }
 
 

@@ -63,11 +63,11 @@ def exchange(tmp_path):
     env = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1", "HOME": str(tmp_path)}
     env.pop("PYTHONPATH", None)
 
-    def send(*messages):
+    def send(*messages, guard=None):
         wire = b"".join((m if isinstance(m, bytes) else json.dumps(m).encode()) + b"\n"
                         for m in messages)
         proc = subprocess.run([executable], input=wire, capture_output=True,
-                              cwd=tmp_path, env=env, timeout=20, check=True)
+                              cwd=tmp_path, env={**env, **(guard or {})}, timeout=20, check=True)
         assert not proc.stderr
         assert not list(tmp_path.iterdir())
         lines = proc.stdout.split(b"\n")
@@ -78,6 +78,22 @@ def exchange(tmp_path):
         return replies
 
     return send
+
+
+def test_permits_inaccessible_over_stdio(exchange, io_guard):
+    forbidden = ("permit_import", "permit_report", "permit_rows")
+    calls = [
+        call(2, "permit_import", {}), call(3, "permit_report", {}),
+        call(4, "permit_rows", {"path": "private-canary"}),
+        call(5, "lookup", {"query": "permit", "path": "private-canary"}),
+        call(6, "lookup", {"query": "permit", "fetch": True}),
+    ]
+    _, listing, *replies = exchange(INIT, READY, LIST, *calls, guard=io_guard)
+    assert {tool["name"] for tool in listing["result"]["tools"]}.isdisjoint(forbidden)
+    assert "private-canary" not in json.dumps(replies)
+    for request, reply in zip(calls, replies, strict=True):
+        assert reply["id"] == request["id"] and "result" not in reply
+        assert reply["error"]["code"] == -32602
 
 
 def test_all_tools_over_stdio(exchange):
