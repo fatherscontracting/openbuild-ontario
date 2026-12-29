@@ -8,10 +8,14 @@ import sys
 
 import pytest
 
-from benchmarks.construction import adapter, __main__ as runner
-from benchmarks.ob2 import score
-from benchmarks.score import canonical
 from openbuild_ontario import run
+
+
+with pytest.MonkeyPatch.context() as paths:
+    paths.syspath_prepend(str(Path(__file__).resolve().parents[1]))
+    from benchmarks.construction import adapter, __main__ as runner
+    from benchmarks.ob2 import score
+    from benchmarks.score import canonical
 
 
 MANIFEST = score.corpus()

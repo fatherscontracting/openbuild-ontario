@@ -125,6 +125,17 @@ def test_canonical_target():
     assert run("convert", {"measurement": "1 yd2", "to": "ft²"})["units"] == {"value": "ft2"}
 
 
+def test_length_to_area_recovery(installed_cli):
+    api = run("convert", {"measurement": "7 ft", "to": "ft2"})
+    assert api["result"] is None and api["error"]["code"] == "dimension_mismatch"
+    assert all(term in api["error"]["message"] for term in ("'to'", "'measurement'", "width"))
+    cli = installed_cli("convert", "7 ft", "--to", "ft2", "--json")
+    assert cli.returncode == 1 and json.loads(cli.stdout) == api
+    assert run("convert", {"measurement": "7 ft", "to": "m"})["result"]["value"] == 2.1336
+    reverse = run("convert", {"measurement": "7 ft2", "to": "ft"})
+    assert "width" not in reverse["error"]["message"]
+
+
 @pytest.mark.parametrize("args", [
     ("convert", "1 ft"), ("convert", "--to", "mm"),
     ("convert", "1 ft", "--to", "mm", "--inputs", "{}"),

@@ -128,7 +128,12 @@ def bids(side, data):
             return "clarify", "paint" if data["gaps"] == ["a.paint"] else "other", facts
         require(data["difference"] is not None, "missing comparison")
         a, b = (data[k]["known_total"] for k in ("a", "b"))
-    return "ok", {"adjusted_cad": float(a), "complete_cad": float(b)}, facts
+    return "ok", {"adjusted_cad": money(a), "complete_cad": money(b)}, facts
+
+
+def money(value):
+    require(type(value) in (float, int, str), "missing numeric result")
+    return float(value)
 
 
 def observe(side, inputs, result):
@@ -138,7 +143,7 @@ def observe(side, inputs, result):
     require(type(error) is bool and content["type"] == "text" and text, "bad tool reply")
     task = inputs["task"]
     if side == "baseline" and error:
-        require("structuredContent" not in result and task == "convert"
+        require("structuredContent" not in result and task == "convert" and inputs["to"] == "ft2"
                 and text.startswith("LF cannot be converted to SF") and "width" in text,
                 "unattributed tool error")
         return "reject", "dimension", {"from_unit": "LF", "to_unit": "SF", "needs": "width"}
@@ -166,4 +171,4 @@ def observe(side, inputs, result):
             facts, value = data, data["value"]
         return "ok", {"m": value} if inputs["to"] == "m" else "accepted", facts
     facts = {k: data[k] for k in ("cost", "price", "profit", "markup_percent", "margin_percent")}
-    return "ok", {"price_cad": float(data["price"])}, facts
+    return "ok", {"price_cad": money(data["price"])}, facts

@@ -63,7 +63,11 @@ def install(side, root, source, peer, limit):
         archive = run(["git", "archive", peer["source"].split("/")[-1]], cwd=source)
         run(["tar", "-x", "-C", project], input=archive)
     uv("venv", "--python", sys.executable, env)
-    uv("build", "--python", sys.executable, "--wheel", "--out-dir", root, project)
+    constraint = env / "build.txt"
+    backend = "setuptools==84.2.1" if side == "baseline" else "uv_build==0.14.0"
+    constraint.write_text(backend + "\n")
+    uv("build", "--python", sys.executable, "--build-constraints", constraint,
+       "--wheel", "--out-dir", root, project)
     prefix = "construction_mcp" if side == "baseline" else "openbuild_ontario"
     wheel, = root.glob(prefix + "-*.whl")
     if side == "candidate":
@@ -83,7 +87,7 @@ def install(side, root, source, peer, limit):
     score.duration(elapsed, limit)
     return env, {"setup_seconds": elapsed, "packages": versions, "wheel": digest,
                  "artifact": peer["digest"] if side == "baseline" else digest,
-                 "command": COMMAND[side]}
+                 "command": COMMAND[side], "backend": backend}
 
 
 def probe(side, env, inputs, version, limit):
@@ -113,6 +117,12 @@ def check_event(side, event, case, run, manifest):
     peer = manifest["peers"]["construction"]
     version = peer["version"] if side == "baseline" else run["candidate"]
     require(event["request"] == adapter.messages(side, case["inputs"]), "request mismatch")
+    name, release, count, required = adapter.SERVERS[side]
+    session = event["session"]
+    require(session["server"] == name and session["version"] == release
+            and session["protocol"] == adapter.PROTOCOL and session["tools"] == count
+            and session["matched"] == sorted(required) and len(session["wire_sha256"]) == 3,
+            "missing session evidence")
     return score.cells(event["observation"], event, version, case, manifest, side)
 
 
@@ -218,8 +228,11 @@ def main():
     try:
         source = Path(os.environ["CONSTRUCTION_DIR"]).resolve()
         print(*execute(folder, source, args.freeze, args.report, manifest))
-    except (OSError, subprocess.SubprocessError, ValueError, TypeError, KeyError, IndexError) as exc:
-        reason = str(exc) if type(exc) is ValueError else type(exc).__name__
+    except (OSError, subprocess.SubprocessError, ValueError, TypeError, KeyError, IndexError,
+            OverflowError, AttributeError, ImportError) as exc:
+        reason = type(exc).__name__
+        if type(exc) is ValueError and str(exc).startswith(("missing ", "wrong ", "RPC error")):
+            reason = str(exc)
         if isinstance(exc, KeyError) and exc.args == ("CONSTRUCTION_DIR",):
             reason = "missing CONSTRUCTION_DIR"
         report = {"revision": "ob-2", "peer": "construction", "mode": "blocked",

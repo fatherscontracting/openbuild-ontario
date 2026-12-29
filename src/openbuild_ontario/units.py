@@ -110,8 +110,14 @@ def convert(operation: str, inputs: dict[str, object]) -> Envelope:
         return failure(operation, "invalid_inputs", "Expected strings 'measurement' and 'to'.")
     try:
         source = parse_measurement(measurement)
-        result = source.to(resolve_unit(target.strip()))
+        destination = resolve_unit(target.strip())
+        result = source.to(destination)
     except DimensionError as exc:
+        if source.unit.dimension == "length" and destination.dimension == "area":
+            return failure(operation, "dimension_mismatch", (
+                f"{exc} Choose a length unit for 'to' or supply an area for 'measurement'. "
+                "For a rectangle, multiply length by width first."
+            ))
         return failure(operation, "dimension_mismatch", str(exc))
     except ValueError as exc:
         return failure(operation, "invalid_inputs", str(exc))
