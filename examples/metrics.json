@@ -1,0 +1,43 @@
+{
+  "synthetic_release": "2027-01-01",
+  "panel": "toronto-en-CA-mock-v1",
+  "baseline": {
+    "start": "2026-12-25",
+    "end": "2026-12-31",
+    "answers": {
+      "slab_1": ["repo", "repo", "docs"],
+      "slab_2": ["mention"],
+      "permit_1": ["mention", "docs"],
+      "permit_2": []
+    },
+    "visibility": {"bing_citations": null, "google_impressions": null, "referrals": 0},
+    "adoption": {"downstream_projects": 0, "contributions": 1, "downloads": null},
+    "business": {"qualified_enquiries": 2, "awarded_jobs": 0}
+  },
+  "day90": {
+    "start": "2027-03-26",
+    "end": "2027-04-01",
+    "answers": {
+      "slab_1": null,
+      "slab_2": null,
+      "permit_1": null,
+      "permit_2": null
+    },
+    "visibility": {"bing_citations": null, "google_impressions": null, "referrals": null},
+    "adoption": {"downstream_projects": 1, "contributions": 0, "downloads": 40},
+    "business": {"qualified_enquiries": null, "awarded_jobs": null}
+  },
+  "day180": {
+    "start": "2027-06-24",
+    "end": "2027-06-30",
+    "answers": {
+      "slab_1": [],
+      "slab_2": [],
+      "permit_1": [],
+      "permit_2": ["mention"]
+    },
+    "visibility": {"bing_citations": null, "google_impressions": 0, "referrals": 3},
+    "adoption": {"downstream_projects": 3, "contributions": 2, "downloads": 85},
+    "business": {"qualified_enquiries": 0, "awarded_jobs": 1}
+  }
+}
