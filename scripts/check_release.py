@@ -33,7 +33,8 @@ SDIST = STEM + ".tar.gz"
 WEB = STEM + "-web.zip"
 SKILLS = STEM + "-skills.zip"
 SCHEMA = "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json"
-SERVER = "io.github.orlyprofili/openbuild-ontario"
+REPOSITORY = f"fatherscontracting/{NAME}"
+SERVER = f"io.github.{REPOSITORY}"
 SCHEMA_HASH = "3fba09590c99f61735d234822279f4223fab9e300c0a81e81c91ab62a4114de0"
 BACKEND_HASH = "83a498f89d8016084e0df101c7ca7eddae084371a4a72efec8a4b8a6bb0fda14"
 
@@ -52,6 +53,7 @@ def run(*args, cwd=ROOT, env=None, timeout=90):
 
 def check_server(server, version):
     assert server["$schema"] == SCHEMA and server["name"] == SERVER
+    assert server["repository"] == {"url": f"https://github.com/{REPOSITORY}", "source": "github"}
     assert server["version"] == version
     assert server["packages"] == [{"registryType": "pypi", "identifier": NAME,
                                    "version": version, "transport": {"type": "stdio"}}]

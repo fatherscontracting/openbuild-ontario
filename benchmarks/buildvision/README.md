@@ -107,7 +107,7 @@ licence grant or [release approval](../../docs/contributing.md) follows.
 
 [Report](runs/2026-12-29-1ada6e4/report.json) ·
 [Development log](runs/2026-12-29-1ada6e4/development.jsonl) ·
-[Corrective work #35](https://github.com/orlyprofili/openbuild-ontario/issues/35)
+[Corrective work #35](https://github.com/fatherscontracting/openbuild-ontario/issues/35)
 
 Independent report SHA-256
 `08022d75479bae1fcf4a9927d4a3cc5272c42083623fb736f20fb1f31747713e`.

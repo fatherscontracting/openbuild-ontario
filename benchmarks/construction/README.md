@@ -3,7 +3,7 @@
 **Blocked · 0 of 7 pairs on 2026-12-29 UTC.** The frozen adapter failed
 before dispatching the last request. [Replay the archived result](#run-record).
 Do not rerun this exposed set for credit. The procedure below records
-the original attempt. [#37](https://github.com/orlyprofili/openbuild-ontario/issues/37)
+the original attempt. [#37](https://github.com/fatherscontracting/openbuild-ontario/issues/37)
 tracks a new registration and coverage check.
 
 This comparison uses the [ob-1 registration](../protocol.md) with the
@@ -162,7 +162,7 @@ freeze, failed attempt and blocked result. The generic provisioning retry
 in the emitted report cannot resolve this mapping fault. For an exact
 diagnosis follow the last logged input through messages to call at
 `e3be672` without dispatching it again. A corrected mapping now requires
-[#37](https://github.com/orlyprofili/openbuild-ontario/issues/37), a
+[#37](https://github.com/fatherscontracting/openbuild-ontario/issues/37), a
 new preregistered reserved set and independent review before a new
 two-split run. Neither scorer nor adapter changed after exposure.
 

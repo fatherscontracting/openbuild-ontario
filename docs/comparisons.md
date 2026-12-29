@@ -4,7 +4,7 @@
 withdrawn.** The notices, package metadata, MCP initialization and browser
 pages have changed. These scores apply only to the archived inputs below.
 
-OpenBuild 0.1.0 · [candidate inputs at addd31d](https://github.com/orlyprofili/openbuild-ontario/commit/addd31d034661542ada5ee4936ad397133423dc5) · 29 December 2026 UTC
+OpenBuild 0.1.0 · [candidate inputs at addd31d](https://github.com/fatherscontracting/openbuild-ontario/commit/addd31d034661542ada5ee4936ad397133423dc5) · 29 December 2026 UTC
 
 Historical input inventory SHA-256 · `85d6453e9aa0987f87447a69640b2df37a34664b9d1289f9114a948c0165d176`
 
@@ -47,7 +47,7 @@ identified each cause. The metric slab residual was within tolerance.
 OpenBuild uses typed quantities in `slab` and `flooring` and separates
 markup from margin in `markup_margin`. The explicit 10% slab waste probe
 was outside the shared interface. Neither it nor default prices or labour
-count. [#35](https://github.com/orlyprofili/openbuild-ontario/issues/35) concerns a future release only.
+count. [#35](https://github.com/fatherscontracting/openbuild-ontario/issues/35) concerns a future release only.
 
 ## Construction MCP · 0.8.0
 
@@ -85,7 +85,7 @@ No conclusions about document ingestion, connectors or real bids.
 [Index investigation](../benchmarks/canadian/README.md) · **Blocked · 0/6 pairs**.
 Separate index permission is missing. The Ontario maps identify 2024
 only. Section search could not establish equivalent edition discovery
-across all six tasks. [#39](https://github.com/orlyprofili/openbuild-ontario/issues/39) requires permission, both editions
+across all six tasks. [#39](https://github.com/fatherscontracting/openbuild-ontario/issues/39) requires permission, both editions
 and a query-preserving interface before a reviewed amendment.
 
 OpenBuild's `lookup` uses compact local authority labels. In the
@@ -100,7 +100,7 @@ This earns no index, supplied-document or top-three comparison credit.
 [Retrieval investigation](../benchmarks/obc_chat/README.md) · **Blocked · 0/6 pairs**.
 Both login routes rely on a model service. Corpus and vector permissions
 remain unverified. A historical v25 link cannot establish per-answer
-citations. [#38](https://github.com/orlyprofili/openbuild-ontario/issues/38) requires lawful access and a reviewed keyless,
+citations. [#38](https://github.com/fatherscontracting/openbuild-ontario/issues/38) requires lawful access and a reviewed keyless,
 zero-model offline path with visible citations.
 
 OpenBuild offers dated source links and asks for clarification locally.
@@ -118,7 +118,7 @@ Both require area before seat validation, even with clearer guidance.
 That cannot test a count alone. Dust 2 echoed one seat on both surfaces.
 With 2.5 seats, its CLI displayed 2 and its browser displayed 2.5.
 These observations and mixed-unit diagnostics earn no points. No reserved
-evaluation, regulated totals or safety conclusions. [#42](https://github.com/orlyprofili/openbuild-ontario/issues/42)
+evaluation, regulated totals or safety conclusions. [#42](https://github.com/fatherscontracting/openbuild-ontario/issues/42)
 requires a demonstrated need before considering count-only inventory.
 
 ## What the evidence covers
@@ -126,8 +126,8 @@ requires a demonstrated need before considering count-only inventory.
 The [original registration](../benchmarks/protocol.md) binds five peers,
 39 cases and 12 reserved records. See the [manifest](../benchmarks/manifest.json)
 for artifact pins, tolerances and holds. The tables follow journal order.
-See the review records for [BuildVision](https://github.com/orlyprofili/openbuild-ontario/issues/36#issuecomment-8170633778)
-and [Construction](https://github.com/orlyprofili/openbuild-ontario/issues/40#issuecomment-8172281382).
+See the review records for [BuildVision](https://github.com/fatherscontracting/openbuild-ontario/issues/36#issuecomment-8170633778)
+and [Construction](https://github.com/fatherscontracting/openbuild-ontario/issues/40#issuecomment-8172281382).
 The tasks are public and cannot establish performance on unseen work.
 
 Both paired evaluations used separate installs on macOS 26.7.3 arm64,
@@ -174,5 +174,5 @@ establishes provenance, permissions and interpretation.
 
 Codex prepared this internal audit from project records under
 [original-code and original-docs](rights.md). Keep the [review gates](contributing.md)
-and [release evidence check](https://github.com/orlyprofili/openbuild-ontario/issues/33). No licensing, publication,
-endorsement or regulated use is authorized. [Tracker #1](https://github.com/orlyprofili/openbuild-ontario/issues/1) stays open.
+and [release evidence check](https://github.com/fatherscontracting/openbuild-ontario/issues/33). No licensing, publication,
+endorsement or regulated use is authorized. [Tracker #1](https://github.com/fatherscontracting/openbuild-ontario/issues/1) stays open.

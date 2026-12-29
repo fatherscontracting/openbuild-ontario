@@ -3,7 +3,7 @@
 **Blocked · 0/6 pairs** on 2026-12-29 UTC. No separate clearance for
 index use. The two Ontario Building Code map identifiers cover 2024.
 No 2012 counterpart or equivalent discovery operation across all six
-tasks was established. [Follow-up #39](https://github.com/orlyprofili/openbuild-ontario/issues/39)
+tasks was established. [Follow-up #39](https://github.com/fatherscontracting/openbuild-ontario/issues/39)
 requires permission and equivalent coverage before a reviewed amendment.
 Any changed pin needs a new registration. [Chat](../obc_chat/README.md)
 has an independent verdict.

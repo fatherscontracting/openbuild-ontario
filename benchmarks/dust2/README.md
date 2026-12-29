@@ -41,7 +41,7 @@ reserved cases, no paired cells or advantage. No regulated comparisons.
   the CLI 100 × 0.3048² m² for the first area. Display rounding cannot
   establish internal precision. This diagnostic earns no points.
 
-[Corrective work #42](https://github.com/orlyprofili/openbuild-ontario/issues/42)
+[Corrective work #42](https://github.com/fatherscontracting/openbuild-ontario/issues/42)
 requires an independent use for count-only inventory before considering
 a separate path. Preserve the [room contract](../../README.md#commercial-room-schedules).
 Retry only after both surfaces can represent the original inputs. Recheck

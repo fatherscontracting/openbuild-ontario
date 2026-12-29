@@ -86,7 +86,7 @@ checks. Do not backdate expired guides.
 
 ### Historical SHA-256 values
 
-These hashes and the consumer results below describe the [original rehearsal](https://github.com/orlyprofili/openbuild-ontario/commit/9ab7f8e59d72d18e9d45d5712b7a52268d44b9cf).
+These hashes and the consumer results below describe the [original rehearsal](https://github.com/fatherscontracting/openbuild-ontario/commit/9ab7f8e59d72d18e9d45d5712b7a52268d44b9cf).
 The new notices, credit and licence selections change the artifacts.
 Rebuild and verify them before publication.
 
@@ -176,9 +176,10 @@ Skill evidence covers instructions and example execution only.
 ## Release decision and rollback
 
 - On 2026-12-29 UTC the [PyPI project](https://pypi.org/pypi/openbuild-ontario/json)
-  and [registry name](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.orlyprofili%2Fopenbuild-ontario/versions/latest)
+  and [pre-transfer registry name](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.orlyprofili%2Fopenbuild-ontario/versions/latest)
   lookups returned 404. Neither reserves a name. Verify control and
-  availability again. No verified publisher, owner approval or provenance
+  availability for PyPI and the [new registry name](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.fatherscontracting%2Fopenbuild-ontario/versions/latest).
+  No verified publisher, owner approval or provenance
   attestation is on file. Before a separately authorized release, verify
   the repository, workflow and protected environment against the
   [PyPI Trusted Publisher](https://docs.pypi.org/trusted-publishers/) configuration
@@ -186,7 +187,7 @@ Skill evidence covers instructions and example execution only.
 - MCP registry submission is separate from PyPI publication. The draft
   [server.json](../server.json) matches the PyPI project and version,
   but the packaged description lacks
-  `mcp-name: io.github.orlyprofili/openbuild-ontario` required by the
+  `mcp-name: io.github.fatherscontracting/openbuild-ontario` required by the
   [registry](https://modelcontextprotocol.io/registry/package-types#pypi-packages).
   The bare package also lacks the extra. Rehearse a client that selects
   the extra and correct executable before any submission.

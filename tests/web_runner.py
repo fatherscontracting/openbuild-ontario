@@ -15,7 +15,7 @@ from openbuild_ontario import run
 
 
 ROOT = Path(__file__).resolve().parents[1]
-REPO = "https://github.com/orlyprofili/openbuild-ontario/blob/"
+REPO = "https://github.com/fatherscontracting/openbuild-ontario/blob/"
 BASE = REPO + "c8d93e71c4dc81ac5f8f2862d97dbe3a29da9ea5/"
 CREDIT = "https://fatherscontracting.com"
 PROJECT_LINKS = {CREDIT, REPO + "main/README.md"} | {

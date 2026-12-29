@@ -13,8 +13,8 @@
       "publisher": "OpenBuild Ontario contributors",
       "edition": "Repository at e2f49ac",
       "urls": [
-        "https://github.com/orlyprofili/openbuild-ontario/blob/e2f49acf50b5aabd1021e37a1a54d2f59beabb2e/pyproject.toml",
-        "https://github.com/orlyprofili/openbuild-ontario/blob/e2f49acf50b5aabd1021e37a1a54d2f59beabb2e/docs/research.md#sequence-and-boundaries",
+        "https://github.com/fatherscontracting/openbuild-ontario/blob/e2f49acf50b5aabd1021e37a1a54d2f59beabb2e/pyproject.toml",
+        "https://github.com/fatherscontracting/openbuild-ontario/blob/e2f49acf50b5aabd1021e37a1a54d2f59beabb2e/docs/research.md#sequence-and-boundaries",
         "https://www.apache.org/licenses/LICENSE-2.0"
       ],
       "intended_use": "Independently authored formula implementations",
@@ -37,7 +37,7 @@
       "publisher": "OpenBuild Ontario contributors",
       "edition": "Repository at e2f49ac",
       "urls": [
-        "https://github.com/orlyprofili/openbuild-ontario/blob/e2f49acf50b5aabd1021e37a1a54d2f59beabb2e/docs/research.md#sequence-and-boundaries",
+        "https://github.com/fatherscontracting/openbuild-ontario/blob/e2f49acf50b5aabd1021e37a1a54d2f59beabb2e/docs/research.md#sequence-and-boundaries",
         "https://creativecommons.org/licenses/by/4.0/"
       ],
       "intended_use": "Original explanations, synthetic fixtures and eligible original data",
@@ -60,7 +60,7 @@
       "publisher": "Respective mark owners",
       "edition": "Repository at e2f49ac",
       "urls": [
-        "https://github.com/orlyprofili/openbuild-ontario/blob/e2f49acf50b5aabd1021e37a1a54d2f59beabb2e/docs/research.md#sequence-and-boundaries"
+        "https://github.com/fatherscontracting/openbuild-ontario/blob/e2f49acf50b5aabd1021e37a1a54d2f59beabb2e/docs/research.md#sequence-and-boundaries"
       ],
       "intended_use": "Factual project credit",
       "uses": {
@@ -82,8 +82,8 @@
       "publisher": "Upstream maintainers listed by distribution",
       "edition": "Repository at e2f49ac lock and build requirements",
       "urls": [
-        "https://github.com/orlyprofili/openbuild-ontario/blob/e2f49acf50b5aabd1021e37a1a54d2f59beabb2e/uv.lock",
-        "https://github.com/orlyprofili/openbuild-ontario/blob/e2f49acf50b5aabd1021e37a1a54d2f59beabb2e/pyproject.toml",
+        "https://github.com/fatherscontracting/openbuild-ontario/blob/e2f49acf50b5aabd1021e37a1a54d2f59beabb2e/uv.lock",
+        "https://github.com/fatherscontracting/openbuild-ontario/blob/e2f49acf50b5aabd1021e37a1a54d2f59beabb2e/pyproject.toml",
         "https://github.com/tartley/colorama/blob/0.4.6/LICENSE.txt",
         "https://pypi.org/project/uv-build/0.14.0/"
       ],
@@ -325,7 +325,7 @@
       "publisher": "User or upstream rightsholder, unverified",
       "edition": "No submission or edition verified",
       "urls": [
-        "https://github.com/orlyprofili/openbuild-ontario/blob/e2f49acf50b5aabd1021e37a1a54d2f59beabb2e/docs/research.md#sequence-and-boundaries"
+        "https://github.com/fatherscontracting/openbuild-ontario/blob/e2f49acf50b5aabd1021e37a1a54d2f59beabb2e/docs/research.md#sequence-and-boundaries"
       ],
       "intended_use": "Proposed private local lookup",
       "uses": {

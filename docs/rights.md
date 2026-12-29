@@ -40,8 +40,8 @@ visible in our distributions.
 Exclude upstream packages, public records, standards, user material, benchmark
 subjects and marks. Neither licence applies by default to incoming work or
 package metadata. The approved credit is “A free resource by
-[Fathers Contracting](https://fatherscontracting.com)”. The parked domain is
-a credit link only. No logo rights, service-area claim, professional
+[Fathers Contracting](https://fatherscontracting.com)”. The website link
+is for credit only. No logo rights, service-area claim, professional
 endorsement or approval follows from it.
 
 ## Dependency boundary at e2f49ac

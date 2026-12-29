@@ -74,12 +74,12 @@ at line 93 of the verified 1.0.1 wheel. The argument mapping and zero
 denominator were checked independently. No exception was inferred from
 an absent result. Validating the unit system before choosing geometry
 and the target margin before division would address these two gaps.
-[#35](https://github.com/orlyprofili/openbuild-ontario/issues/35) remains
+[#35](https://github.com/fatherscontracting/openbuild-ontario/issues/35) remains
 a separate watch for a future release.
 
 We adopted the rule **after** the [ob-1 investigation](../buildvision/README.md)
 had identified the source issue and measured six development cases. Its
-blocked verdict remains 0/8. The [prospective registration](https://github.com/orlyprofili/openbuild-ontario/issues/36#issuecomment-8170578568)
+blocked verdict remains 0/8. The [prospective registration](https://github.com/fatherscontracting/openbuild-ontario/issues/36#issuecomment-8170578568)
 locked the unchanged set and the new rule before the first reserved run.
 No calculator changed. This is a comparison of these eight public tasks
 and exact versions only. It does not establish superiority on unseen tasks.

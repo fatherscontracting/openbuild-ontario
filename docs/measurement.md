@@ -61,7 +61,7 @@ The worksheet requires all four slots exactly once.
 - A complete, inspectable answer is eligible, including a visible refusal.
   Use `[]` for no relevant source or mention. Use `null` for a missing,
   timed-out, incomplete or otherwise uninspectable run.
-- Tag each direct source link to the [project](https://github.com/orlyprofili/openbuild-ontario)
+- Tag each direct source link to the [project](https://github.com/fatherscontracting/openbuild-ontario)
   as `repo` or, for a file in its docs directory, `docs`. A third-party
   reference or a link to a permit authority alone does not qualify.
 - Tag an explicit text reference to OpenBuild Ontario as `mention`.

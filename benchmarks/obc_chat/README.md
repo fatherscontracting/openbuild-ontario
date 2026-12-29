@@ -2,7 +2,7 @@
 
 **Blocked · 0/6 pairs** on 2026-12-29 UTC. OpenAI is on the query path
 even with password login. No verified keyless, zero-model equivalent.
-[Follow-up #38](https://github.com/orlyprofili/openbuild-ontario/issues/38)
+[Follow-up #38](https://github.com/fatherscontracting/openbuild-ontario/issues/38)
 requires that path plus lawful corpus and vector access. Keep this pin
 blocked pending a reviewed amendment. [Canadian](../canadian/README.md)
 has an independent verdict.

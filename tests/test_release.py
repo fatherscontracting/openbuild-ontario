@@ -136,6 +136,9 @@ def test_mismatched_schema(release, tmp_path):
     for key in ("$schema", "version", "name"):
         with pytest.raises(AssertionError):
             release.check_server(dict(server, **{key: "wrong"}), release.VERSION)
+    stale = dict(server["repository"], url="https://github.com/previous-owner/openbuild-ontario")
+    with pytest.raises(AssertionError):
+        release.check_server(dict(server, repository=stale), release.VERSION)
     server["packages"][0]["transport"]["type"] = "http"
     with pytest.raises(AssertionError):
         release.check_server(server, release.VERSION)

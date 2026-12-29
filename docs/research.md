@@ -1,6 +1,6 @@
 # OpenBuild Ontario
 
-**Research and proposal · 28 December 2026 · [Delivery tracker](https://github.com/orlyprofili/openbuild-ontario/issues/1)**
+**Research and proposal · 28 December 2026 · [Delivery tracker](https://github.com/fatherscontracting/openbuild-ontario/issues/1)**
 
 A homeowner should be able to check a quantity without signing up. An estimator should be able to repeat it in a spreadsheet workflow. An agent should be able to explain the calculation and point to the right Ontario authority. All three should get the same result from a pinned release.
 

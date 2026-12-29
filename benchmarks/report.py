@@ -19,11 +19,12 @@ BASE = "addd31d034661542ada5ee4936ad397133423dc5"
 INPUTS = ("src", "data", "web", "scripts/build_web.py", "scripts/web_guides.py",
           "pyproject.toml", "uv.lock", "README.md")
 HISTORICAL = "85d6453e9aa0987f87447a69640b2df37a34664b9d1289f9114a948c0165d176"
-# The notices change the distributed inputs. Keep detecting further drift,
+# The notices and repository links change the distributed inputs. Detect drift,
 # but do not attribute the archived scores to this build.
-CANDIDATE = "ffa3dd44bf927a1e36b4ce29a0c4e67d4740d94004ad3bec5f554ca0dfe18c40"
-ARCHIVE = "6fb55727562b20fe5825d008f80745b54b06c44eb1a29ad3a4679c88cfb5952e"
-ISSUES = "https://github.com/orlyprofili/openbuild-ontario/issues"
+CANDIDATE = "3910e02d27af284bca611aa690e39db4b450437ce9db38c7db366485d0c7a1b8"
+# The transfer changed README links only. Individual run digests remain pinned.
+ARCHIVE = "f18ef4341cf9b33e5251caae39cbec8d7655a5c032201f18931b8bd8ff011626"
+ISSUES = "https://github.com/fatherscontracting/openbuild-ontario/issues"
 
 # Digests from the independent run records linked on each card.
 REPORTS = {
@@ -201,7 +202,7 @@ def render(manifest, replacement, results):
 withdrawn.** The notices, package metadata, MCP initialization and browser
 pages have changed. These scores apply only to the archived inputs below.
 
-OpenBuild 0.1.0 · [candidate inputs at {BASE[:7]}](https://github.com/orlyprofili/openbuild-ontario/commit/{BASE}) · 29 December 2026 UTC
+OpenBuild 0.1.0 · [candidate inputs at {BASE[:7]}](https://github.com/fatherscontracting/openbuild-ontario/commit/{BASE}) · 29 December 2026 UTC
 
 Historical input inventory SHA-256 · `{HISTORICAL}`
 

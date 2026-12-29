@@ -1,6 +1,6 @@
 # OpenBuild Ontario
 
-Use the repository [LFG cycle](.agents/skills/lfg-cycle/SKILL.md) for issue work. [Tracker #1](https://github.com/orlyprofili/openbuild-ontario/issues/1) coordinates the work. Run one child per LFG cycle.
+Use the repository [LFG cycle](.agents/skills/lfg-cycle/SKILL.md) for issue work. [Tracker #1](https://github.com/fatherscontracting/openbuild-ontario/issues/1) coordinates the work. Run one child per LFG cycle.
 
 ## Tracker handoff
 
