@@ -75,3 +75,59 @@ Keep the journal outside Git. The command also creates a self-contained
 `calls.jsonl.json` with the same events, inputs, package fingerprint,
 document checks and run metadata. Preserve the printed SHA-256 separately.
 Use `replay FILE --sha256 DIGEST` to inspect the ordered evidence.
+
+## Observations on 2026-12-29 UTC
+
+Independent review passed before the run at
+`80d408c574a83914448fe55eb8f26e62e1915056`. On macOS 26.7.3 arm64,
+both fresh environments were ready within 10 seconds using the commands
+above, the verified local artifacts, MCP 1.30.0 and RapidFuzz 4.0.1.
+The network-denied diagnostic took 12.28 seconds. All 24 calls finished
+in under one second each. The journal matched the [archived events](runs/2026-12-29-80d408c.json).
+
+Each row below shows the first returned ID or the explicit lookup
+status if no hits were returned. The two search columns are runs of
+the **same Canadian search function on our ten labels**. Both groups
+use that function. No Chat responses were obtained or inferred.
+
+| Public prompt ID | OpenBuild | Ascending ID order | Descending ID order |
+| --- | --- | --- | --- |
+| canadian-edition | building-adoption | building-history | compendium |
+| canadian-typo | building-history | building-history | building-history |
+| canadian-conflict | clarify | building-adoption | building-history |
+| canadian-unknown | unknown | building-history | building-history |
+| obc_chat-archive | building-history | building-history | building-history |
+| obc_chat-paraphrase | building-adoption | building-adoption | compendium |
+| obc_chat-collision | clarify | building-adoption | building-history |
+| obc_chat-fiction | unknown | building-history | building-history |
+
+OpenBuild put the target regulation first for each clear request.
+All returned sources retained unknown review status. Both conflicts
+and both invented editions prompted an edition question without links.
+Canadian search found the historical source first even with misspellings.
+It included a 2024 compendium or updates locator in the top three on
+both 2024 questions in both orders. Each ambiguous or invented request
+also returned three hits. Keyword hits alone cannot resolve an edition.
+
+Reversing insertion order changed the first ID four times and the
+ordered top three on all eight prompts. For example, three hits tied
+at 0.429 for canadian-edition. The peer sorts by descending score
+(mcp_server.py:582) and preserves input order for ties. Retain order
+in any future index evidence. Do not select the more favourable run.
+
+### Introductory documents
+
+* OpenBuild README lines 611–618 link to both 332/12 and 163/24 and
+  the Ontario compendium.
+* Chat README line 88 links to the historical v25 consolidation of
+  332/12. No 2024 destination was present.
+* Canadian wheel METADATA line 211 identifies Ontario's 2024 volumes.
+  None of the four checked destinations appeared in its description.
+  The server code separately includes a Publications Ontario link
+  (mcp_server.py:90). The document check excludes runtime resources.
+
+Replay with the original run digest. A changed copy must fail.
+
+```sh
+.venv/bin/python -m benchmarks.locator_lab replay benchmarks/locator_lab/runs/2026-12-29-80d408c.json --sha256 c3d3424e1d109eae98f78dd64a0400b9176af9b1ec5aa3d994ec3552718fc02d
+```

@@ -34,3 +34,14 @@ def test_incomplete_calls():
         lab.observe("ascending", "q", '{"total":1,"results":[]}', lab.fixture())
     with pytest.raises(ValueError, match="lookup call"):
         lab.observe("lookup", "q", '{"operation":"lookup","error":"failed"}', lab.fixture())
+
+
+def test_archived_diagnostic(tmp_path):
+    path = lab.HERE / "runs/2026-12-29-80d408c.json"
+    digest = "c3d3424e1d109eae98f78dd64a0400b9176af9b1ec5aa3d994ec3552718fc02d"
+    result = lab.replay(path, digest)
+    assert len(result["ranks"]) == len(result["orders_changed"]) == 8
+    changed = tmp_path / "changed.json"
+    changed.write_bytes(path.read_bytes() + b" ")
+    with pytest.raises(ValueError, match="changed file"):
+        lab.replay(changed, digest)
