@@ -727,6 +727,9 @@ The MCP extra enables the installed stdio tests. The suite uses up to six
 local pytest-xdist workers to run independent tests concurrently. Add
 `-n 0` for a single process, especially for focused runs or live output
 with `-s`. Each CLI invocation still starts the installed executable.
+Pytest reports the ten slowest phases by default. Use `--durations=20`
+for a longer list or `-n 0 --durations=0 --durations-min=0` to profile
+every setup, call and teardown without contention between workers.
 
 After provisioning, repeat with `UV_OFFLINE=1`. With a single wheel in
 `dist/`, check the installed package outside the checkout on a POSIX shell.

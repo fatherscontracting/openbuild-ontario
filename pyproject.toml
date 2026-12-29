@@ -22,7 +22,7 @@ dev = ["pytest>=9,<10", "playwright==1.66.1", "pytest-xdist>=3.8,<4"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-n auto --maxprocesses=6 --maxschedchunk=1"
+addopts = "-n auto --maxprocesses=6 --maxschedchunk=1 --durations=10"
 
 # uv_build packages the individual resources linked under the Python module.
 [tool.uv]
