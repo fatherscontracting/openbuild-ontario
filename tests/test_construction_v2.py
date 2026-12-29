@@ -142,3 +142,26 @@ def test_registered_development_log_and_missing_control(tmp_path):
     del evidence["events"]["control-0"]
     with pytest.raises(ValueError, match="invalid events"):
         run.validate(evidence, manifest, development=True)
+
+
+@pytest.mark.parametrize("side", ob2.SIDES)
+@pytest.mark.parametrize("target", ["m", "ft2", "ft3"])
+def test_only_observed_numeric_conversions_can_be_accepted(side, target):
+    x = {"task": "convert", "ft": 53, "to": target}
+
+    def observe(value):
+        if side == "candidate":
+            data = {"operation": "convert", "error": None,
+                    "units": {"value": target}, "result": {"value": value}}
+        else:
+            source, label = adapter.UNITS[target]
+            data = {"from_unit": source, "to_unit": label, "value": 53, "result": value}
+        reply = {"isError": False, "structuredContent": data,
+                 "content": [{"type": "text", "text": run.canonical(data)}]}
+        return adapter.observe(side, x, reply)
+
+    for value in (None, False, True, "0"):
+        with pytest.raises(ValueError, match="missing conversion result"):
+            observe(value)
+    for value in (0, 16.1544):
+        assert observe(value)[:2] == ("ok", {"m": value} if target == "m" else "accepted")

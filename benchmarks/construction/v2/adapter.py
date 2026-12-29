@@ -57,19 +57,30 @@ def messages(side, x):
 
 
 def observe(side, x, reply):
-    if side == "candidate" or x["task"] != "convert" or x["to"] != "ft3":
+    if x["task"] != "convert":
         return original.observe(side, x, reply)
+    if side == "candidate" or reply["isError"] is not False:
+        if side == "baseline" and x["to"] == "ft3":
+            content, = reply["content"]
+            text = content["text"]
+            # A named unavailable pair identifies the rejected labels only.
+            require(reply["isError"] is True and "structuredContent" not in reply
+                    and content["type"] == "text" and isinstance(text, str)
+                    and text.startswith("no conversion from FT to CF. Units available: "),
+                    "unattributed tool error")
+            return "reject", "other", {"from_unit": "FT", "to_unit": "CF", "cause": "unavailable pair"}
+        status, details, facts = original.observe(side, x, reply)
+        if status == "ok":
+            require(type(facts["value"]) in (float, int), "missing conversion result")
+        return status, details, facts
+
     content, = reply["content"]
-    text = content["text"]
-    require(content["type"] == "text" and isinstance(text, str), "missing tool text")
-    if reply["isError"] is True:
-        # A named unavailable pair identifies the rejected labels only.
-        require("structuredContent" not in reply and
-                text.startswith("no conversion from FT to CF. Units available: "),
-                "unattributed tool error")
-        return "reject", "other", {"from_unit": "FT", "to_unit": "CF", "cause": "unavailable pair"}
     data = reply["structuredContent"]
-    require(reply["isError"] is False and canonical(original.decode(text)) == canonical(data)
-            and data["from_unit"] == "FT" and data["to_unit"] == "CF"
-            and type(data["result"]) in (float, int), "unmapped tool response")
-    return "ok", "accepted", {k: data[k] for k in ("value", "from_unit", "to_unit", "result")}
+    require(content["type"] == "text" and canonical(original.decode(content["text"])) == canonical(data)
+            and (data["from_unit"], data["to_unit"]) == UNITS[x["to"]],
+            "unmapped tool response")
+    require(type(data["result"]) in (float, int), "missing conversion result")
+    facts = {k: data[k] for k in ("value", "from_unit", "to_unit", "result")}
+    if "factor" in data:
+        facts["factor"] = data["factor"]
+    return "ok", {"m": data["result"]} if x["to"] == "m" else "accepted", facts
