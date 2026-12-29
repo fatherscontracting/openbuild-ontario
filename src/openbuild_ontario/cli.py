@@ -223,8 +223,9 @@ def main() -> int:
             named.add_argument("--" + field.replace("_", "-"), action="append")
     parser.add_argument("--inputs", action="append", help="JSON object of operation inputs")
     parser.add_argument("--json", action="store_true", help="Print a JSON envelope")
+    args = argparse.Namespace()
     try:
-        args = parser.parse_intermixed_args()
+        parser.parse_intermixed_args(namespace=args)
         options = {key: getattr(args, key) for key in fields if getattr(args, key)}
         single = [value for key, value in options.items() if key not in _REPEATED]
         supplied = (args.to, args.inputs, args.municipality, *single)
@@ -245,7 +246,10 @@ def main() -> int:
     except ValueError as exc:
         as_json = "--json" in sys.argv[1:]
         message = str(exc)
-        if any(arg in ("permit_report", "permit_import") for arg in sys.argv[1:]):
+        # Some parse failures occur before argparse assigns the positional arguments.
+        operation = getattr(args, "operation", None)
+        permit_ops = ("permit_report", "permit_import")
+        if operation in permit_ops or (operation is None and set(sys.argv[1:]).intersection(permit_ops)):
             message = "Permit operations accept only an empty input object and optional --json."
         envelope = failure("", "invalid_arguments", message)
     else:

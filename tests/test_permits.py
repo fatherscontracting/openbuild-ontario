@@ -75,6 +75,16 @@ def test_ordinary_commands_offline(installed_cli, io_guard):
         assert json.loads(cmd.stdout)["error"]
 
 
+@pytest.mark.parametrize("query", ["permit_import", "permit_report"])
+def test_lookup_query_preserves_argument_errors(query, installed_cli, io_guard):
+    cmd = installed_cli("lookup", query, "--municipality", "Toronto", "--municipality",
+                        "Toronto", "--json", guard=io_guard)
+    assert cmd.returncode == 1 and cmd.stderr == ""
+    assert json.loads(cmd.stdout)["error"] == {
+        "code": "invalid_arguments", "message": "Supply each option only once.",
+    }
+
+
 def row(number, **changes):
     return {"PERMIT_NUM": f"private-{number}", "REVISION_NUM": "00", "STATUS": "Issued",
             "APPLICATION_DATE": "2024-01-01", "ISSUED_DATE": "2024-01-02",
