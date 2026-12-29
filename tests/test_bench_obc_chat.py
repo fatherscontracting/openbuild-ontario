@@ -51,6 +51,8 @@ def test_chat_pin_and_files(tmp_path):
     assert reason(version="wrong") == reason(digest="wrong") == adapter.MISSING[0]
     (tmp_path / "src/embeddings.py").write_text("changed")
     assert reason() == adapter.MISSING[0]
+    (tmp_path / "src/embeddings.py").write_text("src/embeddings.py")
+    assert reason() == adapter.BLOCKED[0]
     (tmp_path / "app.py").unlink()
     assert reason() == adapter.MISSING[0]
 
