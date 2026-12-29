@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.fatherscontracting/openbuild-ontario",
   "title": "OpenBuild Ontario",
-  "description": "Offline construction arithmetic and Ontario reference locators. Local MCP extra required.",
+  "description": "35 local tools for construction estimates, unit conversions and Ontario reference lookups.",
   "repository": {
     "url": "https://github.com/fatherscontracting/openbuild-ontario",
     "source": "github"
@@ -13,7 +13,17 @@
       "registryType": "pypi",
       "identifier": "openbuild-ontario",
       "version": "0.1.0",
-      "transport": {"type": "stdio"}
+      "transport": {
+        "type": "stdio"
+      },
+      "runtimeHint": "uvx",
+      "runtimeArguments": [
+        {
+          "type": "named",
+          "name": "--with",
+          "value": "openbuild-ontario[mcp]==0.1.0"
+        }
+      ]
     }
   ]
 }

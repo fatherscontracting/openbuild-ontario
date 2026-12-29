@@ -2,8 +2,8 @@
 
 Use the [rights matrix](../data/rights.json) before introducing any input,
 including a test fixture, benchmark corpus, generated page or search index.
-These are project decisions as of 2026-12-28. No licence or permission is
-granted here. No third-party content is cleared for bundling.
+The 0.1.0 grant applies only to covered original work under [NOTICE](../NOTICE).
+No third-party content is cleared for bundling.
 
 1. Identify the publisher, **exact edition** and every upstream component.
    Record the source IDs with the dependent output. The matrix check date
@@ -21,8 +21,8 @@ granted here. No third-party content is cleared for bundling.
 
 ## Licence choices for release
 
-The selected licences cover only original contributions the rights owners
-authorize for release. This selection grants no rights by itself.
+The following licences apply to the original contributions authorized for 0.1.0.
+The release authorization covers this version only. Review later versions separately.
 
 | Material | Selected licence |
 | --- | --- |

@@ -1,0 +1,51 @@
+name: Publish the verified PyPI version to the MCP Registry
+
+on:
+  workflow_dispatch:
+    inputs:
+      wheel_sha256:
+        description: SHA-256 of the approved wheel on PyPI
+        required: true
+        type: string
+
+permissions: {}
+concurrency: mcp-openbuild-ontario
+jobs:
+  register:
+    if: github.repository == 'fatherscontracting/openbuild-ontario' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check the approved release and registry identity
+        env:
+          WHEEL_SHA256: ${{ inputs.wheel_sha256 }}
+        run: |
+          python3 -I - <<'PY'
+          import hashlib, json, os, urllib.request
+          from pathlib import Path
+          manifest = Path('server.json').read_bytes()
+          assert hashlib.sha256(manifest).hexdigest() == 'd51353958ebd98414b759e1cbf96dc707b28fbfd3d434d911b385b40034262c9'
+          server = json.loads(manifest)
+          assert server['version'] == '0.1.0'
+          assert json.loads(Path('data/rights.json').read_text())['release_authorized'] is True
+          assert server['name'] == 'io.github.fatherscontracting/openbuild-ontario'
+          version = server['version']
+          with urllib.request.urlopen(f'https://pypi.org/pypi/openbuild-ontario/{version}/json', timeout=30) as response:
+              release = json.load(response)
+          assert 'mcp-name: ' + server['name'] in release['info']['description']
+          assert [f['digests']['sha256'] for f in release['urls'] if f['packagetype'] == 'bdist_wheel' and not f['yanked']] == [os.environ['WHEEL_SHA256']]
+          PY
+      - name: Publish via GitHub OIDC
+        run: |
+          curl --fail --silent --show-error --location --retry 3 https://github.com/modelcontextprotocol/registry/releases/download/v1.8.54/mcp-publisher_linux_amd64.tar.gz -o publisher.tar.gz
+          echo 'a46dc7ee31dc9c379e0fae7a1c2a57101f7496c4960fe3656153ec924ab80d75  publisher.tar.gz' | sha256sum -c -
+          tar xzf publisher.tar.gz mcp-publisher
+          ./mcp-publisher validate server.json
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish

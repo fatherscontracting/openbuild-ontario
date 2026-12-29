@@ -17,11 +17,11 @@ BASE = "addd31d034661542ada5ee4936ad397133423dc5"
 # Independent inventories from git archive of BASE. Include paths, link targets
 # and content, even for records (e.g. blocked probes) outside scorer coverage.
 INPUTS = ("src", "data", "web", "scripts/build_web.py", "scripts/web_guides.py",
-          "pyproject.toml", "uv.lock", "README.md")
+          "pyproject.toml", "uv.lock", "README.md", "LICENSE", "LICENSE-CC-BY-4.0", "NOTICE")
 HISTORICAL = "85d6453e9aa0987f87447a69640b2df37a34664b9d1289f9114a948c0165d176"
 # The notices and repository links change the distributed inputs. Detect drift,
 # but do not attribute the archived scores to this build.
-CANDIDATE = "17e3eaa777442b5b764d69dcfde3dc9b16175244f71fda3ee503c903bc23d2a8"
+CANDIDATE = "a3cd6f1beee65f5dcc86a8b426f2ca1bff0cff240f7ad6065ce4a039e4adfe05"
 # The transfer changed README links only. Individual run digests remain pinned.
 ARCHIVE = "f18ef4341cf9b33e5251caae39cbec8d7655a5c032201f18931b8bd8ff011626"
 ISSUES = "https://github.com/fatherscontracting/openbuild-ontario/issues"

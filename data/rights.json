@@ -2,7 +2,7 @@
   "schema_version": 1,
   "checked_on": "2026-12-28",
   "default": "hold",
-  "release_authorized": false,
+  "release_authorized": true,
   "decisions": {
     "link": "Public locator and original identifying metadata only.",
     "conditional": "Hold until every recorded condition and release review passes.",
@@ -11,7 +11,7 @@
   "sources": {
     "original-code": {
       "publisher": "OpenBuild Ontario contributors",
-      "edition": "Repository at e2f49ac",
+      "edition": "OpenBuild Ontario 0.1.0",
       "urls": [
         "https://github.com/fatherscontracting/openbuild-ontario/blob/e2f49acf50b5aabd1021e37a1a54d2f59beabb2e/pyproject.toml",
         "https://github.com/fatherscontracting/openbuild-ontario/blob/e2f49acf50b5aabd1021e37a1a54d2f59beabb2e/docs/research.md#sequence-and-boundaries",
@@ -20,22 +20,22 @@
       "intended_use": "Independently authored formula implementations",
       "uses": {
         "link": "link",
-        "quotation": "hold",
-        "adaptation": "hold",
+        "quotation": "conditional",
+        "adaptation": "conditional",
         "tables": "hold",
         "indexing": "hold",
-        "redistribution": "hold",
-        "commercial": "hold"
+        "redistribution": "conditional",
+        "commercial": "conditional"
       },
-      "basis": "Apache-2.0 selected for original code. No grant or publication yet.",
-      "notice": "None granted. If adopted, ship licence, retained notices, change markers and applicable NOTICE credits.",
+      "basis": "Apache-2.0 for covered original contributions only. See NOTICE.",
+      "notice": "Include LICENSE, NOTICE, retained notices and modification markings.",
       "accountable_role": "release owner",
-      "requires": "Document authorship, inbound and patent authority, file scope and signed owner approval.",
-      "fallback": "Keep work private."
+      "requires": "Apply the stated licence conditions to eligible original components only.",
+      "fallback": "Exclude material outside the approved scope."
     },
     "original-docs": {
       "publisher": "OpenBuild Ontario contributors",
-      "edition": "Repository at e2f49ac",
+      "edition": "OpenBuild Ontario 0.1.0",
       "urls": [
         "https://github.com/fatherscontracting/openbuild-ontario/blob/e2f49acf50b5aabd1021e37a1a54d2f59beabb2e/docs/research.md#sequence-and-boundaries",
         "https://creativecommons.org/licenses/by/4.0/"
@@ -43,18 +43,18 @@
       "intended_use": "Original explanations, synthetic fixtures and eligible original data",
       "uses": {
         "link": "link",
-        "quotation": "hold",
-        "adaptation": "hold",
+        "quotation": "conditional",
+        "adaptation": "conditional",
         "tables": "hold",
         "indexing": "hold",
-        "redistribution": "hold",
-        "commercial": "hold"
+        "redistribution": "conditional",
+        "commercial": "conditional"
       },
-      "basis": "CC BY 4.0 selected for eligible original content. No grant or publication yet.",
-      "notice": "None granted. If adopted, supply creator, retained notices, source, licence link and changes.",
+      "basis": "CC BY 4.0 for covered original contributions only. See NOTICE.",
+      "notice": "Credit OpenBuild Ontario contributors, link source and licence, retain credits and mark changes.",
       "accountable_role": "release owner",
-      "requires": "Record provenance and attribution per file, exclude embedded third parties and obtain signed owner approval.",
-      "fallback": "Keep drafts private."
+      "requires": "Apply the stated licence conditions to eligible original components only.",
+      "fallback": "Exclude material outside the approved scope."
     },
     "marks": {
       "publisher": "Respective mark owners",

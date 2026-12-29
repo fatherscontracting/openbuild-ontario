@@ -284,6 +284,8 @@ def build(out, origin=None, *, today=None):
     files["units.js"] = f"const units = {json.dumps(units, indent=2)};\n"
     for asset in ("estimate.js", "schedule.js", "form.js", "style.css", *(f"{op}.svg" for op in TOOLS)):
         files[asset] = (WEB / asset).read_text(encoding="utf-8")
+    for name in ("LICENSE", "LICENSE-CC-BY-4.0", "NOTICE"):
+        files[name] = (WEB.parent / name).read_text(encoding="utf-8")
     # Withdraw only optional exports from a previous build in this directory.
     for name in {"sitemap.xml", *(f"{key}.html" for key in GUIDES)} - files.keys():
         path = out / name

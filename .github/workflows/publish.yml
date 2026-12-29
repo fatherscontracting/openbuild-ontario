@@ -1,8 +1,12 @@
-name: Rehearse PyPI package build
+name: Rehearse or publish the PyPI package
 
-# Build only. No artifact uploads, publishing environment or identity token.
 on:
   workflow_dispatch:
+    inputs:
+      approved_sha256:
+        description: "Leave blank to rehearse. Enter the owner-approved bundle SHA-256 to publish to PyPI."
+        required: false
+        type: string
 
 permissions: {}
 
@@ -20,9 +24,71 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Require authorization before preparing a public release
+        if: inputs.approved_sha256 != ''
+        run: |
+          python3 -I - <<'PY'
+          import json, tomllib
+          from pathlib import Path
+          version = tomllib.loads(Path("pyproject.toml").read_text())["project"]["version"]
+          if version != "0.1.0" or json.loads(Path("data/rights.json").read_text())["release_authorized"] is not True:
+              raise SystemExit("Publication on hold")
+          PY
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: "0.14.0"
+          # uv-x86_64-unknown-linux-gnu.tar.gz from the 0.14.0 release.
+          checksum: "5ef099434875a9c9178db4c6d058b829f9b0619aaf9258ee38dec848acc216b9"
+          require-checksums: true
           enable-cache: false
-      - name: Test installed wheel and print distribution hashes
+      - name: Test the installed wheel and MCP extra
         run: bash scripts/rehearse_pypi.sh
+      - &verify
+        name: Check the commit and both distributions
+        env:
+          APPROVED: ${{ inputs.approved_sha256 }}
+        run: |
+          python3 -I - <<'PY'
+          from hashlib import sha256
+          import os
+          from pathlib import Path
+
+          files = sorted(Path("dist").iterdir())
+          if (len(files) != 2 or any(p.is_symlink() or not p.is_file() for p in files)
+                  or not files[0].name.endswith("-py3-none-any.whl")
+                  or not files[1].name.endswith(".tar.gz")):
+              raise SystemExit("Expected exactly one wheel and one source distribution")
+          manifest = [os.environ["GITHUB_SHA"]]
+          manifest.extend(f"{sha256(p.read_bytes()).hexdigest()}  {p.name}" for p in files)
+          bundle = sha256("\n".join(manifest).encode()).hexdigest()
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
+              print("### PyPI release candidate\n", file=out)
+              for line in manifest:
+                  print(f"    {line}", file=out)
+              print(f"\nBundle SHA-256 `{bundle}`", file=out)
+          approved = os.environ["APPROVED"]
+          if (approved or os.environ["GITHUB_JOB"] == "publish") and approved != bundle:
+              raise SystemExit("Commit or distributions do not match the approved bundle")
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: inputs.approved_sha256 != ''
+        with:
+          name: distributions
+          path: dist/
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    if: inputs.approved_sha256 != ''
+    runs-on: ubuntu-24.04
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: distributions
+          path: dist
+          digest-mismatch: error
+      - *verify
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3

@@ -1,11 +1,14 @@
-# OpenBuild Ontario 0.1.0 · local release rehearsal
+# OpenBuild Ontario 0.1.0 · release and verification
 
-29 December 2026 UTC · **Publication on hold**. These are local release
-notes. No upload, tag, licence grant, directory entry or live model test.
+29 December 2026 UTC · The owner authorized publication of version 0.1.0
+after the rights transfer to Unlimited AUM Inc. (Fathers Contracting).
+This supersedes the earlier publication hold for this release. The [notice](../NOTICE)
+identifies the original software covered by [Apache-2.0](../LICENSE) and
+the original content covered by [CC BY 4.0](../LICENSE-CC-BY-4.0).
 
-The current PyPI package needs [owner approval](contributing.md#before-publishing)
-for licensing and a separate decision to publish the wheel and source archive.
-Publisher and provenance checks are also outstanding. No independent domain
+Record the final reviewed commit and distribution hashes. Check publisher
+configuration and provenance separately. This authorization does not establish
+that a package or directory entry is live. No independent domain
 sign-off is needed to ship the current tools with regulated requests refused
 and unverified sources labelled.
 
@@ -21,12 +24,42 @@ the four artifacts.
 ## Python package rehearsal
 
 In a clean disposable checkout with uv 0.14.0, run
-`bash scripts/rehearse_pypi.sh`. The script creates a new environment,
-builds the source distribution and wheel, checks the packaged files and
-project links, tests the installed wheel and prints both SHA-256 hashes.
-The manual GitHub workflow runs the same check on main. It has read access
-to source and does not upload packages, request a publishing token or
-enter the PyPI environment. The complete offline rehearsal remains separate.
+`bash scripts/rehearse_pypi.sh`. The script builds both distributions,
+installs the wheel with its `[mcp]` extra using the locked dependency
+versions and checks the package contents and project links. It exercises
+the installed CLI and MCP server over stdio and prints both SHA-256 hashes.
+The complete offline rehearsal remains separate.
+
+On GitHub, run [publish.yml](../.github/workflows/publish.yml) manually on
+`main`. **Leave the approval field blank for a rehearsal.** The summary
+includes the commit, both filenames and hashes, and a bundle digest covering
+all three lines. A rehearsal uploads no files and never enters the
+publishing environment. Pushes and tags do not trigger this workflow.
+
+### Publication after approval
+
+1. Complete the [release checklist](contributing.md#before-publishing).
+   Configure [PyPI Trusted Publishing](https://docs.pypi.org/trusted-publishers/using-a-publisher/)
+   for `fatherscontracting/openbuild-ontario`, workflow `publish.yml` and
+   environment `pypi`. Restrict that environment to `main`.
+2. The reviewed commit must have `release_authorized` set to the JSON
+   boolean `true` in [the rights matrix](../data/rights.json). This file
+   ships in both distributions. Rehearse again after any change, including
+   a change to the flag. Record that commit and both
+   hashes against the approved release before uploading either file.
+3. Only for an approved public release, enter that rehearsal’s bundle
+   SHA-256 in a new manual run on the same commit. The build checks
+   authorization and the digest before sharing the two distributions as
+   a GitHub artifact. The separate `pypi` job checks the download and
+   recomputes the digest before using its short-lived publishing identity.
+   Only this job has `id-token: write`. Verify the resulting PyPI hashes
+   and attestations. The workflow makes no MCP registry submission.
+
+After verifying the public wheel, run [mcp.yml](../.github/workflows/mcp.yml)
+on the same commit with the wheel SHA-256. It checks the reviewed server
+manifest, package identity and public wheel before registering via GitHub OIDC.
+Both workflows limit approval to 0.1.0. Review the rights, version and
+manifest digest again for each new release.
 
 ## Reproduce on Apple silicon
 
@@ -97,7 +130,7 @@ checks. Do not backdate expired guides.
 ### Historical SHA-256 values
 
 These hashes and the consumer results below describe the [original rehearsal](https://github.com/fatherscontracting/openbuild-ontario/commit/9ab7f8e59d72d18e9d45d5712b7a52268d44b9cf).
-The new notices, credit and licence selections change the artifacts.
+The new notices, credit and licence files change the artifacts.
 Rebuild and verify them before publication.
 
 ```text
@@ -189,22 +222,18 @@ Skill evidence covers instructions and example execution only.
   and [pre-transfer registry name](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.orlyprofili%2Fopenbuild-ontario/versions/latest)
   lookups returned 404. Neither reserves a name. Verify control and
   availability for PyPI and the [new registry name](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.fatherscontracting%2Fopenbuild-ontario/versions/latest).
-  No verified publisher, owner approval or provenance
-  attestation is on file. Before a separately authorized release, verify
-  the repository, workflow and protected environment against the
+  Before publishing, verify the repository, workflow and protected
+  environment against the
   [PyPI Trusted Publisher](https://docs.pypi.org/trusted-publishers/) configuration
   and check provenance against the reviewed commit and hashes.
-- MCP registry submission is separate from PyPI publication. The draft
-  [server.json](../server.json) matches the PyPI project and version,
-  but the packaged description lacks
-  `mcp-name: io.github.fatherscontracting/openbuild-ontario` required by the
-  [registry](https://modelcontextprotocol.io/registry/package-types#pypi-packages).
-  The bare package also lacks the extra. Rehearse a client that selects
-  the extra and correct executable before any submission.
+- MCP registration follows verified PyPI installation. The packaged README
+  declares `mcp-name: io.github.fatherscontracting/openbuild-ontario`.
+  The [server manifest](../server.json) requests the matching MCP extra
+  via uvx. The package-name executable starts the same stdio server as
+  `openbuild-mcp`. Verify the published version and tool list before submission.
 - The [rights matrix](rights.md) and [release checklist](contributing.md#before-publishing)
-  still apply. Apache-2.0 and CC BY 4.0 are selected pending approval
-  of the covered files. No licences have been granted.
-  No third-party payload clearance. The 30 separate runtime and build
+  still apply. Keep the original licences and notices with the files
+  they cover. Third-party payloads remain excluded. The 30 separate runtime and build
   wheels each carried licence or notice files, including MIT for MCP
   and jsonschema, MPL-2.0 for certifi and MIT OR Apache-2.0 for uv_build.
   Preserve upstream texts and review embedded components and obligations

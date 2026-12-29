@@ -160,12 +160,16 @@ def test_broken_link(release, tmp_path):
 
 def test_metadata_rejects_core_dependency(release):
     info = (b"Name: openbuild-ontario\nVersion: 0.1.0\nProvides-Extra: mcp\n"
+            b"License-Expression: Apache-2.0 AND CC-BY-4.0\n"
+            b"License-File: LICENSE\nLicense-File: LICENSE-CC-BY-4.0\nLicense-File: NOTICE\n"
             b"Project-URL: Homepage, https://fatherscontracting.com\n"
             b"Project-URL: Repository, https://github.com/fatherscontracting/openbuild-ontario\n"
             b"Requires-Dist: mcp==1.30.0 ; extra == 'mcp'\n"
             b"Requires-Dist: jsonschema>=4.20,<5 ; extra == 'mcp'\n\n")
     data = info + (ROOT / "README.md").read_bytes()
-    assert release.check_metadata(data) is False
+    assert release.check_metadata(data) is True
+    with pytest.raises(AssertionError):
+        release.check_metadata(data.replace(b"License-File: NOTICE\n", b"", 1))
     with pytest.raises(AssertionError):
         release.check_metadata(data.replace(b"github.com/fatherscontracting/", b"github.com/stale/", 1))
     with pytest.raises(AssertionError):

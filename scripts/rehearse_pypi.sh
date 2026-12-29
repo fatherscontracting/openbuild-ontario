@@ -6,9 +6,14 @@ if [[ -e dist || -e .venv ]]; then
   echo "Use a fresh checkout with no dist or .venv directory." >&2
   exit 1
 fi
-uv sync --locked --python 3.15.3 --extra mcp --no-install-project
-uv build --python .venv/bin/python
-uv pip install --python .venv/bin/python --no-deps dist/*.whl
+uv sync --locked --python 3.15.3 --no-install-project
+uv build --no-create-gitignore --python .venv/bin/python
+# Resolve the extra from the wheel's own metadata using the locked runtime versions.
+uv export --locked --extra mcp --no-dev --no-emit-project > .venv/mcp-constraints.txt
+wheel=(dist/*.whl)
+uv pip install --python .venv/bin/python --constraints .venv/mcp-constraints.txt \
+  "${wheel[0]}[mcp]"
+uv pip check --python .venv/bin/python
 .venv/bin/python -B - <<'PY'
 import sys
 from pathlib import Path

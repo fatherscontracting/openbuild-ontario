@@ -33,6 +33,7 @@ SDIST = STEM + ".tar.gz"
 WEB = STEM + "-web.zip"
 SKILLS = STEM + "-skills.zip"
 SCHEMA = "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json"
+NOTICES = ("LICENSE", "LICENSE-CC-BY-4.0", "NOTICE")
 REPOSITORY = f"fatherscontracting/{NAME}"
 SERVER = f"io.github.{REPOSITORY}"
 SCHEMA_HASH = "3fba09590c99f61735d234822279f4223fab9e300c0a81e81c91ab62a4114de0"
@@ -56,7 +57,11 @@ def check_server(server, version):
     assert server["repository"] == {"url": f"https://github.com/{REPOSITORY}", "source": "github"}
     assert server["version"] == version
     assert server["packages"] == [{"registryType": "pypi", "identifier": NAME,
-                                   "version": version, "transport": {"type": "stdio"}}]
+                                   "version": version, "transport": {"type": "stdio"},
+                                   "runtimeHint": "uvx", "runtimeArguments": [
+                                       {"type": "named", "name": "--with",
+                                        "value": f"{NAME}[mcp]=={version}"}
+                                   ]}]
     assert "remotes" not in server
 
 
@@ -67,6 +72,8 @@ def check_metadata(data):
         "Homepage, https://fatherscontracting.com",
         f"Repository, https://github.com/{REPOSITORY}",
     ]
+    assert meta["License-Expression"] == "Apache-2.0 AND CC-BY-4.0"
+    assert sorted(meta.get_all("License-File", [])) == list(NOTICES)
     assert meta.get_all("Provides-Extra") == ["mcp"]
     requirements = [Requirement(item) for item in meta.get_all("Requires-Dist", [])]
     assert len(requirements) == 2
@@ -98,11 +105,16 @@ def inspect_python(folder, source):
     assert sum(name.endswith(".json") for name in payload) == 16
     wheel = zip_files(folder / WHEEL)
     info = STEM + ".dist-info/"
+    notices = {name: (source / name).read_bytes() for name in NOTICES}
+    for name, text in notices.items():
+        assert wheel.pop(info + "licenses/" + name) == text
     assert wheel.keys() == payload.keys() | {info + name for name in
                                              ("METADATA", "WHEEL", "entry_points.txt", "RECORD")}
     assert all(wheel[k] == v for k, v in payload.items())
     metadata = wheel[info + "METADATA"]
     identity = check_metadata(metadata)
+    assert identity, "MCP ownership marker missing"
+    check_server(json.loads((source / "server.json").read_text()), VERSION)
     with tarfile.open(folder / SDIST) as archive:
         files = {}
         for item in archive:
@@ -113,7 +125,7 @@ def inspect_python(folder, source):
             assert name not in files
             files[name] = archive.extractfile(item).read()
     assert tomllib.loads(files.pop("pyproject.toml").decode()) == PROJECT
-    assert files == {"src/" + k: v for k, v in payload.items()} | {
+    assert files == {"src/" + k: v for k, v in payload.items()} | notices | {
         "README.md": (source / "README.md").read_bytes(),
         "pyproject.toml.orig": (source / "pyproject.toml").read_bytes(), "PKG-INFO": metadata}
     return identity
@@ -136,6 +148,7 @@ def build(tmp, revision):
     shutil.move(tmp / "web", out / WEB.removesuffix(".zip"))
     skills = {str(p.relative_to(source)): p.read_bytes() for p in source.glob("skills/*/SKILL.md")}
     assert len(skills) == 8
+    skills.update({name: (source / name).read_bytes() for name in NOTICES})
     pack(out / SKILLS, skills)
     assert zip_files(out / SKILLS) == skills
     manifests = {}
@@ -419,9 +432,9 @@ def main():
         record = dict(a, revision=revision, date=str(today), version=VERSION, installs=installs,
                       dependencies={p.name: digest(p) for p in (stage / "deps").iterdir()},
                       browser={"widths": [390, 1280], "broken_link_rejected": True},
-                      second_web_sha256=b["raw_web_sha256"], refusals=rows, publication="hold")
+                      second_web_sha256=b["raw_web_sha256"], refusals=rows, publication="local rehearsal only")
         (dest / "evidence.json").write_text(json.dumps(record, sort_keys=True, indent=2) + "\n")
-        print("Local rehearsal passed. Publication on hold.", dest)
+        print("Local rehearsal passed. No files were published.", dest)
 
 
 if __name__ == "__main__":

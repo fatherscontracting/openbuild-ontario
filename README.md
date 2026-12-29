@@ -1,5 +1,7 @@
 # OpenBuild Ontario
 
+<!-- mcp-name: io.github.fatherscontracting/openbuild-ontario -->
+
 A free resource by [Fathers Contracting](https://fatherscontracting.com).
 
 > **Use at your own risk. Estimates and information only.** Results can be
@@ -35,6 +37,14 @@ status, [offline lookup](#find-an-authority-offline) and
 [municipal questions and fee arithmetic](docs/fees.md). The
 [browser bundle](#offline-browser-calculators) includes ten calculators, a
 commercial worksheet, dated research questions and an installation guide.
+
+## Install the package
+
+Use Python 3.11 or later. For a published release, install the CLI with
+`uv tool install openbuild-ontario` or the CLI and local MCP server with
+`uv tool install 'openbuild-ontario[mcp]'`. For Python imports, install
+`openbuild-ontario` into your virtual environment. The following source
+installation also works independently of PyPI.
 
 ## Try it locally
 
@@ -454,10 +464,12 @@ The builder exports exact factors from `units.UNITS` and packages only
 the named local assets and generated files. Formula v1 implements the
 [estimate rules](#estimate-concrete-and-finishes) in [estimate.js](web/estimate.js)
 and [room grouping](web/schedule.js).
-These original calculations, diagrams and examples are internal work
-under [original-code and original-docs](data/rights.json). The ZIP conveys
-no publication or redistribution approval. Keep [rights](docs/rights.md)
-and [safety](docs/safety.md) checks in place.
+Original software and templates use [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0).
+Original prose, instructions, diagrams and synthetic examples use
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Credit OpenBuild Ontario contributors and indicate changes.
+See [scope and exclusions](https://github.com/fatherscontracting/openbuild-ontario/blob/main/NOTICE).
+These terms exclude third-party material and marks.
 
 ### Verify the browser bundle
 

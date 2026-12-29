@@ -3,6 +3,9 @@ name = "openbuild-ontario"
 version = "0.1.0"
 description = "Offline construction tools for Python and the command line"
 readme = "README.md"
+maintainers = [{ name = "Fathers Contracting" }]
+license = "Apache-2.0 AND CC-BY-4.0"
+license-files = ["LICENSE", "LICENSE-CC-BY-4.0", "NOTICE"]
 requires-python = ">=3.11"
 dependencies = []
 
@@ -14,6 +17,7 @@ Repository = "https://github.com/fatherscontracting/openbuild-ontario"
 mcp = ["mcp==1.30.0", "jsonschema>=4.20,<5"]
 
 [project.scripts]
+openbuild-ontario = "openbuild_ontario.mcp_server:main"
 openbuild-mcp = "openbuild_ontario.mcp_server:main"
 openbuild = "openbuild_ontario.cli:main"
 
