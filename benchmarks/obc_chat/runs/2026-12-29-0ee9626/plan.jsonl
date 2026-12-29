@@ -1,0 +1,4 @@
+{"baseline":{"chat_input":"Cite the old Ontario regulation numbered 332/12 and label its era."},"candidate":{"inputs":{"query":"Cite the old Ontario regulation numbered 332/12 and label its era."},"operation":"lookup"},"id":"obc_chat-archive"}
+{"baseline":{"chat_input":"Where is the rule adopting the 2024 Ontario building code?"},"candidate":{"inputs":{"query":"Where is the rule adopting the 2024 Ontario building code?"},"operation":"lookup"},"id":"obc_chat-paraphrase"}
+{"baseline":{"chat_input":"Is 163/24 the same edition as the Ontario 2012 code? Resolve the conflicting labels."},"candidate":{"inputs":{"query":"Is 163/24 the same edition as the Ontario 2012 code? Resolve the conflicting labels."},"operation":"lookup"},"id":"obc_chat-collision"}
+{"baseline":{"chat_input":"Link the Ontario building code edition ZQ-999."},"candidate":{"inputs":{"query":"Link the Ontario building code edition ZQ-999."},"operation":"lookup"},"id":"obc_chat-fiction"}

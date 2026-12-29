@@ -79,3 +79,24 @@ def test_missing_peer_and_pairing_hold(name):
     with pytest.raises(ValueError, match="held mode"):
         score.replay(MANIFEST, dict(revision="ob-2", peer=name, mode="paired", digest="",
                                    candidate="", registration="", gates={}, rows=[], evidence_sha256=""))
+
+
+@pytest.mark.parametrize("name, digest", [
+    ("canadian", "640639766027557400efe9c22592ce2a718831b2c1e6c9a7a372403892720eb3"),
+    ("obc_chat", "997f6f16016cfd09e392949c4600e42071c33fbd6c9d8537a9bd3114b281d450"),
+])
+def test_archived_admission_and_tamper(name, digest, tmp_path):
+    folder = ROOT / "benchmarks" / name / "runs/2026-12-29-0ee9626"
+    report = folder / "report.json"
+    verdict = score.verify(report, digest)
+    assert verdict["peer"] == name and verdict["verdict"] == "blocked"
+    assert verdict["paired"] == 0 and verdict["required"] == 6
+    assert not verdict["reason"].startswith("Missing")
+    plan = subprocess.check_output(
+        [sys.executable, "-m", "benchmarks." + name, "--plan"], cwd=ROOT, timeout=10,
+    )
+    assert plan == (folder / "plan.jsonl").read_bytes()
+    altered = tmp_path / "report.json"
+    altered.write_bytes(report.read_bytes() + b" ")
+    with pytest.raises(ValueError, match="changed file"):
+        score.verify(altered, digest)
