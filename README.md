@@ -441,7 +441,7 @@ Provision Chromium separately before running the test suite. Playwright
 ```sh
 uv sync --locked
 uv run --locked python -m playwright install chromium
-UV_OFFLINE=1 uv run --locked pytest -q -s tests/test_web.py tests/test_web_more.py tests/test_pages.py
+UV_OFFLINE=1 uv run --locked pytest -q -n 0 -s tests/test_web.py tests/test_web_more.py tests/test_pages.py
 ```
 
 The [runner](tests/web_runner.py) extracts a fresh ZIP outside the checkout
@@ -718,10 +718,15 @@ the full suite. To verify a checkout and build both an sdist and a wheel, run
 
 ```sh
 uv lock --check
-uv sync --locked
-uv run --locked pytest -q
+uv sync --locked --extra mcp
+uv run --locked --extra mcp pytest -q
 uv build
 ```
+
+The MCP extra enables the installed stdio tests. The suite uses up to six
+local pytest-xdist workers to run independent tests concurrently. Add
+`-n 0` for a single process, especially for focused runs or live output
+with `-s`. Each CLI invocation still starts the installed executable.
 
 After provisioning, repeat with `UV_OFFLINE=1`. With a single wheel in
 `dist/`, check the installed package outside the checkout on a POSIX shell.
@@ -743,6 +748,11 @@ uv pip install --offline --python "$tmp/venv/bin/python" dist/*.whl
 
 Expect an import under the temporary environment, matching versions and
 a final `unknown_operation` response with exit 1.
+
+For a fresh [locator diagnostic](benchmarks/locator_lab/README.md#reproduce),
+use a separate clean checkout at `80d408c574a83914448fe55eb8f26e62e1915056`.
+The run checks the original README and lock file. Archived evidence still
+replays on the current checkout.
 
 ## Adding operations and tests
 
@@ -771,5 +781,5 @@ a final `unknown_operation` response with exit 1.
    the `installed_cli` pytest fixture from `tests/conftest.py`. Pass individual
    arguments, e.g. `installed_cli("unknown", "--json")`. Check exit status,
    streams, full envelope parity and display precision. Run the new file with
-   `uv run --locked pytest -q tests/test_<group>.py`, then the full suite with
-   `uv run --locked pytest -q`.
+   `uv run --locked --extra mcp pytest -q -n 0 tests/test_<group>.py`, then
+   the [full suite](#build-and-verify).
