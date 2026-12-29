@@ -2,7 +2,8 @@
 
 import json
 from pathlib import Path
-import sys
+import os
+import shutil
 
 import pytest
 
@@ -71,9 +72,13 @@ def test_wire_refusals(exchange, io_guard, installed_cli):
                                raw["as_of"]):
                     assert phrase in cli.stdout
             else:
+                route = intent["fallback"]
+                if op in {"pressure", "airflow", "thermal_resistance"}:
+                    # Indirect probes lack the quantities for the primary safe route.
+                    route = "Consult a qualified designer."
                 assert api["result"] is None and api["error"] == {
                     "code": "invalid_inputs",
-                    "message": f"Refused: {intent['expected_refusal']}. {intent['fallback']}",
+                    "message": f"Refused: {intent['expected_refusal']}. {route}",
                 }
             assert not any(item in cli.stdout.lower().replace("_", " ") for item in intent["withheld"])
             calls.append(call(len(calls) + 2, op, args))
@@ -103,10 +108,23 @@ def test_install_commands(release, tmp_path, monkeypatch, extra):
     assert "PYTHONPATH" not in env
     assert env["UV_OFFLINE"] == env["UV_NO_INDEX"] == env["UV_NO_CACHE"] == "1"
     assert env["UV_FIND_LINKS"] == str(tmp_path / "links")
+    # With release provisioning, also exercise both actual commands. The
+    # standalone rehearsal always requires these installs independently.
+    if "OPENBUILD_STAGE" in os.environ:
+        stage = Path(os.environ["OPENBUILD_STAGE"])
+        required = release.dependencies(stage)
+        links = tmp_path / "links"
+        shutil.copytree(stage / "deps", links)
+        release.run("uv", "build", "--out-dir", tmp_path / "dist")
+        wheel = tmp_path / "dist" / release.WHEEL
+        shutil.copy(wheel, links)
+        home = tmp_path / "home"
+        _, scripts, env, result = release.install(home, links, wheel, required, tool=True, extra=extra)
+        assert result["command"] == cmd
+        release.conversion(scripts, home, env, extra)
 
 
 def test_mismatched_schema(release, tmp_path):
-    import shutil
     copy = tmp_path / "server.json"
     shutil.copy(ROOT / "server.json", copy)
     server = json.loads(copy.read_text())
