@@ -11,9 +11,8 @@ from .units import DimensionError, UNITS
 MAX_ZONES = 20
 MAX_LABEL = 32
 _AREA = UNITS["m2"]
-_REQUIRED = {"id", "use", "area"}
 _COUNTS = ("fixed_seats", "plumbing_fixtures")
-_ALLOWED = _REQUIRED.union(_COUNTS, {"finish"})
+_ALLOWED = {"id", "use", "area", *_COUNTS, "finish"}
 
 
 def _label(value: object) -> str:
@@ -68,11 +67,14 @@ def _schedule(zones: object) -> dict:
     groups: dict[_Finish, Fraction] = {}
     total = Fraction()
     for zone in zones:
-        if not isinstance(zone, dict) or not _REQUIRED <= zone.keys() <= _ALLOWED:
+        if not isinstance(zone, dict) or not {"id", "use"} <= zone.keys() <= _ALLOWED:
             raise ValueError("Supply id, use and area with only optional counts and finish.")
         key = _label(zone["id"])
         if key in rooms:
             raise ValueError("Zone IDs must be unique.")
+        if "area" not in zone or (isinstance(zone["area"], str) and not zone["area"].strip()):
+            raise ValueError("Enter a positive measured area with units (m2 or ft2) for each zone, "
+                             "even when reporting seats.")
         area = positive(zone["area"]).to(_AREA).value
         total += area
         room = {"id": key, "use": _label(zone["use"]), "area": estimate_number(area),

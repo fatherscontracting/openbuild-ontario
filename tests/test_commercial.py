@@ -145,6 +145,22 @@ def test_invalid_row(change):
     assert api["result"] is None and api["error"]["code"] == "invalid_inputs"
 
 
+@pytest.mark.parametrize("seats", [1, 2.5])
+def test_seats_without_area(seats, installed_cli):
+    zone = {"id": "A", "use": "seating", "fixed_seats": seats}
+    for incomplete in (zone, dict(zone, area=" ")):
+        api = run(OP, {"zones": [incomplete]})
+        assert api["result"] is None and api["error"]["code"] == "invalid_inputs"
+        assert "positive measured area with units" in api["error"]["message"]
+        command = installed_cli(OP, "--zone", json.dumps(incomplete), "--json")
+        assert command.returncode == 1 and command.stdout == encode(api) + "\n"
+    measured = run(OP, {"zones": [dict(zone, area="10 m2")]})
+    if seats == 1:
+        assert measured["result"]["fixed_seats"] == 1
+    else:
+        assert "fixed_seats" in measured["error"]["message"]
+
+
 def test_required_fields_and_bounds():
     zones = [dict(ZONE, id=str(i)) for i in range(21)]
     assert run(OP, {"zones": zones[:20]})["result"]["total_area"] == 200

@@ -76,6 +76,8 @@ async def replay_rooms(page, case):
     api = run(WORKSHEET, inputs)
     assert api["units"] == case["units"]
     await page.get_by_role("button", name="Load example").press("Enter")
+    if len(inputs["zones"]) == 1:
+        await page.get_by_role("button", name="Remove zone 2").press("Enter")
     for index, zone in enumerate(inputs["zones"], 1):
         if index > 2:
             await page.locator("#add").press("Enter")
@@ -89,6 +91,7 @@ async def replay_rooms(page, case):
             control = group.get_by_label(await label.inner_text(), exact=True)
             await control.fill(str(values.pop(await control.get_attribute("name"), "")))
         assert not values
+    assert await page.locator("#zones fieldset").count() == len(inputs["zones"])
     assert not await page.locator("[name=request], [name=factor], dd").count()
     if "request" in inputs:
         # No design control. Exercise the refusal even for a modified form.
@@ -159,6 +162,21 @@ async def worksheet(directory, width):
         for case in cases:
             await replay_rooms(page, case)
         print(f"{WORKSHEET}: {len(cases)} shared cases")
+        for seats in (1, 2.5):
+            zone = {"id": "A", "use": "seating", "fixed_seats": seats}
+            inputs = {"zones": [zone]}
+            await replay_rooms(page, live_case(WORKSHEET, inputs))
+            assert await page.get_by_role("alert").inner_text() == run(WORKSHEET, inputs)["error"]["message"]
+            area = page.locator("[name=area]")
+            assert await area.get_attribute("aria-invalid") == "true"
+            assert await page.locator("[name=area]:focus").count() == 1
+            await area.fill("10 m2")
+            await area.press("Enter")
+            if seats == 1:
+                assert await page.locator('[data-result="fixed_seats"]').all_inner_texts() == ["1", "1"]
+            else:
+                assert await page.locator("[name=fixed_seats][aria-invalid=true]:focus").count() == 1
+                assert not await page.locator("dd").count()
         # Distinct printable labels must stay distinguishable in the visible orders.
         spaced = [{"id": f"Unit{gap}A", "use": f"Open{gap}office", "area": "1 m2",
                    "finish": {"id": f"White{gap}oak", "pack_area": "2 m2"}}

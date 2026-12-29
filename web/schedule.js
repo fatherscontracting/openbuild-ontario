@@ -106,7 +106,11 @@ function schedule(form) {
       return field.value;
     }
     function areaInMetres(key) {
-      return convert(measure(get(key), "m2"), "m2");
+      const text = get(key);
+      if (key === "area" && !text.trim()) {
+        fail("Enter a positive measured area with units (m2 or ft2) for each zone, even when reporting seats.");
+      }
+      return convert(measure(text, "m2"), "m2");
     }
     try {
       const id = zoneLabel(get("id"));
