@@ -68,8 +68,10 @@ origin belong to that subject. All other unexpected exceptions block.
 Keep the #27 mappings, including checking laminate coverage. Use exact
 input units and retain unrounded readings. Run the separate 10% probe
 during development. No change to any calculator. For other interfaces
-require equally attributable runtime evidence under this same rule or
-block. No guessing from a transport error.
+require equally attributable runtime evidence under this same rule.
+Until a peer adapter and its narrow trace policy are reviewed and frozen
+before execution, no execution failure is admissible for either side of
+that comparison. No guessing from a transport error.
 
 Freeze clean code, adapters, environment, budgets, rights, tests and review
 before unlocking the reserved split. Generate both splits again for the

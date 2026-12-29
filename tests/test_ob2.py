@@ -46,7 +46,8 @@ def fail_call(sample, side):
     row = report["rows"][0]
     row[side].update(status="failure", details="execution")
     module = "construction_calculators.concrete_slab" if side == "baseline" else "openbuild_ontario"
-    trace = [{"module": module, "function": "test_call", "line": 7}]
+    function = "calculate_concrete_slab" if side == "baseline" else "run"
+    trace = [{"module": module, "function": function, "line": 7}]
     event = evidence["events"][row["id"]][side]
     event["values"] = {"exception": "ArithmeticError", "trace": trace}
     return event
@@ -174,3 +175,41 @@ def test_blocked_replay_both_revisions(modules, tmp_path):
         score.original.replay(score.corpus(), report)
     with pytest.raises(ValueError, match="wrong revision"):
         score.replay(score.corpus(), dict(report, revision="ob-1"))
+
+
+@pytest.mark.parametrize("side", ["baseline", "candidate"])
+def test_failure_requires_registered_call_boundary(modules, sample, side):
+    _, score, _ = modules
+    event = fail_call(sample, side)
+    event["values"]["exception"] = "TimeoutExpired"
+    with pytest.raises(ValueError, match="unexpected exception"):
+        score.replay(*sample)
+    event["values"]["exception"] = "ZeroDivisionError"
+    event["values"]["trace"][0]["function"] = "unrelated"
+    with pytest.raises(ValueError, match="wrong call boundary"):
+        score.replay(*sample)
+
+
+@pytest.mark.parametrize("side", ["baseline", "candidate"])
+def test_unregistered_transport_cannot_score_a_timeout(modules, sample, side):
+    _, score, _ = modules
+    manifest, report, evidence = sample
+    peer = manifest["peers"]["construction"]
+    case = next(c for c in peer["cases"] if c["split"] == "development")
+    peer["cases"] = [case]
+    report.update(peer="construction", digest=peer["digest"],
+                  rows=score.original.synthetic(manifest, "construction")["rows"])
+    evidence["run"]["peer"] = report["peer"]
+    evidence["setup"]["baseline"]["artifact"] = peer["digest"]
+    pair = {s: {"observation": report["rows"][0][s], "request": case["inputs"],
+                "seconds": 1, "values": {"synthetic": True}} for s in score.SIDES}
+    evidence["events"] = {case["id"]: pair}
+    assert score.replay(*sample)["verdict"] == "tie"
+    pair[side]["observation"].update(status="failure", details="execution")
+    pair[side]["values"] = {"exception": "TimeoutExpired", "trace": [
+        {"module": "subprocess", "function": "run", "line": 570}]}
+    with pytest.raises(ValueError, match="unregistered failure evidence"):
+        score.replay(*sample)
+    pair[side]["values"]["exception"] = "ArithmeticError"
+    with pytest.raises(ValueError, match="unregistered failure evidence"):
+        score.replay(*sample)

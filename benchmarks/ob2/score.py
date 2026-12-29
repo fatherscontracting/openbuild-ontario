@@ -11,7 +11,7 @@ from benchmarks.ob2.worker import PACKAGES
 from benchmarks.score import canonical, fields, read_json, require
 
 
-REGISTRATION = "7e0000697361565cd1ad31961d547876c2a46ceac1067a1512c1b69db6d8ec46"
+REGISTRATION = "f60a2e3726f0385db68b3b0efce7f6ddd147aa99f8b1280d89f5039f1a0bb3dd"
 SCORER = "01893cc9e87a82d5be22f70080b9da82e352a8bcbb1581d15fbeb224d5895dfa"
 SIDES = ("baseline", "candidate")
 
@@ -53,11 +53,23 @@ def cells(record, event, version, case, manifest, side):
         fields(frame, {"module", "function", "line"}, "frame")
         require(all(isinstance(frame[k], str) and frame[k].strip() for k in ("module", "function"))
                 and type(frame["line"]) is int and frame["line"] > 0, "invalid frame")
-    if case["id"].startswith("buildvision-"):
-        require(values["exception"] in {"ArithmeticError", "ZeroDivisionError", "OverflowError",
-                                        "FloatingPointError"}, "unexpected exception")
-        require(all(f["module"].split(".")[0] == PACKAGES[side] for f in trace),
-                "foreign trace")
+    # A new transport needs its own reviewed evidence policy before evaluation.
+    # No unregistered interface can turn a process/transport exception into a gain.
+    require(case["id"].partition("-")[0] == "buildvision", "unregistered failure evidence")
+    require(values["exception"] in {"ArithmeticError", "ZeroDivisionError", "OverflowError",
+                                    "FloatingPointError"}, "unexpected exception")
+    require(all(f["module"].split(".")[0] == PACKAGES[side] for f in trace),
+            "foreign trace")
+    if side == "baseline":
+        entry = {
+            "slab": ("construction_calculators.concrete_slab", "calculate_concrete_slab"),
+            "laminate": ("construction_calculators.flooring", "calculate_flooring"),
+            "margin": ("construction_calculators.markup", "calculate_markup_from_margin"),
+            "markup": ("construction_calculators.markup", "calculate_markup"),
+        }[case["inputs"]["task"]]
+    else:
+        entry = ("openbuild_ontario", "run")
+    require((trace[0]["module"], trace[0]["function"]) == entry, "wrong call boundary")
     return {"status": False, "details": False}
 
 
