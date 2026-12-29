@@ -20,6 +20,8 @@ def verify(path, digest):
         run.validate(evidence, manifest, development=False)
         keys = [c["id"] for c in manifest["peers"]["construction"]["cases"]]
         run.check_log(path.parent, evidence, keys)
+        expected_start = (canonical(evidence["run"]) + "\n").encode()
+        require((path.parent / "start.json").read_bytes() == expected_start, "changed start bytes")
     return dict(score.replay(manifest, report, evidence), round=registration.ROUND)
 
 

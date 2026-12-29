@@ -165,3 +165,28 @@ def test_only_observed_numeric_conversions_can_be_accepted(side, target):
             observe(value)
     for value in (0, 16.1544):
         assert observe(value)[:2] == ("ok", {"m": value} if target == "m" else "accepted")
+
+
+def test_paired_archive_and_independent_tampering(tmp_path):
+    import shutil
+
+    archive = registration.HERE / "runs/2026-12-29-3e03ffb"
+    digest = "c560a52e803cefcca8ba179c59e0195ff1e5db6f4cfe76a75ad43c58b2764559"
+    report = archive / "evaluation/report.json"
+    verdict = score.verify(report, digest)
+    assert verdict == run.read_json(archive / "verdict.json")
+    assert verdict["verdict"] == "win" and verdict["paired"] == verdict["required"] == 7
+    assert len(verdict["gains"]) == 3 and not verdict["losses"] and not verdict["incorrect"]
+    freeze = archive / "dev/freeze.json"
+    run.read_json(freeze, "128a6ff15494659ae5838d66122651490a81ee5b72b5b7759ae0462ed7a737d0")
+    start = run.read_json(report.parent / "start.json")
+    run.admit(freeze, start.copy(), registration.corpus())
+    with pytest.raises(ValueError):
+        ob2.verify(report, digest)
+    for name in ("report.json", "report.json.evidence", "calls.jsonl", "start.json"):
+        folder = tmp_path / ("copy-" + name)
+        shutil.copytree(report.parent, folder)
+        path = folder / name
+        path.write_bytes(path.read_bytes() + b" ")
+        with pytest.raises(ValueError):
+            score.verify(folder / "report.json", digest)

@@ -79,3 +79,67 @@ dimension conflict. A zero plug left the original quotes unchanged.
 Both prices matched the independent CAD 45 arithmetic at 8% (48.60
 markup, 48.91 margin) and zero margin left 45 unchanged. These are
 diagnostics only. No calculator changed.
+
+## Seven-pair evaluation · 2026-12-29 UTC
+
+**OpenBuild passed 14 of 14 checks and Construction MCP 0.8.0 passed
+11 of 14.** All seven pairs returned. Three checks differed in favour
+of OpenBuild, with no losses or failed gates. This meets the registered
+win rule on these tasks at these pins. Five pairs agreed on both
+measures. [Round one](../README.md#run-record) remains blocked at 0/7.
+
+| Differing check | Construction MCP | OpenBuild |
+| --- | --- | --- |
+| Unresolved paint, status | Declared a lowest bidder | Withheld the difference |
+| Unresolved paint, detail | Accepted the comparison despite an unpriced exclusion | Identified the unresolved paint scope |
+| Length to volume, detail | Rejected the named unit pair without a dimension explanation | Identified the conflicting dimensions |
+
+Both servers rejected the incompatible volume conversion. Only the
+reason differed. Construction's convert_units could distinguish a
+dimension conflict from unavailable conversion data and request the
+missing geometry. Its bid_level rows and general warning still identify
+the need to check gaps. The headline nevertheless ranks the bids. It
+could withhold that ranking until the exclusion is priced. Supplying
+the plug once gave CAD 970 against CAD 950 on both sides. The
+[exact list of differing cells](runs/2026-12-29-3e03ffb/verdict.json)
+indexes the [recorded requests](runs/2026-12-29-3e03ffb/evaluation/calls.jsonl)
+for diagnosis. Use the replay below to reproduce the verdict.
+
+The five development cases and prior observed behaviour were known.
+The two fresh cases retained the prior shapes and changed numerical
+parameters. The volume error class was also exercised by a public
+control before the freeze. These are narrow checks of a known interface.
+They establish no advantage on other tasks, releases or real estimates.
+Rounding of the derived rates differed in public controls and did not
+affect the primary price check.
+
+### Independent run record
+
+* Candidate and adapters at clean `3e03ffb6127abbb656fafe9bf6bd7e1a5d3acefb`.
+  The admission reviewer caught a missing numeric result check on
+  conversion successes. The repair excludes nulls and Booleans on both
+  sides. All 20 public responses reproduced, including wire hashes.
+  Review passed after the fix, with 209 focused and 815 full tests
+  passing without skips. No subject changes.
+* [Reviewed development](runs/2026-12-29-3e03ffb/dev/development.json)
+  SHA-256 `7c09a4cde3786a3726220edbab49ab53f03eddcc59d45c10cbab4cfed2dadef7`.
+  [Freeze](runs/2026-12-29-3e03ffb/dev/freeze.json) SHA-256
+  `128a6ff15494659ae5838d66122651490a81ee5b72b5b7759ae0462ed7a737d0`.
+* macOS 26.7.3 arm64, CPython 3.15.3, uv 0.14.0. The
+  [evidence](runs/2026-12-29-3e03ffb/evaluation/report.json.evidence)
+  records the installed distributions, sandbox and requests. Two fresh
+  setups took under 0.66 s each. All 14 sessions took under 1.39 s
+  each. No retries or spend. All ten repeated development responses
+  matched the freeze, including unmodified response hashes.
+* [Report](runs/2026-12-29-3e03ffb/evaluation/report.json) replayed
+  identically twice with the digest below. The initial replay detected
+  changed report, evidence and log bytes. An extra test found that the
+  auxiliary start file allowed whitespace changes. Replay now checks
+  that file's exact canonical bytes too. All four modified copies exited
+  1. The original files, observations, gates and scores stayed unchanged.
+
+```sh
+REPORT=benchmarks/construction/v2/runs/2026-12-29-3e03ffb/evaluation/report.json
+RECORDED_SHA256=c560a52e803cefcca8ba179c59e0195ff1e5db6f4cfe76a75ad43c58b2764559
+UV_OFFLINE=1 uv run --locked --extra mcp python -m benchmarks.construction.v2.score --report "$REPORT" --sha256 "$RECORDED_SHA256"
+```
