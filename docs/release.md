@@ -18,6 +18,16 @@ this rehearsal. No private records, dependency wheels, browser runtime,
 benchmarks, analytics, external calculator or development tree belong in
 the four artifacts.
 
+## Python package rehearsal
+
+In a clean disposable checkout with uv 0.14.0, run
+`bash scripts/rehearse_pypi.sh`. The script creates a new environment,
+builds the source distribution and wheel, checks the packaged files and
+project links, tests the installed wheel and prints both SHA-256 hashes.
+The manual GitHub workflow runs the same check on main. It has read access
+to source and does not upload packages, request a publishing token or
+enter the PyPI environment. The complete offline rehearsal remains separate.
+
 ## Reproduce on Apple silicon
 
 Start from the reviewed commit on a clean branch. This recipe uses macOS

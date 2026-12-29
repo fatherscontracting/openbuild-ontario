@@ -21,7 +21,7 @@ INPUTS = ("src", "data", "web", "scripts/build_web.py", "scripts/web_guides.py",
 HISTORICAL = "85d6453e9aa0987f87447a69640b2df37a34664b9d1289f9114a948c0165d176"
 # The notices and repository links change the distributed inputs. Detect drift,
 # but do not attribute the archived scores to this build.
-CANDIDATE = "3910e02d27af284bca611aa690e39db4b450437ce9db38c7db366485d0c7a1b8"
+CANDIDATE = "17e3eaa777442b5b764d69dcfde3dc9b16175244f71fda3ee503c903bc23d2a8"
 # The transfer changed README links only. Individual run digests remain pinned.
 ARCHIVE = "f18ef4341cf9b33e5251caae39cbec8d7655a5c032201f18931b8bd8ff011626"
 ISSUES = "https://github.com/fatherscontracting/openbuild-ontario/issues"

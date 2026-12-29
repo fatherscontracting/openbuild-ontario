@@ -63,6 +63,10 @@ def check_server(server, version):
 def check_metadata(data):
     meta = BytesParser().parsebytes(data)
     assert (meta["Name"], meta["Version"]) == (NAME, VERSION)
+    assert sorted(meta.get_all("Project-URL", [])) == [
+        "Homepage, https://fatherscontracting.com",
+        f"Repository, https://github.com/{REPOSITORY}",
+    ]
     assert meta.get_all("Provides-Extra") == ["mcp"]
     requirements = [Requirement(item) for item in meta.get_all("Requires-Dist", [])]
     assert len(requirements) == 2
