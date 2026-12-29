@@ -40,6 +40,8 @@ def test_scorecards(checkout):
     assert rendered.returncode == 0, rendered.stderr
     assert rendered.stdout == page.read_bytes()
     text = rendered.stdout.decode()
+    assert "All comparison claims for the current build are\nwithdrawn" in text
+    assert report.HISTORICAL in text and report.HISTORICAL != report.CANDIDATE
     for name in ("BuildVision", "Construction MCP", "Canadian Building Code MCP",
                  "Ontario Building Code Chat", "Dust 2 Engineering"):
         assert text.count(f"## {name} ·") == 1
@@ -87,7 +89,8 @@ def test_changed_result_or_missing_case(checkout, remove):
 
 
 @pytest.mark.parametrize("name", ["src/openbuild_ontario/units.py", "src/openbuild_ontario/new.py",
-                                  "data/rights.json", "pyproject.toml", "uv.lock", "web/schedule.js"])
+                                  "data/rights.json", "pyproject.toml", "uv.lock", "web/schedule.js",
+                                  "README.md", "web/page.html", "src/openbuild_ontario/mcp_server.py"])
 def test_candidate_drift(checkout, name):
     with (checkout / name).open("ab") as stream:
         stream.write(b"\n")

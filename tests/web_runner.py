@@ -17,7 +17,7 @@ from openbuild_ontario import run
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "https://github.com/orlyprofili/openbuild-ontario/blob/"
 BASE = REPO + "c8d93e71c4dc81ac5f8f2862d97dbe3a29da9ea5/"
-CREDIT = REPO + "90b13610c4c8b9f94ebff26ea12e05e7d005662a/docs/research.md#L7"
+CREDIT = "https://fatherscontracting.com"
 PROJECT_LINKS = {CREDIT, REPO + "main/README.md"} | {
     BASE + path for path in (
         "web/estimate.js", "web/schedule.js", "pyproject.toml",
@@ -154,6 +154,7 @@ async def keyboard_edit(page):
     assert await page.locator("button[type=submit]:focus").count() == 1
     await page.keyboard.press("Enter")
     assert await page.locator("#estimate:focus dd").count() > 0
+    assert await page.locator("#estimate .result-note").is_visible()
     await fields[0].focus()
     await page.keyboard.press("End")
     await page.keyboard.type("!")

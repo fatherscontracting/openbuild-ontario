@@ -1,4 +1,9 @@
-"""Offline operation registry and Python entry point."""
+"""OpenBuild Ontario, a free resource by Fathers Contracting.
+
+Estimates and information only. Use at your own risk. Verify before buying
+or building. No professional advice, design, safety or compliance decisions.
+See the package README for the full liability notice.
+"""
 
 import json
 from collections.abc import Callable
@@ -22,6 +27,13 @@ from .routing import route_project
 from .units import convert
 
 __version__ = version("openbuild-ontario")
+
+USE_NOTICE = (
+    "Estimates and information only. Use at your own risk. Verify results independently "
+    "before ordering or building. No professional advice, design or approval. "
+    "Fathers Contracting and contributors disclaim warranties and liability to the "
+    "extent permitted by law."
+)
 
 
 @dataclass(frozen=True)

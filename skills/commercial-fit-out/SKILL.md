@@ -5,6 +5,11 @@ description: "Inventory commercial fit-out rooms, reported seats, fixtures and g
 
 # Build a commercial fit-out inventory
 
+Use at your own risk. Give estimates and information only. Remind users
+to verify independently before ordering or building. No professional advice.
+Fathers Contracting and contributors disclaim warranties and liability
+to the extent permitted by law.
+
 Use only non-identifying, authorized inputs. Exclude names, addresses,
 keys, files and restricted text or tables. Use public links as locators only.
 Never fetch, install, submit or decide design, compliance or approval.

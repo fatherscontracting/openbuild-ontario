@@ -3,7 +3,7 @@
 import json
 import sys
 
-from . import __version__, operations, run
+from . import USE_NOTICE, __version__, operations, run
 from .cli import _estimate_float, _unique_object
 from .mcp_schemas import SCHEMAS
 from .results import Envelope, encode, failure
@@ -76,6 +76,7 @@ class Session:
                 # Offer just the revision exercised with the external client.
                 result = types.InitializeResult(
                     protocolVersion=PROTOCOL,
+                    instructions=USE_NOTICE,
                     capabilities=types.ServerCapabilities(tools=types.ToolsCapability()),
                     serverInfo=types.Implementation(name="openbuild-ontario", version=__version__),
                 )

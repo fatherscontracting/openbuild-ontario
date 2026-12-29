@@ -6,7 +6,7 @@ import json
 import sys
 from typing import NoReturn
 
-from . import __version__, operations, run
+from . import USE_NOTICE, __version__, operations, run
 from .results import Envelope, encode, failure
 from .trades import CONVERSIONS, FIELDS
 
@@ -206,7 +206,7 @@ def _print_result(envelope: Envelope) -> None:
 
 
 def main() -> int:
-    parser = _Parser(prog="openbuild", allow_abbrev=False)
+    parser = _Parser(prog="openbuild", allow_abbrev=False, description=USE_NOTICE)
     parser.add_argument("--version", action="version", version=__version__)
     available = ", ".join(operations()) or "none"
     parser.add_argument("operation", help=f"Available operations: {available}")
@@ -291,5 +291,7 @@ def main() -> int:
     elif error:
         print(f"{error['code']}: {error['message']}", file=sys.stderr)
     else:
+        if sys.stdout.isatty() and sys.stderr.isatty():
+            print(USE_NOTICE, file=sys.stderr)
         _print_result(envelope)
     return 1 if error else 0

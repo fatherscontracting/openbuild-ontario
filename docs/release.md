@@ -3,6 +3,12 @@
 29 December 2026 UTC · **Publication on hold**. These are local release
 notes. No upload, tag, licence grant, directory entry or live model test.
 
+The current PyPI package needs [owner approval](contributing.md#before-publishing)
+for licensing and a separate decision to publish the wheel and source archive.
+Publisher and provenance checks are also outstanding. No independent domain
+sign-off is needed to ship the current tools with regulated requests refused
+and unverified sources labelled.
+
 This candidate provides an offline Python library, CLI, optional read-only
 stdio server, eight portable skills and a static ZIP. The web bundle has ten
 calculators, a commercial worksheet and install instructions. Snapshot
@@ -78,7 +84,11 @@ record both raw hashes, then sort entries and fix ZIP times to 1980-01-01
 for the tested archive. Keep the actual UTC build day for withdrawal
 checks. Do not backdate expired guides.
 
-### Tested SHA-256 values
+### Historical SHA-256 values
+
+These hashes and the consumer results below describe the [original rehearsal](https://github.com/orlyprofili/openbuild-ontario/commit/9ab7f8e59d72d18e9d45d5712b7a52268d44b9cf).
+The new notices, credit and licence selections change the artifacts.
+Rebuild and verify them before publication.
 
 ```text
 cb2461159bc93287f83d2f2d03f0bedcc234e9b29e57f8afd87a07e13a93e709  openbuild_ontario-0.1.0-py3-none-any.whl
@@ -173,14 +183,16 @@ Skill evidence covers instructions and example execution only.
   the repository, workflow and protected environment against the
   [PyPI Trusted Publisher](https://docs.pypi.org/trusted-publishers/) configuration
   and check provenance against the reviewed commit and hashes.
-- [server.json](../server.json) is a local metadata draft. It matches
-  the PyPI project and version, but the packaged description lacks
+- MCP registry submission is separate from PyPI publication. The draft
+  [server.json](../server.json) matches the PyPI project and version,
+  but the packaged description lacks
   `mcp-name: io.github.orlyprofili/openbuild-ontario` required by the
   [registry](https://modelcontextprotocol.io/registry/package-types#pypi-packages).
   The bare package also lacks the extra. Rehearse a client that selects
   the extra and correct executable before any submission.
-- The [rights matrix](rights.md) and [signed review gates](contributing.md)
-  still apply. Original code and content licensing remain proposed.
+- The [rights matrix](rights.md) and [release checklist](contributing.md#before-publishing)
+  still apply. Apache-2.0 and CC BY 4.0 are selected pending approval
+  of the covered files. No licences have been granted.
   No third-party payload clearance. The 30 separate runtime and build
   wheels each carried licence or notice files, including MIT for MCP
   and jsonschema, MPL-2.0 for certifi and MIT OR Apache-2.0 for uv_build.
@@ -194,10 +206,9 @@ Skill evidence covers instructions and example execution only.
   hash in a new environment, switch the absolute launcher and replace
   web and skill directories together. If none is approved, keep them
   withdrawn. Never restore expired guidance or reuse a released version.
-- [Five scorecards](comparisons.md) remain scoped. The diff against
-  `addd31d` for src, data, web, both web scripts, pyproject, lock and
-  README is empty. New rehearsal files change neither BuildVision
-  arithmetic nor Construction stdio. The two lookup investigations
+- [Five scorecards](comparisons.md) describe the historical inputs at
+  `addd31d`. Withhold all comparison claims for this changed package.
+  The two lookup investigations
   retain their access and rights blockers. Dust 2 still lacks equivalent
   inputs on Python and web. Preserve the original blocked runs and both
   replacement results. No five-way advantage. Any input drift, including

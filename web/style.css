@@ -65,6 +65,9 @@ dt:last-of-type, dd:last-child { color: var(--accent); font-weight: bold; font-s
 .cards a { font-size: 1.2rem; font-weight: 650; padding-bottom: 1rem; text-align: center; }
 .cards img { margin-bottom: 1rem; }
 footer { font-size: .9rem; }
+.caution { margin: 0 0 1.2rem; padding-left: .85rem; border-left: 4px solid var(--accent); color: var(--ink); }
+.result-note { font-weight: 600; margin: .5rem 0; }
+#limits { max-width: 76ch; margin-bottom: 1.5rem; font-size: 1rem; }
 @media (max-width: 760px) {
   .workspace, .notes, .cards { grid-template-columns: 1fr; }
   .wrap { max-width: 520px; }

@@ -18,7 +18,10 @@ BASE = "addd31d034661542ada5ee4936ad397133423dc5"
 # and content, even for records (e.g. blocked probes) outside scorer coverage.
 INPUTS = ("src", "data", "web", "scripts/build_web.py", "scripts/web_guides.py",
           "pyproject.toml", "uv.lock", "README.md")
-CANDIDATE = "85d6453e9aa0987f87447a69640b2df37a34664b9d1289f9114a948c0165d176"
+HISTORICAL = "85d6453e9aa0987f87447a69640b2df37a34664b9d1289f9114a948c0165d176"
+# The notices change the distributed inputs. Keep detecting further drift,
+# but do not attribute the archived scores to this build.
+CANDIDATE = "ffa3dd44bf927a1e36b4ce29a0c4e67d4740d94004ad3bec5f554ca0dfe18c40"
 ARCHIVE = "6fb55727562b20fe5825d008f80745b54b06c44eb1a29ad3a4679c88cfb5952e"
 ISSUES = "https://github.com/orlyprofili/openbuild-ontario/issues"
 
@@ -194,7 +197,13 @@ def render(manifest, replacement, results):
     cards = {key: outcome(result) for key, result in results.items()}
     return f"""# Five offline comparisons
 
+**Historical results only. All comparison claims for the current build are
+withdrawn.** The notices, package metadata, MCP initialization and browser
+pages have changed. These scores apply only to the archived inputs below.
+
 OpenBuild 0.1.0 · [candidate inputs at {BASE[:7]}](https://github.com/orlyprofili/openbuild-ontario/commit/{BASE}) · 29 December 2026 UTC
+
+Historical input inventory SHA-256 · `{HISTORICAL}`
 
 The evidence does **not** support a five-way advantage. The tables show
 who passed each check on the registered tasks. Each pair tests status

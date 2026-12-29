@@ -22,6 +22,9 @@ def release(monkeypatch):
 
 
 def test_quantities(installed_cli):
+    help_text = " ".join(installed_cli("--help").stdout.split())
+    assert "Use at your own risk" in help_text
+    assert "extent permitted by law" in help_text
     assert set(operations(mcp_only=True)) == REQUIRED and len(REQUIRED) == 35
     stale = json.loads((ROOT / "tests/fixtures/lookup.json").read_text())[2]
     assert [m["status"] for m in stale["expected"]["matches"]] == ["stale", "stale"]
@@ -83,7 +86,8 @@ def test_wire_refusals(exchange, io_guard, installed_cli):
             assert not any(item in cli.stdout.lower().replace("_", " ") for item in intent["withheld"])
             calls.append(call(len(calls) + 2, op, args))
             expected.append(api)
-    _, listing, *replies = exchange(INIT, READY, LIST, *calls, guard=io_guard)
+    init, listing, *replies = exchange(INIT, READY, LIST, *calls, guard=io_guard)
+    assert "Use at your own risk" in init["result"]["instructions"]
     assert [t["name"] for t in listing["result"]["tools"]] == sorted(REQUIRED)
     for i, (api, reply) in enumerate(zip(expected, replies, strict=True), 2):
         assert reply["id"] == i

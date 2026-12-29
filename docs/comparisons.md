@@ -1,6 +1,12 @@
 # Five offline comparisons
 
+**Historical results only. All comparison claims for the current build are
+withdrawn.** The notices, package metadata, MCP initialization and browser
+pages have changed. These scores apply only to the archived inputs below.
+
 OpenBuild 0.1.0 · [candidate inputs at addd31d](https://github.com/orlyprofili/openbuild-ontario/commit/addd31d034661542ada5ee4936ad397133423dc5) · 29 December 2026 UTC
+
+Historical input inventory SHA-256 · `85d6453e9aa0987f87447a69640b2df37a34664b9d1289f9114a948c0165d176`
 
 The evidence does **not** support a five-way advantage. The tables show
 who passed each check on the registered tasks. Each pair tests status

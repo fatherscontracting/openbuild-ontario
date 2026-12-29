@@ -1,5 +1,32 @@
 # OpenBuild Ontario
 
+A free resource by [Fathers Contracting](https://fatherscontracting.com).
+
+> **Use at your own risk. Estimates and information only.** Results can be
+> wrong or out of date. Verify measurements, prices, quantities and site
+> conditions independently before ordering or starting work. Confirm current
+> requirements with the local authority and a qualified professional. Never
+> rely on this tool for safety, design, permits or code compliance.
+
+### Responsibility and limits
+
+You are responsible for your inputs, checks, decisions and work. Using
+OpenBuild does not hire Fathers Contracting or create a professional
+relationship. No output is a bid, quote, inspection, approval or
+engineering, legal or other professional advice.
+
+To the fullest extent permitted by law, Fathers Contracting, the authors,
+contributors and distributors provide this resource **as is**, without
+express or implied warranties or conditions, including accuracy, completeness,
+currency or fitness for any purpose. They disclaim liability for claims,
+injury, property damage, wasted materials, delays, lost profits and other
+direct or indirect losses arising from use, reliance or inability to use
+the resource, including claims based on negligence. No support, updates
+or continued availability are promised. Nothing here excludes rights or
+liabilities that the law does not allow anyone to waive or limit.
+
+### What's included
+
 An offline Python library and command line for construction measurements,
 concrete volumes, finish quantities, [room schedules](#commercial-room-schedules),
 [carpentry and roof geometry](#carpentry-and-roof-geometry),

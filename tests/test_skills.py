@@ -68,7 +68,8 @@ def test_portable_skill(slug):
     assert body.lstrip().startswith("# ") and re.search(r"^1\. \S", body, re.MULTILINE)
     # No external dependencies or paths that break when copying just one folder.
     assert "](" not in body and "../" not in body
-    for term in ("local MCP", "structuredContent", "provenance", "read-only",
+    for term in ("Use at your own risk", "to the extent permitted by law",
+                 "local MCP", "structuredContent", "provenance", "read-only",
                  "withhold unverified", "Never bypass a refusal", "restricted text"):
         assert term in body
     if any(row["operation"] in {"snapshot_status", "lookup", "route_project"}

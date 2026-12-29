@@ -90,13 +90,20 @@ async def crawl(directory, width):
             assert (await page.title()).startswith(await page.locator("h1").inner_text())
             assert await page.locator(f'a[href="{CREDIT}"]').is_visible()
             footer = await page.locator("footer").inner_text()
-            assert "Fathers Contracting project" in footer
+            assert "A free resource by Fathers Contracting" in footer
+            assert "Use at your own risk" in await page.locator("main .caution").inner_text()
+            assert "including claims based on negligence" in footer
+            assert "cannot legally be excluded" in footer
             assert "OpenBuild Ontario contributors" in footer and "2026-12-28" in footer
             assert await page.locator(f'footer a[href^="{BASE}"]').count() == 1
             for href in await page.locator("a").evaluate_all("links => links.map(a => a.getAttribute('href'))"):
                 check_target(directory, page.url, href, PROJECT_LINKS | authorities)
             if name == "install":
                 await check_install(page)
+            await page.get_by_role("link", name="Liability limits").click()
+            assert page.url.endswith("#limits")
+            assert await page.locator("#limits-title").evaluate(
+                "el => el.getBoundingClientRect().bottom <= innerHeight")
             if name in QUESTIONS:
                 text = await page.locator("main").inner_text()
                 assert "No signed review" in text and "2026-12-31" in text

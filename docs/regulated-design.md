@@ -25,10 +25,11 @@ and jurisdictions default to hold. No building record covers electrical work.
 | `hvac-design` | Confirm the adopted design method, system scope, weather and equipment data and rights to referenced standards. |
 | `standards-search` | Establish edition identity and separate processing, indexing, matching, quotation and output rights, even for a local copy. |
 
-For every row, require the [review checklist](contributing.md) including
-signed reference results from a qualified independent reviewer. The roles
-are project review requirements, not a determination of legal entitlement
-to practise. Confirm current credentials and the precise scope of practice
+While a capability stays disabled, test that each interface refuses it.
+Before enabling it, follow the [domain checks](contributing.md#before-enabling-regulated-work-or-marking-a-source-verified)
+and obtain signed reference results from a qualified independent reviewer.
+The project cannot confer authority to practise.
+Confirm current credentials and the precise scope of practice
 before relying on them. Recheck on changes to law, orders, source terms,
 method, local scope or distribution. A lapse restores hold on all dependent
 outputs, including previously installed snapshots at their review expiry.

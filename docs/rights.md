@@ -14,25 +14,35 @@ granted here. No third-party content is cleared for bundling.
    addition to each underlying action for any business or promotional path.
 3. A hold, unknown ID, unsupported schema or missing field stops that use.
    Conditional also stops it until the accountable role documents the
-   required evidence and the [release review](contributing.md) passes.
+   required evidence and the [release checks](contributing.md#before-publishing)
+   pass. A hold on a use such as standards retrieval does not block a
+   release that excludes the restricted material and refuses that use.
    Follow the strictest decision. Apply [safety checks](safety.md) separately.
 
-## Proposed split
+## Licence choices for release
 
-[Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) would allow reuse
-and modification of original software, including commercial distribution,
-with notice obligations and a contributor patent grant. Check authority for
-both copyright and patents. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
-would allow sharing and adaptation of eligible original prose and data,
-including commercial reuse with attribution, licence reference and change
-history. Preserve prior credits and impose no extra restrictions on recipients.
-Confirm the owners accept downstream reuse and the continuing effect of grants
-before adopting either. Keep the split explicit by file and by embedded item.
+The selected licences cover only original contributions the rights owners
+authorize for release. This selection grants no rights by itself.
+
+| Material | Selected licence |
+| --- | --- |
+| Original Python, JavaScript, CSS, templates and code examples | [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) |
+| Original README and guide prose, skill instructions, diagrams and synthetic examples, excluding embedded code | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+
+Both allow commercial reuse. Check copyright and patent authority before
+applying Apache-2.0. Map mixed files by component. Include the Apache licence
+text and required notices. For CC material, credit OpenBuild Ontario
+contributors, retain existing credits, link to the source and licence,
+identify changes and impose no additional restrictions. Confirm owners
+accept the continuing effect of the grants. Keep the liability notice
+visible in our distributions.
 
 Exclude upstream packages, public records, standards, user material, benchmark
-subjects and marks. Keep Fathers Contracting credit factual and separate from
-permissions. No logo rights, service-area inference, endorsement or approval.
-Neither proposal applies by default to incoming work or package metadata.
+subjects and marks. Neither licence applies by default to incoming work or
+package metadata. The approved credit is “A free resource by
+[Fathers Contracting](https://fatherscontracting.com)”. The parked domain is
+a credit link only. No logo rights, service-area claim, professional
+endorsement or approval follows from it.
 
 ## Dependency boundary at e2f49ac
 

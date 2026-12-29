@@ -27,7 +27,7 @@
         "redistribution": "hold",
         "commercial": "hold"
       },
-      "basis": "Internal work only. Apache-2.0 proposed for code.",
+      "basis": "Apache-2.0 selected for original code. No grant or publication yet.",
       "notice": "None granted. If adopted, ship licence, retained notices, change markers and applicable NOTICE credits.",
       "accountable_role": "release owner",
       "requires": "Document authorship, inbound and patent authority, file scope and signed owner approval.",
@@ -50,7 +50,7 @@
         "redistribution": "hold",
         "commercial": "hold"
       },
-      "basis": "CC BY 4.0 proposed only for controlled material.",
+      "basis": "CC BY 4.0 selected for eligible original content. No grant or publication yet.",
       "notice": "None granted. If adopted, supply creator, retained notices, source, licence link and changes.",
       "accountable_role": "release owner",
       "requires": "Record provenance and attribution per file, exclude embedded third parties and obtain signed owner approval.",
@@ -72,8 +72,8 @@
         "redistribution": "hold",
         "commercial": "hold"
       },
-      "basis": "Names, logos, artwork and endorsement rights excluded from both proposals.",
-      "notice": "No brand licence. Use only reviewed factual attribution.",
+      "basis": "Names, logos, artwork and endorsement rights excluded from both licences.",
+      "notice": "Credit only: A free resource by Fathers Contracting (https://fatherscontracting.com). No general brand licence.",
       "accountable_role": "release owner",
       "requires": "Explicit authorization for the exact asset and placement.",
       "fallback": "Omit mark and endorsement."
