@@ -1,0 +1,1 @@
+{"paired":0,"peer":"construction","reason":"All seven Construction pairs blocked. KeyError","required":7,"retry":"Verify CONSTRUCTION_DIR at the frozen pin, inspect the last logged step, restore prerequisites and review development before --report with CONSTRUCTION_FREEZE and a fresh CONSTRUCTION_OUTPUT.","verdict":"blocked"}

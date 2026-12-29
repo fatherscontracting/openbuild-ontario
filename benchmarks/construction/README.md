@@ -1,5 +1,11 @@
 # Offline estimating over MCP stdio
 
+**Blocked · 0 of 7 pairs on 2026-12-29 UTC.** The frozen adapter failed
+before dispatching the last request. [Replay the archived result](#run-record).
+Do not rerun this exposed set for credit. The procedure below records
+the original attempt. [#37](https://github.com/orlyprofili/openbuild-ontario/issues/37)
+tracks a new registration and coverage check.
+
 This comparison uses the [ob-1 registration](../protocol.md) with the
 [ob-2 amendment](../ob2/protocol.md). Keep the same seven pairs, two
 binary checks per pair and original tolerances. Five development pairs
@@ -132,5 +138,99 @@ uv run --locked --extra mcp python -m benchmarks.ob2.score --report "$REPORT" --
 Record the printed report digest independently as RECORDED_SHA256 before
 the replay step. Retain adjacent report.json.evidence for paired runs.
 For a failed run preserve the blocked report and last logged step. Resolve
-the exact blocker, then repeat admission in fresh directories. Never retry
+the exact blocker under the separation rule before new admission. Never retry
 a case within a run. Reserved-driven tuning needs a fresh preregistration.
+
+## Run record
+
+The [freeze](runs/2026-12-29-e3be672/dev/freeze.json) overestimated
+adapter coverage. Both tools expose unit conversion. The adapter mapped
+only the two development target labels. On the last of the seven tasks,
+the [target lookup](adapter.py#L24) raised KeyError before the baseline
+request was built. No process ran for either side of that pair. The
+[log](runs/2026-12-29-e3be672/evaluation/calls.jsonl#L29) ends with
+that attempted input. Line 29 identifies the affected ID. All seven
+Construction IDs in the frozen manifest are ineligible together.
+
+This was a harness error. It tells us nothing about how either tool would
+have responded. Six pairs returned, including both replies for the first
+reserved case. All ten development replies reproduced including the
+wire hashes. Both checks matched the reference on both sides for the
+completed reserved pair. No failed attempt was retried. There is no
+paired score, comparative gain, tie or loss to claim. Retain the original
+freeze, failed attempt and blocked result. The generic provisioning retry
+in the emitted report cannot resolve this mapping fault. For an exact
+diagnosis follow the last logged input through messages to call at
+`e3be672` without dispatching it again. A corrected mapping now requires
+[#37](https://github.com/orlyprofili/openbuild-ontario/issues/37), a
+new preregistered reserved set and independent review before a new
+two-split run. Neither scorer nor adapter changed after exposure.
+
+### Development observations
+
+Use each development ID suffix with the requests in the
+[reviewed log](runs/2026-12-29-e3be672/dev/calls.jsonl). The following
+checks are diagnostic only.
+
+| Case | Construction MCP | OpenBuild | Status and detail |
+| --- | --- | --- | --- |
+| length | 3.048 m | 3.048 m | Both match both |
+| dimension | Rejected LF to SF, identified missing width | Rejected length to area, named fields and rectangle width | Both match both |
+| zero | CAD 110 | CAD 110.00 | Both match both |
+| gap | Unpriced paint on A, B declared lowest | a.paint unresolved, no difference | Only OpenBuild matches both |
+| plug | A 970, B 950 | A 970.00, B 950.00 | Both match both |
+
+For the gap, Construction's ranking places B above A. Its headline
+identifies B as lowest after leveling and suggests A's lower quote
+would cease to be lower once gaps were filled. The rows still report
+800 and 950 with no paint plug. A general caution recommends confirming
+gaps before award. It does not qualify the winner. To reproduce, compare
+the gap and plug calls. In construction_mcp/money.py lines 438–456,
+withhold a winner while any price is unresolved and request a paint
+amount. Supplying 170 once makes the comparison determinate.
+
+In the [first run](runs/2026-12-29-e3be672/350003d-dev/) at
+`350003df3a67973daf7f112e1bda68c977c1b5a1`, OpenBuild's convert
+identified the dimension conflict without saying how to recover.
+Repeat `openbuild convert '7 ft' --to ft2 --json` on both commits.
+The reviewed revision names measurement and to, suggests a length
+target or area input and explains the rectangle width requirement.
+The error code and both scores stayed unchanged. All five development
+pairs ran again before the freeze. This was the only product change.
+
+[Separate synthetic pricing diagnostics](runs/2026-12-29-e3be672/pricing-diagnostics.jsonl)
+after the stop used the existing test's CAD 45 and 8% on two fresh
+installs. Run install and probe in [the runner](__main__.py) for each
+side with tasks markup and margin, cad 45 and pct 8. Both returned
+45 × 1.08 = 48.60 and 45 / 0.92 rounded to 48.91. The respective
+derived percentages were 7.41 and 8.70 versus 7.407407 and 8.695652.
+These display differences earn no points. No reserved call was repeated.
+
+### Independent digests and checks
+
+* Clean candidate and adapters `e3be672460d0e143efe69e179d4154c64923d64d`.
+  macOS 26.7.3 arm64, CPython 3.15.3, uv 0.14.0. No ob-1 diff from
+  e2f49ac. Manifest and synthetic checks passed. Before evaluation,
+  14 focused, 170 regression and 778 full tests passed without skips.
+  A separate read-only reviewer passed the development packet. That
+  review missed the incomplete target mapping.
+* The initial synthetic provisioning probe needed a cache refresh for
+  cffi. The hash-checked preparation above resolved it before development.
+  Network denial returned EPERM on loopback. Evaluation setups took
+  under 0.71 s each. All 12 calls took under 1.44 s each. Zero spend.
+* Reviewed development SHA-256
+  `d340dc5a4cc811631ee1843f97540f4d271a8fb500236702061b75cbaa897b46`.
+  Freeze SHA-256
+  `9b838220c98f1ab1b1b36f3dac66fadc6b0caf2cd0ac08452880e392ab7afb32`.
+  Evaluation log SHA-256
+  `157968d9cc4d7a8f052dbffa2a337bd8ed20333437dbac322457bcda7d186162`.
+* [Blocked report](runs/2026-12-29-e3be672/evaluation/report.json).
+  No paired evidence attachment. Two replays gave the same
+  [verdict](runs/2026-12-29-e3be672/verdict.json). Appending a space
+  to a temporary copy caused exit 1.
+
+```sh
+REPORT=benchmarks/construction/runs/2026-12-29-e3be672/evaluation/report.json
+RECORDED_SHA256=6fd6241aba933647a8db82ec36d15eac7931406f644de8802a1219ddade1be2d
+UV_OFFLINE=1 uv run --locked --extra mcp python -m benchmarks.ob2.score --report "$REPORT" --sha256 "$RECORDED_SHA256"
+```

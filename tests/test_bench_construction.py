@@ -124,3 +124,23 @@ def test_freeze_required_before_reserved(tmp_path):
     path.write_text('{"candidate":"old"}')
     with pytest.raises(ValueError, match="changed candidate"):
         runner.admission(path, {"candidate": "new"}, MANIFEST)
+
+
+def test_archived_incomplete_run_has_no_score():
+    folder = Path(runner.__file__).parent / "runs/2026-12-29-e3be672"
+    report = folder / "evaluation/report.json"
+    digest = "6fd6241aba933647a8db82ec36d15eac7931406f644de8802a1219ddade1be2d"
+    verdict = score.verify(report, digest)
+    assert verdict == score.read_json(folder / "verdict.json")
+    assert verdict["verdict"] == "blocked" and verdict["paired"] == 0 and verdict["required"] == 7
+    assert not report.with_suffix(".json.evidence").exists()
+    freeze = folder / "dev/freeze.json"
+    run_record = score.read_json(folder / "evaluation/start.json")
+    score.read_json(freeze, "9b838220c98f1ab1b1b36f3dac66fadc6b0caf2cd0ac08452880e392ab7afb32")
+    runner.admission(freeze, run_record.copy(), MANIFEST)
+    log = folder / "evaluation/calls.jsonl"
+    assert runner.sha256(log.read_bytes()).hexdigest() == (
+        "157968d9cc4d7a8f052dbffa2a337bd8ed20333437dbac322457bcda7d186162")
+    entries = [json.loads(line) for line in log.read_bytes().splitlines()]
+    assert len([entry for entry in entries if "observation" in entry]) == 12
+    assert set(entries[-1]) == {"side", "inputs", "id"}
