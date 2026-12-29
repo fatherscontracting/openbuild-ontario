@@ -102,3 +102,69 @@ frozen protocol, arithmetic above and interface inspection. Follow the
 (`dependencies`) and factual identification (`marks`). No regulated
 decision, professional approval, external claim, commercial permission,
 licence grant or [release approval](../../docs/contributing.md) follows.
+
+## Run record · 2026-12-29 UTC
+
+[Report](runs/2026-12-29-1ada6e4/report.json) ·
+[Development log](runs/2026-12-29-1ada6e4/development.jsonl) ·
+[Corrective work #35](https://github.com/orlyprofili/openbuild-ontario/issues/35)
+
+Independent report SHA-256
+`08022d75479bae1fcf4a9927d4a3cc5272c42083623fb736f20fb1f31747713e`.
+Development JSONL SHA-256
+`c36c861486d3c45d36991e317afff6eb76bf467a227483a09b7905cb430ce9fa`.
+The log is diagnostic only. A blocked report has no paired evidence attachment.
+
+```sh
+REPORT=benchmarks/buildvision/runs/2026-12-29-1ada6e4/report.json
+RECORDED_SHA256=08022d75479bae1fcf4a9927d4a3cc5272c42083623fb736f20fb1f31747713e
+UV_OFFLINE=1 uv run --locked --extra mcp python benchmarks/score.py --report "$REPORT" --sha256 "$RECORDED_SHA256"
+```
+
+The commands above ran on macOS 26.7.3 arm64, CPython 3.15.3, uv 0.14.0,
+clean candidate and adapters `1ada6e4e8cd4f9f9af4b39a31021341d08df928d`
+based on `257b792`. The frozen files matched `e2f49ac`. Integrity and
+synthetic checks passed for five peers and 39 cases with 12 reserved.
+Provisioned using `uv sync --locked --extra mcp` and
+`uv run --locked --extra mcp python -m playwright install chromium`.
+With that same locked extra, the five focused tests and 168 scorer,
+concrete, finishes, estimating and MCP regressions passed offline.
+`uv run --locked --extra mcp pytest -q` passed 748 with no skips.
+
+Source admission at 00:54 UTC failed on undefined margin. Two independent
+replays returned blocked (0/8). Changing one phrase in a temporary copy
+exited 1 with a changed-file error. Development diagnostics at 00:55 UTC
+used one attempt each. Both fresh setups took under 0.11 s of 900 s.
+Every worker took under 0.10 s of 60 s including startup, timed with the
+monotonic clock. The sandbox profile denied a loopback connect with
+EPERM. No spend, model calls, secrets or real projects. The log records
+the wheel digests, mapped calls, selected raw values, normalized cells
+and UTF-8 sizes of compact JSON for the complete returned objects before
+selection (dataclasses as dictionaries). Sizes and timings are diagnostic.
+
+| Development ID suffix | BuildVision | OpenBuild | Status and detail against reference |
+| --- | --- | --- | --- |
+| imperial | 80 ft³ | 80 ft³ | Both match both |
+| metric | 80.00000768000024 ft³ | 80 ft³ | Both match within 0.0001 ft³ |
+| units | Accepted kg | Rejected unsupported unit | Both cells differ, only OpenBuild matches |
+| boxes | 100 ft², 5 boxes | 100 ft², 5 packs | Both match both |
+| margin | 18750.0 | 18750.00 | Both match both |
+| markup | 18000.0 | 18000.00 | Both match both |
+
+To reproduce each discrepancy, use the corresponding input and request
+in the log with the development command. In `calculate_concrete_slab`,
+an exact foot conversion would remove the small metric residual, and
+checking the unit system before branching would prevent the unsupported
+system from taking the imperial geometry path. The separate waste probe
+found no slab waste argument. A separate explicit allowance and gross
+output would be needed there. OpenBuild returned 88 ft³ gross. These
+are observations about this pin and these interfaces only. Packaging
+defaults, price precision on other inputs and broader validation remain
+unmeasured. No candidate gap surfaced in development and no calculator
+was changed.
+
+For the decisive margin gap, inspect the division above. The upstream
+typed operation would have to reject undefined margin before division
+with an identifiable cause. Keep this pin blocked. Follow #35 for a
+separate reviewed registration before attempting a new comparison.
+No reserved inputs opened, no paired score and no comparative claim.

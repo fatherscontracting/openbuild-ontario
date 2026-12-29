@@ -134,3 +134,40 @@ def test_blocked_cli_replay_and_tamper(tmp_path):
     path.write_bytes(data + b" ")
     result = subprocess.run(replay, capture_output=True)
     assert result.returncode != 0 and b"changed file" in result.stderr
+
+
+def test_archived_admission_and_development_cells(bench):
+    folder = ROOT / "benchmarks/buildvision/runs/2026-12-29-1ada6e4"
+    score = bench.module.score
+    report = score.read_json(folder / "report.json",
+                             "08022d75479bae1fcf4a9927d4a3cc5272c42083623fb736f20fb1f31747713e")
+    verdict = score.replay(bench.manifest, report)
+    assert (verdict["verdict"], verdict["paired"], verdict["required"]) == ("blocked", 0, 8)
+    assert "markup.py:93" in verdict["reason"]
+    data = (folder / "development.jsonl").read_bytes()
+    assert sha256(data).hexdigest() == "c36c861486d3c45d36991e317afff6eb76bf467a227483a09b7905cb430ce9fa"
+    records = iter(map(json.loads, data.splitlines()))
+    header = next(records)
+    assert header["baseline"] == bench.peer["version"]
+    assert header["limits"] == bench.manifest["limits"]
+    for side in ("baseline", "candidate"):
+        setup = next(records)
+        assert setup["side"] == side and setup["setup_seconds"] <= header["limits"]["setup_seconds"]
+        if side == "baseline":
+            assert setup["wheel_sha256"] == bench.module.PIN
+        for key, case in bench.cases.items():
+            row = next(records)
+            assert (row["id"], row["side"]) == (key, side)
+            assert row["seconds"] <= header["limits"]["case_seconds"]
+            observed = {field: row[field] for field in ("inputs", "status", "details")}
+            cells = score.observation(dict(observed, version=header[side]), header[side], case,
+                                      bench.manifest["absolute_tolerance"])
+            match = (side, key) != ("baseline", "buildvision-units")
+            assert cells == row["cells"] == {"status": match, "details": match}
+        probe = next(records)
+        assert (probe["side"], probe["probe"]) == (side, "waste")
+        if side == "baseline":
+            assert probe["waste_supported"] is False
+        else:
+            assert probe["details"] == {"net_ft3": 80, "gross_ft3": 88}
+    assert not list(records)
