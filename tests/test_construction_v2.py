@@ -125,3 +125,20 @@ def test_missing_and_stale_freeze_stop_before_execution(tmp_path, monkeypatch):
     run.prior.save(path, {"candidate": "old"})
     with pytest.raises(ValueError, match="stale freeze"):
         run.evaluate(tmp_path, path, manifest)
+
+
+def test_registered_development_log_and_missing_control(tmp_path):
+    folder = registration.HERE / "runs/2026-12-29-cc7c30c/dev"
+    digest = "2969d61dbeb4c5df1be23e9c449613e5cd6cf8cb3d07a28fe6b1a90f055c190f"
+    evidence = run.read_json(folder / "development.json", digest)
+    manifest = registration.corpus()
+    keys = registration.probes(manifest["peers"]["construction"])
+    run.validate(evidence, manifest, development=True)
+    run.check_log(folder, evidence, keys)
+    run.prior.save(tmp_path / "start.json", evidence["run"])
+    (tmp_path / "calls.jsonl").write_bytes((folder / "calls.jsonl").read_bytes() + b" ")
+    with pytest.raises(ValueError, match="log mismatch"):
+        run.check_log(tmp_path, evidence, keys)
+    del evidence["events"]["control-0"]
+    with pytest.raises(ValueError, match="invalid events"):
+        run.validate(evidence, manifest, development=True)

@@ -59,3 +59,23 @@ output. Replay requires start.json, calls.jsonl and report.json.evidence
 next to a paired report. A blocked report scores zero pairs. Preserve
 any failed directory. A provisional score requires independent review
 of the evidence before making any claim.
+
+## Registration record
+
+Clean `cc7c30c2c6d1adc14d92c7040eef06fe0a0907e3` includes #29 at
+`432b5cb`. The [development evidence](runs/2026-12-29-cc7c30c/dev/development.json)
+has independent SHA-256
+`2969d61dbeb4c5df1be23e9c449613e5cd6cf8cb3d07a28fe6b1a90f055c190f`.
+The [exact log](runs/2026-12-29-cc7c30c/dev/calls.jsonl) covers all
+ten public shapes on each installed server. Both installs took under
+0.72 s each and each process completed in under 1.45 s. No retries.
+No reserved case was executed during registration.
+
+The original five development pairs reproduced. In particular, the
+unconditional winner disagreed with the unresolved paint row. On the
+synthetic volume control both rejected the conversion. Construction
+reported no conversion for the named pair. OpenBuild identified the
+dimension conflict. A zero plug left the original quotes unchanged.
+Both prices matched the independent CAD 45 arithmetic at 8% (48.60
+markup, 48.91 margin) and zero margin left 45 unchanged. These are
+diagnostics only. No calculator changed.
