@@ -20,6 +20,20 @@ def test_concrete_contract(case, check_estimate):
     check_estimate(case)
 
 
+def test_four_litre_slab_display(installed_cli):
+    args = ("slab", "--length", "20 cm", "--width", "20 cm", "--thickness", "10 cm",
+            "--bag-yield", "4 L")
+    text = installed_cli(*args)
+    assert text.returncode == 0 and not text.stderr
+    assert text.stdout.splitlines() == [
+        "net: 0.004 m3", "allowance: 0.00 m3", "gross: 0.004 m3",
+        "net_ft3: 0.14 ft3", "bags: 1", "purchase: 0.004 m3",
+    ]
+    result = json.loads(installed_cli(*args, "--json").stdout)["result"]
+    assert result["net"] == result["gross"] == result["purchase"] == 4 / 1000
+    assert result["bags"] == 1 and result["allowance"] == 0
+
+
 def test_worked_slab(installed_cli):
     # Hand calculation from cubic feet and the exact international foot.
     feet = Fraction(20 * 12 * 4, 12)

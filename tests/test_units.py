@@ -1,10 +1,12 @@
 from fractions import Fraction
 import json
 from pathlib import Path
+import sys
 
 import pytest
 
 from openbuild_ontario import operations, run
+from openbuild_ontario.cli import main
 from openbuild_ontario.results import encode
 from openbuild_ontario.units import DimensionError, Quantity, Unit, UNITS, parse_measurement
 
@@ -163,6 +165,32 @@ def test_signed_input_validation(installed_cli):
     assert command.stderr == ""
     assert command.stdout == encode(run("convert", inputs)) + "\n"
     assert json.loads(command.stdout)["error"]["code"] == "invalid_inputs"
+
+
+def test_one_unit_display_across_compatible_pairs(monkeypatch, capsys, quantity_text):
+    for source in UNITS.values():
+        for target in UNITS.values():
+            if source.dimension != target.dimension:
+                continue
+            args = ["openbuild", "convert", f"1 {source.symbol}", "--to", target.symbol]
+            monkeypatch.setattr(sys, "argv", args)
+            assert main() == 0
+            output = capsys.readouterr()
+            ratio = source.factor / target.factor
+            value = ratio.numerator if ratio.denominator == 1 else float(ratio)
+            assert not output.err
+            assert output.out == quantity_text(value, target.symbol) + "\n", args
+            assert float(output.out.split()[0]) > 0, args
+
+
+@pytest.mark.parametrize(("measurement", "expected"), [
+    ("0 mm", "0.00"), ("1 mm", "0.001"), ("1/8 in", "0.003175"),
+    ("4.999 mm", "0.004999"), ("5 mm", "0.01"), ("0.001 mm", "1e-06"),
+])
+def test_small_conversion_display(installed_cli, measurement, expected):
+    command = installed_cli("convert", measurement, "--to", "m")
+    assert command.returncode == 0 and not command.stderr
+    assert command.stdout == f"{expected} m\n"
 
 
 def test_text_display(installed_cli):

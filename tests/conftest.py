@@ -31,7 +31,21 @@ def installed_cli(tmp_path):
 
 
 @pytest.fixture
-def check_estimate(installed_cli, tmp_path):
+def quantity_text():
+    """Expected text from fixture values, keeping large integers exact."""
+    def format_quantity(value, unit):
+        if unit == "1":
+            return str(value)
+        number = Decimal(value)
+        if 0 < number < Decimal("0.005"):
+            return f"{value} {unit}"
+        return f"{number:.2f} {unit}"
+
+    return format_quantity
+
+
+@pytest.fixture
+def check_estimate(installed_cli, tmp_path, quantity_text):
     """Replay an estimate fixture through both public entry points."""
     def check(case):
         operation = case["operation"]
@@ -80,8 +94,7 @@ def check_estimate(installed_cli, tmp_path):
             assert len(lines) == len(case["expected"])
             for name, value in case["expected"].items():
                 unit = case["units"][name]
-                # Preserve large integer purchases when checking two-place text.
-                shown = str(value) if unit == "1" else f"{Decimal(value):.2f} {unit}"
+                shown = quantity_text(value, unit)
                 assert f"{name}: {shown}" in lines
         assert not list(tmp_path.iterdir())
 

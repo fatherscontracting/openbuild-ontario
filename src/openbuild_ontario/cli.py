@@ -200,6 +200,8 @@ def _print_result(envelope: Envelope) -> None:
             continue
         # Formatting an integer with .2f would first convert it to a float.
         display = f"{value}.00" if isinstance(value, int) else f"{value:.2f}"
+        if unit != "1" and value > 0 and display == "0.00":
+            display = str(value)
         label = "" if key == "value" else f"{key}: "
         suffix = "" if unit == "1" else f" {unit}"
         print(label + display + suffix)

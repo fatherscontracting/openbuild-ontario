@@ -137,7 +137,10 @@ assert response["units"] == {"value": "mm"}
 The envelope trims the measurement and uses the canonical target symbol
 in both `inputs.to` and `units.value`. Calculations use exact fractions.
 JSON returns an integer for whole results and the nearest Python float
-otherwise. Text formats that number to two decimal places.
+otherwise. Text shows two decimal places unless that would turn a positive
+quantity into zero. In that case it shows the JSON value, which may use
+scientific notation. For example, `openbuild convert "1 mm" --to m` prints
+`0.001 m`. Zero still prints as `0.00 m`.
 
 For further calculations use `parse_measurement` and `Quantity.to(Unit)`
 to retain exact values. Additional units can be local to an operation.
@@ -225,8 +228,9 @@ Each estimate reports `net`, `allowance` (net × waste percent / 100) and
 `gross` (net + allowance). Only when a purchase size is supplied, divide
 gross by size and round up once to a whole count (unit `1`). Multiply
 count by size for `purchase` in the gross unit. Assumptions record waste,
-rounding and exclusions. Text shows quantities to two places and whole
-counts. Use JSON for downstream calculations.
+rounding and exclusions. Text uses the same precision as conversions and
+shows whole counts. For example, a four-litre purchase displays as
+`0.004 m3`. Use JSON for downstream calculations.
 
 Calculations use exact fractions through purchase rounding, with π fixed
 at 3.141592653589793238462643383279502884. Float percentages use their
@@ -313,8 +317,8 @@ openbuild cut_list --inputs '{"stock_length":"96 in","kerf":"1/8 in","pieces":["
 
 Formula v1 uses exact fractions for fit, counts, volume and rational slope
 multipliers. Other multipliers use floating-point `hypot`. JSON uses the
-same numeric convention as conversions. Text shows areas and board feet
-to two places, counts as integers and the dimensionless multiplier directly.
+same numeric convention as conversions. Text uses conversion precision for
+areas and board feet, and shows integer counts and the multiplier directly.
 In both formats the lengths inside each board are exact integer or fraction
 strings in the stock unit (`units.boards`, inches for compound feet and inches).
 See the [shared examples](tests/fixtures/materials.json) for output fields,

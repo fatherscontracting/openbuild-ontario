@@ -23,6 +23,12 @@ def test_version(installed_cli, tmp_path):
     assert command.stderr == module.stderr == ""
 
 
+def test_dimensionless_fixture_keeps_two_places(installed_cli):
+    command = installed_cli("fixture", "--inputs", '{"value":0.001}')
+    assert command.returncode == 0 and not command.stderr
+    assert command.stdout == "0.00\n"
+
+
 def test_fixture_is_private(installed_cli):
     assert "fixture" not in package.operations()
     assert "fixture" not in package.operations(mcp_only=True)

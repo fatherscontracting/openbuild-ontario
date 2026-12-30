@@ -114,5 +114,10 @@
     "expected": {"horizontal_area": 9007199254740993, "slope_multiplier": 1, "roof_area": 9007199254740993},
     "units": {"horizontal_area": "m2", "slope_multiplier": "1", "roof_area": "m2"},
     "tolerance": 0
+  },
+  {
+    "operation": "board_feet",
+    "inputs": {"thickness": "1/16 in", "width": "3 in", "length": "3 in"},
+    "expected": {"board_feet": 0.00390625}, "units": {"board_feet": "bf"}, "tolerance": 0
   }
 ]

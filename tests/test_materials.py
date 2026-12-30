@@ -1,7 +1,6 @@
 """Shared material examples and independent stock accounting."""
 
 from collections import Counter
-from decimal import Decimal
 from fractions import Fraction
 import json
 from pathlib import Path
@@ -17,7 +16,7 @@ CASES = json.loads((Path(__file__).parent / "fixtures/materials.json").read_text
 
 
 @pytest.mark.parametrize("case", CASES)
-def test_materials(case, installed_cli, tmp_path):
+def test_materials(case, installed_cli, tmp_path, quantity_text):
     op, inputs = case["operation"], case["inputs"]
     assert op in operations() and op in operations(mcp_only=True)
     api = run(op, inputs)
@@ -66,8 +65,7 @@ def test_materials(case, installed_cli, tmp_path):
         lines = []
         for key, value in expected.items():
             unit = case["units"][key]
-            # Formatting a large integer directly with .2f loses precision through float.
-            shown = str(value) if unit == "1" else f"{Decimal(value):.2f} {unit}"
+            shown = quantity_text(value, unit)
             lines.append(f"{key}: {shown}")
     assert display.stdout.splitlines() == lines
 
